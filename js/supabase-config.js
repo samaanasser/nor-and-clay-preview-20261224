@@ -1,0 +1,164 @@
+/* ==========================================================================
+   NŌR & CLAY — Supabase Client Configuration & Storefront Data Helpers
+   ==========================================================================
+   Replace the two placeholder values below with your project's PUBLIC keys
+   from Supabase Dashboard -> Project Settings -> API:
+     1. Project URL          (e.g. https://abcdefghijkl.supabase.co)
+     2. Publishable / anon   (public client key — safe with RLS enabled)
+
+   IMPORTANT: NEVER put your secret / service_role key in this file.
+   ========================================================================== */
+
+(function () {
+    'use strict';
+
+    const DEFAULT_CONFIG = {
+        url: 'YOUR_SUPABASE_PROJECT_URL',
+        anonKey: 'YOUR_SUPABASE_PUBLISHABLE_KEY',
+        bucket: 'product-images'
+    };
+
+    const OVERRIDE_KEYS = {
+        url: 'nc-supabase-url',
+        anonKey: 'nc-supabase-anon-key'
+    };
+
+    let cachedClient = null;
+    let cachedSignature = '';
+
+    function readConfig() {
+        let url = (DEFAULT_CONFIG.url || '').trim();
+        let anonKey = (DEFAULT_CONFIG.anonKey || '').trim();
+
+        // Allow optional browser-local config override for quick testing in admin.html
+        if (!isValidValues(url, anonKey)) {
+            try {
+                const storedUrl = (localStorage.getItem(OVERRIDE_KEYS.url) || '').trim();
+                const storedKey = (localStorage.getItem(OVERRIDE_KEYS.anonKey) || '').trim();
+                if (isValidValues(storedUrl, storedKey)) {
+                    url = storedUrl;
+                    anonKey = storedKey;
+                }
+            } catch (_) {}
+        }
+
+        return {
+            url,
+            anonKey,
+            bucket: DEFAULT_CONFIG.bucket
+        };
+    }
+
+    function isValidValues(url, anonKey) {
+        return (
+            typeof url === 'string' &&
+            url.startsWith('https://') &&
+            !url.includes('YOUR_SUPABASE') &&
+            typeof anonKey === 'string' &&
+            anonKey.length > 20 &&
+            !anonKey.includes('YOUR_SUPABASE')
+        );
+    }
+
+    function isConfigured() {
+        const cfg = readConfig();
+        return isValidValues(cfg.url, cfg.anonKey);
+    }
+
+    function isHardcodedConfigured() {
+        return isValidValues(DEFAULT_CONFIG.url, DEFAULT_CONFIG.anonKey);
+    }
+
+    function saveLocalConfig(url, anonKey) {
+        const cleanUrl = String(url || '').trim().replace(/\/+$/, '');
+        const cleanKey = String(anonKey || '').trim();
+        if (!isValidValues(cleanUrl, cleanKey)) {
+            return false;
+        }
+        try {
+            localStorage.setItem(OVERRIDE_KEYS.url, cleanUrl);
+            localStorage.setItem(OVERRIDE_KEYS.anonKey, cleanKey);
+        } catch (_) {
+            return false;
+        }
+        cachedClient = null;
+        cachedSignature = '';
+        return true;
+    }
+
+    function clearLocalConfig() {
+        try {
+            localStorage.removeItem(OVERRIDE_KEYS.url);
+            localStorage.removeItem(OVERRIDE_KEYS.anonKey);
+        } catch (_) {}
+        cachedClient = null;
+        cachedSignature = '';
+    }
+
+    function getClient() {
+        const cfg = readConfig();
+        if (!isValidValues(cfg.url, cfg.anonKey)) return null;
+        if (!window.supabase || typeof window.supabase.createClient !== 'function') {
+            console.warn('[NŌR & CLAY] Supabase SDK not loaded.');
+            return null;
+        }
+        const sig = cfg.url + '::' + cfg.anonKey;
+        if (cachedClient && cachedSignature === sig) {
+            return cachedClient;
+        }
+        cachedClient = window.supabase.createClient(cfg.url, cfg.anonKey);
+        cachedSignature = sig;
+        return cachedClient;
+    }
+
+    function mapRowToProduct(row) {
+        return {
+            id: row.id,
+            name: row.name_en || '',
+            nameAr: row.name_ar || row.name_en || '',
+            category: row.category || 'Jar Candles',
+            price: Number(row.price) || 0,
+            burnTime: row.burn_time_en || '40 hrs',
+            burnTimeAr: row.burn_time_ar || row.burn_time_en || '40 ساعة',
+            defaultScent: row.default_scent || 'Nile Jasmine & Neroli',
+            defaultColor: row.default_color || 'Warm Cream',
+            badge: row.badge_en || 'Signature',
+            badgeAr: row.badge_ar || row.badge_en || 'مميّزة',
+            image: row.image_url || 'https://placehold.co/600x750/E6DEC8/2C2523?text=Nor+%26+Clay',
+            description: row.description_en || '',
+            descriptionAr: row.description_ar || row.description_en || '',
+            isActive: row.is_active !== false,
+            sortOrder: Number.isFinite(Number(row.sort_order)) ? Number(row.sort_order) : 100
+        };
+    }
+
+    async function fetchStorefrontProducts() {
+        const client = getClient();
+        if (!client) return null;
+
+        const { data, error } = await client
+            .from('products')
+            .select('*')
+            .eq('is_active', true)
+            .order('sort_order', { ascending: true })
+            .order('created_at', { ascending: false });
+
+        if (error) {
+            console.error('[NŌR & CLAY] Failed to load Supabase products:', error.message);
+            return null;
+        }
+
+        return (data || []).map(mapRowToProduct);
+    }
+
+    window.NCSupabase = {
+        getConfig: readConfig,
+        isConfigured,
+        isHardcodedConfigured,
+        saveLocalConfig,
+        clearLocalConfig,
+        getClient,
+        mapRowToProduct,
+        fetchStorefrontProducts
+    };
+})();

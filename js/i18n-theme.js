@@ -225,7 +225,86 @@
             'toast.newsletterSuccess': 'Welcome to NŌR & CLAY! Use code <span dir="ltr" class="bidi-ltr font-semibold">SANCTUARY10</span> for 10% off.',
 
             // Currency unit
-            'currency.unit': 'EGP'
+            'currency.unit': 'EGP',
+            'footer.adminLink': 'Studio Admin',
+
+            // Admin Dashboard
+            'admin.metaTitle': 'NŌR & CLAY | Studio Admin Dashboard',
+            'admin.metaDescription': 'Manage NŌR & CLAY candle catalog items, pricing, bilingual descriptions, and product photography via Supabase.',
+            'admin.badge': 'Studio Admin',
+            'admin.viewStore': 'View Storefront',
+            'admin.signOut': 'Sign Out',
+            'admin.setupBadge': 'Supabase Setup Required',
+            'admin.setupTitle': 'Connect Your Supabase Project',
+            'admin.setupDesc': 'Paste your public Supabase Project URL and Publishable (anon) key below to test immediately, or save them in js/supabase-config.js for all visitors.',
+            'admin.setupUrlLabel': 'Supabase Project URL',
+            'admin.setupKeyLabel': 'Publishable / Anon Public Key',
+            'admin.setupKeyNote': 'Use the public anon/publishable key only — never paste your secret service_role key.',
+            'admin.setupConnectBtn': 'Save & Connect',
+            'admin.setupResetBtn': 'Clear Saved Keys',
+            'admin.setupInvalid': 'Please enter a valid https:// Supabase URL and Publishable (anon) key.',
+            'admin.setupConnected': 'Connected to Supabase! Sign in with your admin account below.',
+            'admin.localConfigBanner': 'Using browser-saved Supabase keys for testing. Add them to js/supabase-config.js so all storefront visitors see live updates.',
+            'admin.loginEyebrow': 'Founders Portal',
+            'admin.loginTitle': 'Sign In to Manage Catalog',
+            'admin.loginSubtitle': 'Update candles, EGP prices, Arabic/English copy, and product photos.',
+            'admin.emailLabel': 'Admin Email',
+            'admin.passwordLabel': 'Password',
+            'admin.loginBtn': 'Sign In to Dashboard',
+            'admin.signingIn': 'Signing in...',
+            'admin.backToStore': 'Back to NŌR & CLAY Storefront',
+            'admin.kpiTotal': 'Total Candles',
+            'admin.kpiActive': 'Live on Store',
+            'admin.kpiHidden': 'Hidden Drafts',
+            'admin.kpiAvgPrice': 'Average Price',
+            'admin.searchPlaceholder': 'Search products by English or Arabic name...',
+            'admin.allCategories': 'All Categories',
+            'admin.addProductBtn': 'Add New Candle',
+            'admin.refreshBtn': 'Refresh',
+            'admin.loadingProducts': 'Loading candles from Supabase...',
+            'admin.noProductsTitle': 'No candles found',
+            'admin.noProductsSub': 'Click "Add New Candle" to publish your first product.',
+            'admin.statusActive': 'Live',
+            'admin.statusHidden': 'Hidden',
+            'admin.quickPriceLabel': 'Price (EGP)',
+            'admin.savePriceBtn': 'Save',
+            'admin.editBtn': 'Edit',
+            'admin.deleteBtn': 'Delete',
+            'admin.hideBtn': 'Hide',
+            'admin.showBtn': 'Publish',
+            'admin.modalAddTitle': 'Add New Candle',
+            'admin.modalEditTitle': 'Edit Candle',
+            'admin.imageSectionTitle': 'Product Image',
+            'admin.uploadLabel': 'Upload Photo to Supabase Storage',
+            'admin.uploadHint': 'PNG, JPG, or WEBP (recommended 4:5 portrait, max 5 MB)',
+            'admin.uploading': 'Uploading image...',
+            'admin.uploadSuccess': 'Image uploaded to Supabase Storage!',
+            'admin.imageUrlLabel': 'Or Image URL',
+            'admin.nameEnLabel': 'Product Name (English) *',
+            'admin.nameArLabel': 'Product Name (Arabic)',
+            'admin.categoryLabel': 'Category *',
+            'admin.priceLabel': 'Price (EGP) *',
+            'admin.sortOrderLabel': 'Display Order',
+            'admin.burnEnLabel': 'Burn Time (English)',
+            'admin.burnArLabel': 'Burn Time (Arabic)',
+            'admin.scentLabel': 'Default Scent',
+            'admin.colorLabel': 'Default Wax Color',
+            'admin.badgeEnLabel': 'Badge (English)',
+            'admin.badgeArLabel': 'Badge (Arabic)',
+            'admin.descEnLabel': 'Description (English)',
+            'admin.descArLabel': 'Description (Arabic)',
+            'admin.activeToggleLabel': 'Visible on storefront (Live)',
+            'admin.cancelBtn': 'Cancel',
+            'admin.saveProductBtn': 'Save Candle',
+            'admin.saving': 'Saving...',
+            'admin.deleteTitle': 'Delete Candle?',
+            'admin.deleteConfirmText': 'This will permanently remove "{name}" from your Supabase catalog.',
+            'admin.deleteConfirmBtn': 'Yes, Delete',
+            'admin.toastSaved': 'Saved "{name}" successfully!',
+            'admin.toastPriceUpdated': 'Updated price to {price}!',
+            'admin.toastDeleted': 'Deleted "{name}" from catalog.',
+            'admin.toastStatusUpdated': 'Updated visibility for "{name}".',
+            'admin.toastSignedOut': 'Signed out safely.'
         },
 
         ar: {
@@ -442,7 +521,86 @@
             'toast.newsletterSuccess': 'أهلاً بك في NŌR & CLAY! استخدم كود <span dir="ltr" class="bidi-ltr font-semibold">SANCTUARY10</span> لخصم 10%.',
 
             // Currency unit
-            'currency.unit': 'ج.م'
+            'currency.unit': 'ج.م',
+            'footer.adminLink': 'لوحة إدارة الاستوديو',
+
+            // Admin Dashboard
+            'admin.metaTitle': 'NŌR & CLAY | لوحة إدارة الاستوديو',
+            'admin.metaDescription': 'إدارة منتجات شموع NŌR & CLAY والأسعار والوصف بالعربية والإنجليزية والصور مباشرة عبر Supabase.',
+            'admin.badge': 'لوحة الإدارة',
+            'admin.viewStore': 'عرض المتجر',
+            'admin.signOut': 'تسجيل الخروج',
+            'admin.setupBadge': 'مطلوب ربط Supabase',
+            'admin.setupTitle': 'اربط مشروع Supabase الخاص بك',
+            'admin.setupDesc': 'الصق رابط مشروع Supabase ومفتاح Publishable (anon) العام أدناه للتجربة الفورية، أو احفظهما داخل ملف js/supabase-config.js ليظهر التحديث لكل الزوّار.',
+            'admin.setupUrlLabel': 'رابط مشروع Supabase (Project URL)',
+            'admin.setupKeyLabel': 'المفتاح العام (Publishable / Anon Key)',
+            'admin.setupKeyNote': 'استخدم المفتاح العام فقط (anon/publishable) — لا تضع مفتاح service_role السري أبداً.',
+            'admin.setupConnectBtn': 'حفظ والاتصال',
+            'admin.setupResetBtn': 'مسح المفاتيح المحفوظة',
+            'admin.setupInvalid': 'يرجى إدخال رابط https:// صحيح ومفتاح Publishable (anon) سليم.',
+            'admin.setupConnected': 'تم الاتصال بـ Supabase! سجّل الدخول بحساب الأدمن أدناه.',
+            'admin.localConfigBanner': 'تستخدم حالياً مفاتيح Supabase المحفوظة في المتصفح للتجربة. أضفها داخل ملف js/supabase-config.js ليرى كل الزوّار التحديثات المباشرة.',
+            'admin.loginEyebrow': 'بوابة المؤسّسين',
+            'admin.loginTitle': 'تسجيل الدخول لإدارة المنتجات',
+            'admin.loginSubtitle': 'عدّل الشموع والأسعار بالجنيه المصري والوصف العربي/الإنجليزي وصور المنتجات.',
+            'admin.emailLabel': 'البريد الإلكتروني للأدمن',
+            'admin.passwordLabel': 'كلمة المرور',
+            'admin.loginBtn': 'دخول إلى لوحة الإدارة',
+            'admin.signingIn': 'جارٍ تسجيل الدخول...',
+            'admin.backToStore': 'العودة إلى متجر NŌR & CLAY',
+            'admin.kpiTotal': 'إجمالي الشموع',
+            'admin.kpiActive': 'معروضة بالمتجر',
+            'admin.kpiHidden': 'مسودّات مخفية',
+            'admin.kpiAvgPrice': 'متوسط السعر',
+            'admin.searchPlaceholder': 'ابحث بالاسم العربي أو الإنجليزي...',
+            'admin.allCategories': 'كل الفئات',
+            'admin.addProductBtn': 'إضافة شمعة جديدة',
+            'admin.refreshBtn': 'تحديث',
+            'admin.loadingProducts': 'جارٍ تحميل الشموع من Supabase...',
+            'admin.noProductsTitle': 'لا توجد شموع حالياً',
+            'admin.noProductsSub': 'اضغط على «إضافة شمعة جديدة» لنشر أول منتج.',
+            'admin.statusActive': 'منشور',
+            'admin.statusHidden': 'مخفي',
+            'admin.quickPriceLabel': 'السعر (ج.م)',
+            'admin.savePriceBtn': 'حفظ',
+            'admin.editBtn': 'تعديل',
+            'admin.deleteBtn': 'حذف',
+            'admin.hideBtn': 'إخفاء',
+            'admin.showBtn': 'نشر',
+            'admin.modalAddTitle': 'إضافة شمعة جديدة',
+            'admin.modalEditTitle': 'تعديل الشمعة',
+            'admin.imageSectionTitle': 'صورة المنتج',
+            'admin.uploadLabel': 'رفع صورة إلى Supabase Storage',
+            'admin.uploadHint': 'PNG أو JPG أو WEBP (يفضّل نسبة 4:5 طولية، بحد أقصى 5 ميجا)',
+            'admin.uploading': 'جارٍ رفع الصورة...',
+            'admin.uploadSuccess': 'تم رفع الصورة إلى Supabase Storage بنجاح!',
+            'admin.imageUrlLabel': 'أو رابط الصورة المباشر',
+            'admin.nameEnLabel': 'اسم المنتج (بالإنجليزية) *',
+            'admin.nameArLabel': 'اسم المنتج (بالعربية)',
+            'admin.categoryLabel': 'الفئة *',
+            'admin.priceLabel': 'السعر (ج.م) *',
+            'admin.sortOrderLabel': 'ترتيب العرض',
+            'admin.burnEnLabel': 'مدة الاحتراق (بالإنجليزية)',
+            'admin.burnArLabel': 'مدة الاحتراق (بالعربية)',
+            'admin.scentLabel': 'العطر الافتراضي',
+            'admin.colorLabel': 'لون الشمع الافتراضي',
+            'admin.badgeEnLabel': 'الشارة (بالإنجليزية)',
+            'admin.badgeArLabel': 'الشارة (بالعربية)',
+            'admin.descEnLabel': 'الوصف (بالإنجليزية)',
+            'admin.descArLabel': 'الوصف (بالعربية)',
+            'admin.activeToggleLabel': 'ظاهر في المتجر للزوّار (منشور)',
+            'admin.cancelBtn': 'إلغاء',
+            'admin.saveProductBtn': 'حفظ الشمعة',
+            'admin.saving': 'جارٍ الحفظ...',
+            'admin.deleteTitle': 'حذف الشمعة؟',
+            'admin.deleteConfirmText': 'سيتم حذف «{name}» نهائياً من قاعدة بيانات Supabase.',
+            'admin.deleteConfirmBtn': 'نعم، احذف',
+            'admin.toastSaved': 'تم حفظ «{name}» بنجاح!',
+            'admin.toastPriceUpdated': 'تم تحديث السعر إلى {price}!',
+            'admin.toastDeleted': 'تم حذف «{name}» من المتجر.',
+            'admin.toastStatusUpdated': 'تم تحديث حالة العرض لـ «{name}».',
+            'admin.toastSignedOut': 'تم تسجيل الخروج بأمان.'
         }
     };
 
@@ -609,7 +767,7 @@
     }
 
     function translateProduct(product) {
-        if (currentLang !== 'ar' || !PRODUCT_AR[product.id]) {
+        if (currentLang !== 'ar') {
             return {
                 name: product.name,
                 category: product.category,
@@ -620,15 +778,15 @@
                 description: product.description
             };
         }
-        const ar = PRODUCT_AR[product.id];
+        const ar = PRODUCT_AR[product.id] || {};
         return {
-            name: ar.name,
+            name: product.nameAr || ar.name || product.name,
             category: translateCategory(product.category),
-            badge: ar.badge,
-            burnTime: ar.burnTime,
+            badge: product.badgeAr || ar.badge || product.badge,
+            burnTime: product.burnTimeAr || ar.burnTime || product.burnTime,
             defaultScent: translateScent(product.defaultScent),
             defaultColor: translateColor(product.defaultColor),
-            description: ar.description
+            description: product.descriptionAr || ar.description || product.description
         };
     }
 
@@ -637,11 +795,14 @@
         const q = query.toLowerCase().trim();
         const ar = PRODUCT_AR[product.id] || {};
         const fields = [
-            product.name,
-            product.defaultScent,
-            product.description,
-            product.category,
-            product.badge,
+            product.name || '',
+            product.nameAr || '',
+            product.defaultScent || '',
+            product.description || '',
+            product.descriptionAr || '',
+            product.category || '',
+            product.badge || '',
+            product.badgeAr || '',
             ar.name || '',
             ar.description || '',
             SCENT_AR[product.defaultScent] || '',
@@ -693,11 +854,15 @@
         html.setAttribute('lang', currentLang);
         html.setAttribute('dir', currentLang === 'ar' ? 'rtl' : 'ltr');
 
-        // Document Title & Meta Description
-        document.title = t('meta.title');
+        // Page-aware Document Title & Meta Description
+        const pageKey = html.getAttribute('data-i18n-page');
+        const titleKey = pageKey === 'admin' ? 'admin.metaTitle' : 'meta.title';
+        const descKey = pageKey === 'admin' ? 'admin.metaDescription' : 'meta.description';
+
+        document.title = t(titleKey);
         const metaDesc = document.querySelector('meta[name="description"]');
         if (metaDesc) {
-            metaDesc.setAttribute('content', t('meta.description'));
+            metaDesc.setAttribute('content', t(descKey));
         }
 
         // Standard textContent elements

@@ -1,0 +1,499 @@
+<!DOCTYPE html>
+<html lang="en" dir="ltr" data-i18n-page="admin" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>NŌR & CLAY | Studio Admin Dashboard</title>
+    <meta name="description" content="Manage NŌR & CLAY candle catalog items, pricing, bilingual descriptions, and product photography via Supabase.">
+
+    <!-- Early Theme & Language Boot Script (Prevents white flash & RTL flicker before paint) -->
+    <script>
+        (function () {
+            var root = document.documentElement;
+            root.classList.add('no-theme-transition');
+            try {
+                var theme = localStorage.getItem('nc-theme');
+                if (theme !== 'dark' && theme !== 'light') {
+                    theme = window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light';
+                }
+                root.setAttribute('data-theme', theme);
+                var lang = localStorage.getItem('nc-lang');
+                if (lang === 'ar' || lang === 'en') {
+                    root.setAttribute('lang', lang);
+                    root.setAttribute('dir', lang === 'ar' ? 'rtl' : 'ltr');
+                } else {
+                    root.setAttribute('lang', 'en');
+                    root.setAttribute('dir', 'ltr');
+                }
+            } catch (e) {
+                root.setAttribute('data-theme', 'light');
+                root.setAttribute('lang', 'en');
+                root.setAttribute('dir', 'ltr');
+            }
+        })();
+    </script>
+
+    <!-- Shared Theme, Dark Mode & Arabic RTL Stylesheet -->
+    <link rel="stylesheet" href="css/theme.css">
+
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+
+    <!-- Google Fonts: EN + AR Pairing -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Amiri:ital,wght@0,400;0,700;1,400;1,700&family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;0,700;1,400;1,600&family=IBM+Plex+Sans+Arabic:wght@300;400;500;600;700&family=Plus+Jakarta+Sans:wght@300;400;500;600&display=swap" rel="stylesheet">
+
+    <!-- Phosphor Icons -->
+    <script src="https://unpkg.com/@phosphor-icons/web"></script>
+
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        cream: 'rgb(var(--color-cream-rgb) / <alpha-value>)',
+                        alabaster: 'rgb(var(--color-alabaster-rgb) / <alpha-value>)',
+                        sand: 'rgb(var(--color-sand-rgb) / <alpha-value>)',
+                        terracotta: {
+                            DEFAULT: 'rgb(var(--color-terracotta-rgb) / <alpha-value>)',
+                            dark: 'rgb(var(--color-terracotta-dark-rgb) / <alpha-value>)',
+                            light: 'rgb(var(--color-terracotta-light-rgb) / <alpha-value>)'
+                        },
+                        sage: {
+                            DEFAULT: 'rgb(var(--color-sage-rgb) / <alpha-value>)',
+                            dark: 'rgb(var(--color-sage-dark-rgb) / <alpha-value>)',
+                            light: 'rgb(var(--color-sage-light-rgb) / <alpha-value>)'
+                        },
+                        espresso: 'rgb(var(--color-espresso-rgb) / <alpha-value>)',
+                        charcoal: 'rgb(var(--color-charcoal-rgb) / <alpha-value>)',
+                        gold: 'rgb(var(--color-gold-rgb) / <alpha-value>)'
+                    },
+                    fontFamily: {
+                        serif: ['"Cormorant Garamond"', 'Georgia', 'serif'],
+                        sans: ['"Plus Jakarta Sans"', 'system-ui', 'sans-serif'],
+                    },
+                    boxShadow: {
+                        'soft': 'var(--shadow-soft)',
+                        'floating': 'var(--shadow-floating)',
+                    }
+                }
+            }
+        }
+    </script>
+</head>
+<body class="antialiased min-h-screen flex flex-col">
+
+    <!-- Sticky Admin Header -->
+    <header class="sticky top-0 z-40 bg-cream/95 backdrop-blur-md border-b border-sand/70">
+        <div class="max-w-7xl mx-auto px-3 sm:px-6 lg:px-8 h-16 sm:h-20 flex items-center justify-between gap-2">
+            <!-- Brand + Admin Pill -->
+            <div class="flex items-center gap-2.5 sm:gap-3 min-w-0">
+                <a href="index.html" class="group shrink-0">
+                    <span dir="ltr" class="bidi-ltr nc-brand-wordmark font-serif text-lg sm:text-2xl font-semibold tracking-wider text-espresso block leading-none whitespace-nowrap">NŌR &amp; CLAY</span>
+                </a>
+                <span data-i18n="admin.badge" class="inline-flex items-center px-2.5 py-0.5 rounded-full text-[11px] font-semibold bg-terracotta/15 text-terracotta whitespace-nowrap">
+                    Studio Admin
+                </span>
+            </div>
+
+            <!-- Right Controls -->
+            <div class="flex items-center gap-1.5 sm:gap-2.5 shrink-0">
+                <a href="index.html" class="hidden sm:inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full text-xs font-medium bg-alabaster hover:bg-sand/70 text-espresso border border-sand transition">
+                    <i class="ph ph-storefront text-sm"></i>
+                    <span data-i18n="admin.viewStore">View Storefront</span>
+                </a>
+
+                <!-- Theme Toggle -->
+                <button id="theme-toggle-btn" type="button" aria-label="Switch to dark mode" aria-pressed="false" title="Switch to dark mode" class="nc-control-btn nc-theme-btn">
+                    <i class="ph ph-moon text-base sm:text-lg" aria-hidden="true"></i>
+                </button>
+
+                <!-- Language Toggle -->
+                <button id="lang-toggle-btn" type="button" aria-label="Switch language to Arabic" title="التبديل إلى العربية" class="nc-control-btn nc-lang-btn">
+                    عربي
+                </button>
+
+                <!-- Sign Out (Shown when authenticated) -->
+                <button id="admin-signout-btn" type="button" class="hidden inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full text-xs font-medium bg-espresso hover:bg-terracotta text-cream transition">
+                    <i class="ph ph-sign-out text-sm"></i>
+                    <span data-i18n="admin.signOut" class="hidden sm:inline">Sign Out</span>
+                </button>
+            </div>
+        </div>
+    </header>
+
+    <!-- Main Container -->
+    <main class="flex-1 max-w-7xl w-full mx-auto px-4 sm:px-6 lg:px-8 py-8 sm:py-12">
+
+        <!-- 1. Supabase Setup Section (Shown only when js/supabase-config.js has placeholder keys) -->
+        <section id="setup-section" class="hidden max-w-xl mx-auto">
+            <div class="bg-alabaster/80 border border-sand rounded-3xl p-6 sm:p-8 shadow-soft space-y-5">
+                <div class="text-center space-y-2">
+                    <span class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-terracotta/15 text-terracotta text-xs font-semibold">
+                        <i class="ph-fill ph-database"></i>
+                        <span data-i18n="admin.setupBadge">Supabase Setup Required</span>
+                    </span>
+                    <h1 data-i18n="admin.setupTitle" class="font-serif text-3xl text-espresso">Connect Your Supabase Project</h1>
+                    <p data-i18n="admin.setupDesc" class="text-xs sm:text-sm text-charcoal/85 leading-relaxed">
+                        Paste your public Supabase Project URL and Publishable (anon) key below to test immediately, or save them in js/supabase-config.js for all visitors.
+                    </p>
+                </div>
+
+                <form id="supabase-setup-form" class="space-y-4">
+                    <div>
+                        <label for="setup-supabase-url" data-i18n="admin.setupUrlLabel" class="block text-xs font-semibold uppercase tracking-wider text-charcoal mb-1.5">
+                            Supabase Project URL
+                        </label>
+                        <input id="setup-supabase-url" type="url" dir="ltr" required placeholder="https://xxxxxxxxxxxx.supabase.co"
+                            class="w-full px-4 py-3 rounded-xl bg-cream border border-sand text-sm text-espresso focus:outline-none focus:border-terracotta">
+                    </div>
+
+                    <div>
+                        <label for="setup-supabase-key" data-i18n="admin.setupKeyLabel" class="block text-xs font-semibold uppercase tracking-wider text-charcoal mb-1.5">
+                            Publishable / Anon Public Key
+                        </label>
+                        <input id="setup-supabase-key" type="text" dir="ltr" required placeholder="sb_publishable_... or eyJhbGciOi..."
+                            class="w-full px-4 py-3 rounded-xl bg-cream border border-sand text-sm text-espresso focus:outline-none focus:border-terracotta">
+                        <p data-i18n="admin.setupKeyNote" class="text-[11px] text-charcoal/75 mt-1.5">
+                            Use the public anon/publishable key only — never paste your secret service_role key.
+                        </p>
+                    </div>
+
+                    <p id="setup-error-msg" class="hidden text-xs text-terracotta font-medium"></p>
+
+                    <button type="submit" data-i18n="admin.setupConnectBtn"
+                        class="w-full py-3.5 rounded-2xl nc-btn-terracotta font-medium text-sm transition shadow-soft">
+                        Save &amp; Connect
+                    </button>
+                </form>
+
+                <div class="pt-3 border-t border-sand text-center">
+                    <a href="index.html" data-i18n="admin.backToStore" class="text-xs text-charcoal/80 hover:text-terracotta transition">
+                        Back to NŌR &amp; CLAY Storefront
+                    </a>
+                </div>
+            </div>
+        </section>
+
+        <!-- 2. Admin Sign-In Section -->
+        <section id="login-section" class="hidden max-w-md mx-auto">
+            <div class="bg-alabaster/80 border border-sand rounded-3xl p-6 sm:p-8 shadow-soft space-y-6">
+                <div class="text-center space-y-1.5">
+                    <span data-i18n="admin.loginEyebrow" class="text-xs uppercase tracking-[0.2em] text-terracotta font-semibold">Founders Portal</span>
+                    <h1 data-i18n="admin.loginTitle" class="font-serif text-3xl text-espresso">Sign In to Manage Catalog</h1>
+                    <p data-i18n="admin.loginSubtitle" class="text-xs sm:text-sm text-charcoal/85">
+                        Update candles, EGP prices, Arabic/English copy, and product photos.
+                    </p>
+                </div>
+
+                <form id="admin-login-form" class="space-y-4">
+                    <div>
+                        <label for="admin-email" data-i18n="admin.emailLabel" class="block text-xs font-semibold uppercase tracking-wider text-charcoal mb-1.5">
+                            Admin Email
+                        </label>
+                        <input id="admin-email" type="email" required autocomplete="email" placeholder="admin@norandclay.eg"
+                            class="w-full px-4 py-3 rounded-xl bg-cream border border-sand text-sm text-espresso focus:outline-none focus:border-terracotta">
+                    </div>
+
+                    <div>
+                        <label for="admin-password" data-i18n="admin.passwordLabel" class="block text-xs font-semibold uppercase tracking-wider text-charcoal mb-1.5">
+                            Password
+                        </label>
+                        <input id="admin-password" type="password" required autocomplete="current-password" placeholder="••••••••"
+                            class="w-full px-4 py-3 rounded-xl bg-cream border border-sand text-sm text-espresso focus:outline-none focus:border-terracotta">
+                    </div>
+
+                    <p id="login-error-msg" class="hidden text-xs text-terracotta font-medium"></p>
+
+                    <button id="login-submit-btn" type="submit"
+                        class="w-full py-3.5 rounded-2xl bg-espresso hover:bg-terracotta text-cream font-medium text-sm transition shadow-soft">
+                        <span data-i18n="admin.loginBtn">Sign In to Dashboard</span>
+                    </button>
+                </form>
+
+                <div class="pt-3 border-t border-sand flex items-center justify-between gap-2 text-xs">
+                    <a href="index.html" data-i18n="admin.backToStore" class="text-charcoal/80 hover:text-terracotta transition">
+                        Back to NŌR &amp; CLAY Storefront
+                    </a>
+                    <button id="reset-local-config-btn" type="button" data-i18n="admin.setupResetBtn" class="hidden text-terracotta hover:underline">
+                        Clear Saved Keys
+                    </button>
+                </div>
+            </div>
+        </section>
+
+        <!-- 3. Authenticated Admin Dashboard Section -->
+        <section id="dashboard-section" class="hidden space-y-6">
+
+            <!-- Local Config Notice Banner (only if using browser-saved keys instead of js/supabase-config.js) -->
+            <div id="local-config-notice" class="hidden p-4 rounded-2xl bg-terracotta/10 border border-terracotta/30 flex flex-col sm:flex-row sm:items-center justify-between gap-3 text-xs text-espresso">
+                <div class="flex items-start gap-2.5">
+                    <i class="ph-fill ph-info text-terracotta text-lg shrink-0 mt-0.5"></i>
+                    <span data-i18n="admin.localConfigBanner">Using browser-saved Supabase keys for testing. Add them to js/supabase-config.js so all storefront visitors see live updates.</span>
+                </div>
+                <button id="banner-reset-keys-btn" type="button" data-i18n="admin.setupResetBtn" class="text-terracotta font-semibold hover:underline whitespace-nowrap self-end sm:self-auto">
+                    Clear Saved Keys
+                </button>
+            </div>
+
+            <!-- KPI Summary Strip -->
+            <div class="grid grid-cols-2 lg:grid-cols-4 gap-4">
+                <div class="p-5 rounded-2xl bg-alabaster/80 border border-sand">
+                    <p data-i18n="admin.kpiTotal" class="text-xs text-charcoal/80">Total Candles</p>
+                    <p id="kpi-total" class="font-serif text-3xl font-semibold text-espresso mt-1">0</p>
+                </div>
+                <div class="p-5 rounded-2xl bg-alabaster/80 border border-sand">
+                    <p data-i18n="admin.kpiActive" class="text-xs text-charcoal/80">Live on Store</p>
+                    <p id="kpi-active" class="font-serif text-3xl font-semibold text-sage-dark mt-1">0</p>
+                </div>
+                <div class="p-5 rounded-2xl bg-alabaster/80 border border-sand">
+                    <p data-i18n="admin.kpiHidden" class="text-xs text-charcoal/80">Hidden Drafts</p>
+                    <p id="kpi-hidden" class="font-serif text-3xl font-semibold text-terracotta mt-1">0</p>
+                </div>
+                <div class="p-5 rounded-2xl bg-alabaster/80 border border-sand">
+                    <p data-i18n="admin.kpiAvgPrice" class="text-xs text-charcoal/80">Average Price</p>
+                    <p id="kpi-avg-price" class="font-serif text-3xl font-semibold text-espresso mt-1">0 EGP</p>
+                </div>
+            </div>
+
+            <!-- Toolbar -->
+            <div class="flex flex-col md:flex-row items-stretch md:items-center justify-between gap-3 p-4 rounded-2xl bg-alabaster/70 border border-sand">
+                <div class="flex flex-col sm:flex-row items-stretch sm:items-center gap-3 flex-1">
+                    <div class="relative flex-1">
+                        <i class="ph ph-magnifying-glass text-charcoal/60 text-base absolute start-3.5 top-1/2 -translate-y-1/2 pointer-events-none"></i>
+                        <input id="admin-search-input" type="text"
+                            placeholder="Search products by English or Arabic name..."
+                            data-i18n-placeholder="admin.searchPlaceholder"
+                            class="w-full ps-10 pe-4 py-2.5 rounded-xl bg-cream border border-sand text-sm text-espresso focus:outline-none focus:border-terracotta">
+                    </div>
+                    <select id="admin-category-filter" class="px-3.5 py-2.5 rounded-xl bg-cream border border-sand text-xs sm:text-sm font-medium text-espresso focus:outline-none focus:border-terracotta">
+                        <option value="all" data-i18n="admin.allCategories">All Categories</option>
+                        <option value="Sculptural/Decorative" data-i18n="catalog.filterSculptural">Sculptural / Decorative</option>
+                        <option value="Jar Candles" data-i18n="catalog.filterJars">Jar Candles</option>
+                        <option value="Gift Sets" data-i18n="catalog.filterGifts">Gift Sets</option>
+                        <option value="Seasonal" data-i18n="catalog.filterSeasonal">Seasonal Editions</option>
+                    </select>
+                </div>
+
+                <div class="flex items-center gap-2.5">
+                    <button id="admin-refresh-btn" type="button" class="px-3.5 py-2.5 rounded-xl bg-cream hover:bg-sand/70 border border-sand text-xs sm:text-sm font-medium text-espresso transition inline-flex items-center gap-1.5">
+                        <i class="ph ph-arrows-clockwise text-base"></i>
+                        <span data-i18n="admin.refreshBtn">Refresh</span>
+                    </button>
+                    <button id="admin-add-btn" type="button" class="flex-1 sm:flex-none px-5 py-2.5 rounded-xl nc-btn-terracotta text-xs sm:text-sm font-medium transition shadow-soft inline-flex items-center justify-center gap-1.5">
+                        <i class="ph ph-plus-circle text-base"></i>
+                        <span data-i18n="admin.addProductBtn">Add New Candle</span>
+                    </button>
+                </div>
+            </div>
+
+            <!-- Admin Products Grid -->
+            <div id="admin-products-grid" class="grid grid-cols-1 md:grid-cols-2 xl:grid-cols-3 gap-5">
+                <!-- Populated by js/admin.js -->
+            </div>
+
+            <!-- Signed-In Footer Meta -->
+            <div class="pt-4 border-t border-sand/70 flex flex-col sm:flex-row items-center justify-between gap-2 text-xs text-charcoal/75">
+                <span><span data-i18n="admin.emailLabel">Admin Email</span>: <strong id="admin-user-email" dir="ltr" class="bidi-ltr text-espresso"></strong></span>
+                <a href="index.html" data-i18n="admin.viewStore" class="hover:text-terracotta transition">View Storefront</a>
+            </div>
+        </section>
+    </main>
+
+    <!-- Add / Edit Candle Modal -->
+    <div id="product-modal" class="fixed inset-0 z-50 hidden flex items-center justify-center p-4 nc-backdrop backdrop-blur-sm overflow-y-auto">
+        <div class="bg-cream rounded-3xl max-w-2xl w-full max-h-[90vh] overflow-y-auto p-6 sm:p-8 border border-sand shadow-floating relative my-auto">
+            <button id="product-modal-close" type="button" aria-label="Close modal" data-i18n-aria-label="modal.closeAria"
+                class="absolute top-5 end-5 w-9 h-9 rounded-full bg-alabaster hover:bg-sand flex items-center justify-center text-espresso transition">
+                <i class="ph ph-x text-lg"></i>
+            </button>
+
+            <h2 id="product-modal-heading" data-i18n="admin.modalAddTitle" class="font-serif text-3xl text-espresso pe-10 mb-6">
+                Add New Candle
+            </h2>
+
+            <form id="product-form" class="space-y-5">
+                <input type="hidden" id="field-id">
+
+                <!-- Image Upload & Live Preview -->
+                <div class="p-4 rounded-2xl bg-alabaster/80 border border-sand space-y-3">
+                    <p data-i18n="admin.imageSectionTitle" class="text-xs font-semibold uppercase tracking-wider text-charcoal">Product Image</p>
+                    <div class="flex flex-col sm:flex-row items-center gap-4">
+                        <div class="w-24 h-28 rounded-2xl overflow-hidden bg-sand border border-sand shrink-0">
+                            <img id="field-image-preview" src="https://placehold.co/400x500/E6DEC8/2C2523?text=Preview" alt="Preview" class="w-full h-full object-cover">
+                        </div>
+                        <div class="flex-1 w-full space-y-2.5">
+                            <label for="field-image-file" class="block w-full p-3.5 rounded-xl border-2 border-dashed border-sand hover:border-terracotta bg-cream text-center cursor-pointer transition">
+                                <i class="ph ph-upload-simple text-xl text-terracotta block mb-1"></i>
+                                <span id="upload-status-text" data-i18n="admin.uploadLabel" class="text-xs font-semibold text-espresso block">Upload Photo to Supabase Storage</span>
+                                <span data-i18n="admin.uploadHint" class="text-[11px] text-charcoal/70 block mt-0.5">PNG, JPG, or WEBP (recommended 4:5 portrait, max 5 MB)</span>
+                                <input id="field-image-file" type="file" accept="image/*" class="hidden">
+                            </label>
+                            <div>
+                                <label for="field-image-url" data-i18n="admin.imageUrlLabel" class="block text-[11px] font-medium text-charcoal/80 mb-1">Or Image URL</label>
+                                <input id="field-image-url" type="url" dir="ltr" placeholder="https://..."
+                                    class="w-full px-3 py-2 rounded-xl bg-cream border border-sand text-xs text-espresso focus:outline-none focus:border-terracotta">
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Names (EN + AR) -->
+                <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                    <div>
+                        <label for="field-name-en" data-i18n="admin.nameEnLabel" class="block text-xs font-semibold uppercase tracking-wider text-charcoal mb-1.5">Product Name (English) *</label>
+                        <input id="field-name-en" type="text" required dir="ltr" placeholder="e.g., Nile Jasmine Apothecary Jar"
+                            class="w-full px-3.5 py-2.5 rounded-xl bg-alabaster border border-sand text-sm text-espresso focus:outline-none focus:border-terracotta">
+                    </div>
+                    <div>
+                        <label for="field-name-ar" data-i18n="admin.nameArLabel" class="block text-xs font-semibold uppercase tracking-wider text-charcoal mb-1.5">Product Name (Arabic)</label>
+                        <input id="field-name-ar" type="text" dir="rtl" placeholder="مثال: إناء ياسمين النيل الزجاجي"
+                            class="w-full px-3.5 py-2.5 rounded-xl bg-alabaster border border-sand text-sm text-espresso focus:outline-none focus:border-terracotta">
+                    </div>
+                </div>
+
+                <!-- Category, Price, Display Order -->
+                <div class="grid grid-cols-1 sm:grid-cols-3 gap-4">
+                    <div>
+                        <label for="field-category" data-i18n="admin.categoryLabel" class="block text-xs font-semibold uppercase tracking-wider text-charcoal mb-1.5">Category *</label>
+                        <select id="field-category" required class="w-full px-3 py-2.5 rounded-xl bg-alabaster border border-sand text-sm text-espresso focus:outline-none focus:border-terracotta">
+                            <option value="Sculptural/Decorative" data-i18n="catalog.filterSculptural">Sculptural / Decorative</option>
+                            <option value="Jar Candles" data-i18n="catalog.filterJars">Jar Candles</option>
+                            <option value="Gift Sets" data-i18n="catalog.filterGifts">Gift Sets</option>
+                            <option value="Seasonal" data-i18n="catalog.filterSeasonal">Seasonal Editions</option>
+                        </select>
+                    </div>
+                    <div>
+                        <label for="field-price" data-i18n="admin.priceLabel" class="block text-xs font-semibold uppercase tracking-wider text-charcoal mb-1.5">Price (EGP) *</label>
+                        <input id="field-price" type="number" min="0" step="1" required placeholder="580"
+                            class="w-full px-3.5 py-2.5 rounded-xl bg-alabaster border border-sand text-sm text-espresso focus:outline-none focus:border-terracotta">
+                    </div>
+                    <div>
+                        <label for="field-sort-order" data-i18n="admin.sortOrderLabel" class="block text-xs font-semibold uppercase tracking-wider text-charcoal mb-1.5">Display Order</label>
+                        <input id="field-sort-order" type="number" min="1" step="1" value="10"
+                            class="w-full px-3.5 py-2.5 rounded-xl bg-alabaster border border-sand text-sm text-espresso focus:outline-none focus:border-terracotta">
+                    </div>
+                </div>
+
+                <!-- Burn Time (EN + AR) -->
+                <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                    <div>
+                        <label for="field-burn-en" data-i18n="admin.burnEnLabel" class="block text-xs font-semibold uppercase tracking-wider text-charcoal mb-1.5">Burn Time (English)</label>
+                        <input id="field-burn-en" type="text" dir="ltr" value="45 hrs" placeholder="45 hrs"
+                            class="w-full px-3.5 py-2.5 rounded-xl bg-alabaster border border-sand text-sm text-espresso focus:outline-none focus:border-terracotta">
+                    </div>
+                    <div>
+                        <label for="field-burn-ar" data-i18n="admin.burnArLabel" class="block text-xs font-semibold uppercase tracking-wider text-charcoal mb-1.5">Burn Time (Arabic)</label>
+                        <input id="field-burn-ar" type="text" dir="rtl" value="45 ساعة" placeholder="45 ساعة"
+                            class="w-full px-3.5 py-2.5 rounded-xl bg-alabaster border border-sand text-sm text-espresso focus:outline-none focus:border-terracotta">
+                    </div>
+                </div>
+
+                <!-- Default Scent & Color -->
+                <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                    <div>
+                        <label for="field-scent" data-i18n="admin.scentLabel" class="block text-xs font-semibold uppercase tracking-wider text-charcoal mb-1.5">Default Scent</label>
+                        <select id="field-scent" class="w-full px-3 py-2.5 rounded-xl bg-alabaster border border-sand text-sm text-espresso focus:outline-none focus:border-terracotta">
+                            <option value="Nile Jasmine & Neroli">Nile Jasmine &amp; Neroli</option>
+                            <option value="Alexandria Fig & Cedar">Alexandria Fig &amp; Cedar</option>
+                            <option value="Siwa Amber & Oud">Siwa Amber &amp; Oud</option>
+                            <option value="White Tea & Sage">White Tea &amp; Sage</option>
+                            <option value="Roasted Cardamom & Vanilla">Roasted Cardamom &amp; Vanilla</option>
+                            <option value="Unscented (Pure Organic Beeswax)">Unscented (Pure Organic Beeswax)</option>
+                        </select>
+                    </div>
+                    <div>
+                        <label for="field-color" data-i18n="admin.colorLabel" class="block text-xs font-semibold uppercase tracking-wider text-charcoal mb-1.5">Default Wax Color</label>
+                        <select id="field-color" class="w-full px-3 py-2.5 rounded-xl bg-alabaster border border-sand text-sm text-espresso focus:outline-none focus:border-terracotta">
+                            <option value="Warm Cream">Warm Cream</option>
+                            <option value="Terracotta Blush">Terracotta Blush</option>
+                            <option value="Olive Sage">Olive Sage</option>
+                        </select>
+                    </div>
+                </div>
+
+                <!-- Badges (EN + AR) -->
+                <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                    <div>
+                        <label for="field-badge-en" data-i18n="admin.badgeEnLabel" class="block text-xs font-semibold uppercase tracking-wider text-charcoal mb-1.5">Badge (English)</label>
+                        <input id="field-badge-en" type="text" dir="ltr" value="Signature" placeholder="Bestseller"
+                            class="w-full px-3.5 py-2.5 rounded-xl bg-alabaster border border-sand text-sm text-espresso focus:outline-none focus:border-terracotta">
+                    </div>
+                    <div>
+                        <label for="field-badge-ar" data-i18n="admin.badgeArLabel" class="block text-xs font-semibold uppercase tracking-wider text-charcoal mb-1.5">Badge (Arabic)</label>
+                        <input id="field-badge-ar" type="text" dir="rtl" value="مميّزة" placeholder="الأكثر مبيعاً"
+                            class="w-full px-3.5 py-2.5 rounded-xl bg-alabaster border border-sand text-sm text-espresso focus:outline-none focus:border-terracotta">
+                    </div>
+                </div>
+
+                <!-- Descriptions (EN + AR) -->
+                <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                    <div>
+                        <label for="field-desc-en" data-i18n="admin.descEnLabel" class="block text-xs font-semibold uppercase tracking-wider text-charcoal mb-1.5">Description (English)</label>
+                        <textarea id="field-desc-en" rows="3" dir="ltr"
+                            class="w-full px-3.5 py-2.5 rounded-xl bg-alabaster border border-sand text-sm text-espresso focus:outline-none focus:border-terracotta"></textarea>
+                    </div>
+                    <div>
+                        <label for="field-desc-ar" data-i18n="admin.descArLabel" class="block text-xs font-semibold uppercase tracking-wider text-charcoal mb-1.5">Description (Arabic)</label>
+                        <textarea id="field-desc-ar" rows="3" dir="rtl"
+                            class="w-full px-3.5 py-2.5 rounded-xl bg-alabaster border border-sand text-sm text-espresso focus:outline-none focus:border-terracotta"></textarea>
+                    </div>
+                </div>
+
+                <!-- Active Toggle -->
+                <label class="flex items-center gap-2.5 cursor-pointer select-none">
+                    <input id="field-is-active" type="checkbox" checked class="w-4 h-4 accent-[#C86D51] rounded">
+                    <span data-i18n="admin.activeToggleLabel" class="text-sm text-espresso font-medium">Visible on storefront (Live)</span>
+                </label>
+
+                <p id="product-form-error" class="hidden text-xs text-terracotta font-medium"></p>
+
+                <!-- Form Actions -->
+                <div class="pt-4 border-t border-sand flex items-center justify-end gap-3">
+                    <button id="product-modal-cancel" type="button" data-i18n="admin.cancelBtn"
+                        class="px-5 py-2.5 rounded-xl bg-alabaster hover:bg-sand border border-sand text-sm font-medium text-espresso transition">
+                        Cancel
+                    </button>
+                    <button id="product-save-btn" type="submit"
+                        class="px-6 py-2.5 rounded-xl nc-btn-terracotta text-sm font-medium transition shadow-soft">
+                        <span data-i18n="admin.saveProductBtn">Save Candle</span>
+                    </button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <!-- Delete Confirmation Modal -->
+    <div id="delete-modal" class="fixed inset-0 z-50 hidden flex items-center justify-center p-4 nc-backdrop backdrop-blur-sm">
+        <div class="bg-cream rounded-3xl max-w-md w-full p-6 border border-sand shadow-floating space-y-4">
+            <div class="flex items-center gap-3">
+                <div class="w-10 h-10 rounded-full bg-terracotta/15 text-terracotta flex items-center justify-center shrink-0">
+                    <i class="ph ph-trash text-xl"></i>
+                </div>
+                <h3 data-i18n="admin.deleteTitle" class="font-serif text-2xl text-espresso">Delete Candle?</h3>
+            </div>
+            <p id="delete-confirm-text" class="text-sm text-charcoal/85 leading-relaxed"></p>
+            <div class="pt-2 flex items-center justify-end gap-3">
+                <button id="delete-cancel-btn" type="button" data-i18n="admin.cancelBtn"
+                    class="px-4 py-2.5 rounded-xl bg-alabaster hover:bg-sand border border-sand text-xs sm:text-sm font-medium text-espresso transition">
+                    Cancel
+                </button>
+                <button id="delete-confirm-btn" type="button" data-i18n="admin.deleteConfirmBtn"
+                    class="px-5 py-2.5 rounded-xl nc-btn-terracotta text-xs sm:text-sm font-medium transition">
+                    Yes, Delete
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Toast Container -->
+    <div id="toast-container" class="fixed bottom-5 end-5 z-50 flex flex-col gap-2 pointer-events-none"></div>
+
+    <!-- Supabase SDK + Shared Modules + Admin Controller -->
+    <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+    <script src="js/supabase-config.js"></script>
+    <script src="js/i18n-theme.js"></script>
+    <script src="js/admin.js"></script>
+</body>
+</html>

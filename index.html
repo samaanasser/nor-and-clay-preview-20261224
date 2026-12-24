@@ -718,8 +718,13 @@
             </div>
         </div>
 
-        <div data-i18n="footer.copyright" class="border-t border-sand/70 py-6 px-4 text-center text-xs text-charcoal/70">
-            © 2026 NŌR & CLAY Artisanal Candles Egypt. All rights reserved. Prices inclusive of VAT in EGP.
+        <div class="border-t border-sand/70 py-6 px-4 text-center text-xs text-charcoal/70 flex flex-col sm:flex-row items-center justify-center gap-2 sm:gap-4">
+            <span data-i18n="footer.copyright">© 2026 NŌR &amp; CLAY Artisanal Candles Egypt. All rights reserved. Prices inclusive of VAT in EGP.</span>
+            <span class="hidden sm:inline opacity-40" aria-hidden="true">•</span>
+            <a href="admin.html" class="inline-flex items-center gap-1 text-charcoal/75 hover:text-terracotta transition font-medium">
+                <i class="ph ph-lock-simple text-xs"></i>
+                <span data-i18n="footer.adminLink">Studio Admin</span>
+            </a>
         </div>
     </footer>
 
@@ -856,9 +861,11 @@
     <!-- Custom Toast Notification Box (No window.alert used) -->
     <div id="toast-container" class="fixed bottom-5 end-5 z-50 flex flex-col gap-2 pointer-events-none"></div>
 
+    <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+    <script src="js/supabase-config.js"></script>
     <script src="js/i18n-theme.js"></script>
     <script>
-        const products = [
+        const defaultProducts = [
             {
                 id: 'c1',
                 name: 'Ribbed Arch Pillar',
@@ -956,6 +963,8 @@
                 description: 'Includes our signature ceramic jar candle, one ribbed arch pillar, and long apothecary matches.'
             }
         ];
+
+        let products = [...defaultProducts];
 
         let currentCategory = 'all';
         let currentSearchQuery = '';
@@ -1343,6 +1352,30 @@
                 : NCApp.t('cart.checkoutConfirm');
         }
 
+        async function loadLiveProducts() {
+            if (!window.NCSupabase || !NCSupabase.isConfigured()) return;
+            const liveProducts = await NCSupabase.fetchStorefrontProducts();
+            if (!Array.isArray(liveProducts) || liveProducts.length === 0) return;
+
+            products = liveProducts;
+
+            // Keep pre-populated cart items aligned with latest Supabase price & photo
+            cart = cart.map(item => {
+                if (!item.productId) return item;
+                const match = products.find(p => p.id === item.productId);
+                if (!match) return item;
+                return {
+                    ...item,
+                    name: match.name,
+                    price: match.price,
+                    image: match.image
+                };
+            });
+
+            renderProducts();
+            updateCartUI();
+        }
+
         document.addEventListener('DOMContentLoaded', () => {
             const labelInput = document.getElementById('builder-label-input');
             if (!builderState.labelTouched && labelInput) {
@@ -1354,6 +1387,7 @@
             updateCartUI();
             updateBuilderPreview();
             syncCheckoutButtonLabel();
+            loadLiveProducts();
 
             // Re-render dynamic sections immediately when language changes
             window.addEventListener('nc:langchange', () => {
