@@ -26,14 +26,48 @@
     let cachedClient = null;
     let cachedSignature = '';
 
+    function normalizeSupabaseUrl(rawUrl) {
+        const trimmed = String(rawUrl || '').trim();
+        if (!trimmed || trimmed.includes('YOUR_SUPABASE')) return '';
+
+        // If user accidentally pasted their Supabase Dashboard URL, convert to API Project URL
+        const dashMatch = trimmed.match(/^https:\/\/supabase\.com\/dashboard\/project\/([a-z0-9]+)/i);
+        if (dashMatch && dashMatch[1]) {
+            return `https://${dashMatch[1]}.supabase.co`;
+        }
+
+        try {
+            const parsed = new URL(trimmed);
+            if (parsed.protocol !== 'https:') return '';
+            // Reject dashboard/docs URLs without a project ref
+            if (parsed.hostname === 'supabase.com' || parsed.hostname.endsWith('.supabase.com')) {
+                return '';
+            }
+            // Strip any accidental path like /rest/v1 or /auth/v1
+            return parsed.origin;
+        } catch (_) {
+            return '';
+        }
+    }
+
+    function isValidValues(url, anonKey) {
+        const normalizedUrl = normalizeSupabaseUrl(url);
+        return (
+            normalizedUrl.length > 0 &&
+            typeof anonKey === 'string' &&
+            anonKey.length > 20 &&
+            !anonKey.includes('YOUR_SUPABASE')
+        );
+    }
+
     function readConfig() {
-        let url = (DEFAULT_CONFIG.url || '').trim();
+        let url = normalizeSupabaseUrl(DEFAULT_CONFIG.url);
         let anonKey = (DEFAULT_CONFIG.anonKey || '').trim();
 
         // Allow optional browser-local config override for quick testing in admin.html
         if (!isValidValues(url, anonKey)) {
             try {
-                const storedUrl = (localStorage.getItem(OVERRIDE_KEYS.url) || '').trim();
+                const storedUrl = normalizeSupabaseUrl(localStorage.getItem(OVERRIDE_KEYS.url));
                 const storedKey = (localStorage.getItem(OVERRIDE_KEYS.anonKey) || '').trim();
                 if (isValidValues(storedUrl, storedKey)) {
                     url = storedUrl;
@@ -49,17 +83,6 @@
         };
     }
 
-    function isValidValues(url, anonKey) {
-        return (
-            typeof url === 'string' &&
-            url.startsWith('https://') &&
-            !url.includes('YOUR_SUPABASE') &&
-            typeof anonKey === 'string' &&
-            anonKey.length > 20 &&
-            !anonKey.includes('YOUR_SUPABASE')
-        );
-    }
-
     function isConfigured() {
         const cfg = readConfig();
         return isValidValues(cfg.url, cfg.anonKey);
@@ -70,7 +93,7 @@
     }
 
     function saveLocalConfig(url, anonKey) {
-        const cleanUrl = String(url || '').trim().replace(/\/+$/, '');
+        const cleanUrl = normalizeSupabaseUrl(url);
         const cleanKey = String(anonKey || '').trim();
         if (!isValidValues(cleanUrl, cleanKey)) {
             return false;
