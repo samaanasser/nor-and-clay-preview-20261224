@@ -39,7 +39,7 @@
             // Theme & Language Toggles
             'theme.toDark': 'Switch to dark mode',
             'theme.toLight': 'Switch to light mode',
-            'lang.toggleLabel': 'عربي',
+            'lang.toggleLabel': 'Ar/EN',
             'lang.toggleAria': 'Switch language to Arabic',
             'lang.toggleTitle': 'التبديل إلى العربية',
 
@@ -335,7 +335,7 @@
             // Theme & Language Toggles
             'theme.toDark': 'التبديل إلى الوضع الداكن',
             'theme.toLight': 'التبديل إلى الوضع الفاتح',
-            'lang.toggleLabel': 'EN',
+            'lang.toggleLabel': 'Ar/EN',
             'lang.toggleAria': 'Switch language to English',
             'lang.toggleTitle': 'Switch to English',
 

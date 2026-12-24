@@ -417,11 +417,15 @@ input::placeholder {
 
 .nc-lang-btn {
     height: 2rem;
-    padding-inline: 0.55rem;
-    font-size: 0.72rem;
+    padding-inline: 0.5rem;
+    font-family: var(--font-sans-en);
+    font-size: 0.7rem;
     font-weight: 600;
+    letter-spacing: 0.03em !important;
     line-height: 1;
     white-space: nowrap;
+    direction: ltr;
+    unicode-bidi: isolate;
 }
 
 @media (min-width: 640px) {
@@ -435,19 +439,6 @@ input::placeholder {
         padding-inline: 0.7rem;
         font-size: 0.75rem;
     }
-}
-
-/* Ensure the Arabic label on the English-mode toggle uses Arabic font cleanly */
-html[lang="en"] .nc-lang-btn {
-    font-family: var(--font-sans-ar);
-    letter-spacing: 0;
-    font-size: 0.78rem;
-}
-
-html[lang="ar"] .nc-lang-btn {
-    font-family: var(--font-sans-en);
-    letter-spacing: 0.04em;
-    font-size: 0.72rem;
 }
 
 /* ==========================================================================
