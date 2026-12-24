@@ -572,3 +572,71 @@ html[dir="rtl"] input[type="tel"]::placeholder {
 .slide-over {
     transition: transform 0.35s cubic-bezier(0.16, 1, 0.3, 1);
 }
+
+/* ==========================================================================
+   Mobile Responsive & Touch Ergonomics
+   ========================================================================== */
+html {
+    -webkit-text-size-adjust: 100%;
+    overflow-x: clip;
+}
+
+body {
+    overflow-x: clip;
+    -webkit-tap-highlight-color: transparent;
+}
+
+h1, h2, h3 {
+    text-wrap: balance;
+}
+
+.no-scrollbar {
+    -webkit-overflow-scrolling: touch;
+    scroll-snap-type: x proximity;
+}
+
+.no-scrollbar > * {
+    scroll-snap-align: start;
+}
+
+.nc-mobile-drawer {
+    height: 100vh;
+    height: 100dvh;
+}
+
+.nc-safe-bottom {
+    padding-bottom: max(1rem, env(safe-area-inset-bottom));
+}
+
+#custom-candle-svg {
+    max-width: 100%;
+    height: auto;
+}
+
+/* Prevent iOS Safari automatic zoom when tapping form controls on mobile */
+@media (max-width: 639px) {
+    input[type="text"],
+    input[type="email"],
+    input[type="tel"],
+    input[type="password"],
+    input[type="number"],
+    input[type="url"],
+    select,
+    textarea {
+        font-size: 16px !important;
+    }
+
+    /* Keep quick inline price inputs compact inside admin mobile cards */
+    .quick-price-input {
+        padding-block: 0.375rem;
+    }
+
+    html[lang="ar"] body {
+        line-height: 1.68;
+    }
+
+    html[lang="ar"] h1 {
+        line-height: 1.32 !important;
+    }
+}
+

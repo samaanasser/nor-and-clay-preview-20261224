@@ -34,7 +34,7 @@
     </script>
 
     <!-- Modular Theme, Dark Mode & Arabic RTL Stylesheet -->
-    <link rel="stylesheet" href="css/theme.css?v=5">
+    <link rel="stylesheet" href="css/theme.css?v=9">
 
     <!-- Tailwind CSS -->
     <script src="https://cdn.tailwindcss.com"></script>
@@ -85,8 +85,8 @@
 <body class="antialiased">
 
     <!-- Top Announcement Bar -->
-    <div class="nc-announcement text-xs md:text-sm py-2.5 px-4 text-center tracking-wide font-light">
-        <span class="inline-flex items-center justify-center gap-2">
+    <div class="nc-announcement text-[11px] sm:text-xs md:text-sm py-2 sm:py-2.5 px-3 sm:px-4 text-center tracking-wide font-light leading-snug">
+        <span class="inline-flex items-center justify-center gap-1.5 sm:gap-2">
             <i class="ph-fill ph-sparkle text-terracotta-light shrink-0"></i>
             <span data-i18n="announcement.text">Complimentary shipping across Cairo & Alexandria on orders over 1,500 EGP | 100% Natural Soy & Beeswax</span>
             <i class="ph-fill ph-sparkle text-terracotta-light shrink-0"></i>
@@ -144,101 +144,123 @@
         </div>
 
         <!-- Expandable Search Bar -->
-        <div id="search-bar-container" class="hidden border-t border-sand/60 bg-alabaster/95 px-4 py-3">
+        <div id="search-bar-container" class="hidden border-t border-sand/60 bg-alabaster/95 px-3 sm:px-4 py-2.5 sm:py-3">
             <div class="max-w-2xl mx-auto relative flex items-center">
                 <i class="ph ph-magnifying-glass text-charcoal/60 text-lg absolute start-3.5 pointer-events-none"></i>
                 <input type="text" id="product-search-input"
                     placeholder="Search by candle name, scent (e.g., Oud, Fig, Jasmine), or vessel..."
                     data-i18n-placeholder="nav.searchPlaceholder"
-                    class="w-full ps-10 pe-16 py-2 rounded-xl bg-cream border border-sand focus:outline-none focus:border-terracotta text-sm text-espresso">
-                <button id="search-clear-btn" data-i18n="nav.clear" class="absolute end-3 text-charcoal/70 hover:text-espresso text-sm">Clear</button>
+                    class="w-full ps-10 pe-16 py-2.5 sm:py-2 rounded-xl bg-cream border border-sand focus:outline-none focus:border-terracotta text-sm text-espresso">
+                <button id="search-clear-btn" data-i18n="nav.clear" class="absolute end-3 py-1 px-1.5 text-charcoal/70 hover:text-espresso text-sm">Clear</button>
             </div>
         </div>
 
         <!-- Mobile Navigation Drawer -->
-        <div id="mobile-menu" class="hidden lg:hidden bg-cream border-b border-sand px-6 py-5 space-y-4">
-            <a href="#catalog" data-i18n="nav.mobileShop" class="mobile-nav-link block text-lg font-serif font-medium text-espresso hover:text-terracotta">Shop Collection</a>
-            <a href="#custom-builder" data-i18n="nav.mobileBuild" class="mobile-nav-link block text-lg font-serif font-medium text-terracotta">Build Your Custom Candle</a>
-            <a href="#scent-guide" data-i18n="nav.mobileScents" class="mobile-nav-link block text-lg font-serif font-medium text-espresso hover:text-terracotta">Botanical Scent Library</a>
-            <a href="#our-story" data-i18n="nav.mobileStory" class="mobile-nav-link block text-lg font-serif font-medium text-espresso hover:text-terracotta">Our Story (Three Friends)</a>
+        <div id="mobile-menu" class="hidden lg:hidden bg-cream border-b border-sand px-4 py-3 space-y-1 shadow-soft">
+            <a href="#catalog" data-i18n="nav.mobileShop" class="mobile-nav-link block py-2.5 px-3 rounded-xl text-base font-serif font-medium text-espresso hover:bg-alabaster hover:text-terracotta transition">Shop Collection</a>
+            <a href="#custom-builder" data-i18n="nav.mobileBuild" class="mobile-nav-link block py-2.5 px-3 rounded-xl text-base font-serif font-medium text-terracotta hover:bg-alabaster transition">Build Your Custom Candle</a>
+            <a href="#scent-guide" data-i18n="nav.mobileScents" class="mobile-nav-link block py-2.5 px-3 rounded-xl text-base font-serif font-medium text-espresso hover:bg-alabaster hover:text-terracotta transition">Botanical Scent Library</a>
+            <a href="#our-story" data-i18n="nav.mobileStory" class="mobile-nav-link block py-2.5 px-3 rounded-xl text-base font-serif font-medium text-espresso hover:bg-alabaster hover:text-terracotta transition">Our Story (Three Friends)</a>
         </div>
     </header>
 
     <!-- Hero Section -->
-    <section class="relative overflow-hidden py-12 sm:py-20 lg:py-24 bg-gradient-to-b from-alabaster/70 to-cream">
+    <section class="relative overflow-hidden py-8 sm:py-16 lg:py-24 bg-gradient-to-b from-alabaster/70 to-cream">
         <!-- Decorative Soft Background Blobs -->
-        <div class="absolute -top-24 -start-24 w-96 h-96 rounded-full bg-terracotta/10 blur-3xl pointer-events-none"></div>
-        <div class="absolute top-1/2 -end-24 w-96 h-96 rounded-full bg-sage/15 blur-3xl pointer-events-none"></div>
+        <div class="absolute -top-24 -start-24 w-72 sm:w-96 h-72 sm:h-96 rounded-full bg-terracotta/10 blur-3xl pointer-events-none"></div>
+        <div class="absolute top-1/2 -end-24 w-72 sm:w-96 h-72 sm:h-96 rounded-full bg-sage/15 blur-3xl pointer-events-none"></div>
 
         <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-            <div class="grid grid-cols-1 lg:grid-cols-12 gap-12 items-center">
+            <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 sm:gap-12 items-center">
                 
                 <!-- Left Column: Copy & CTAs -->
-                <div class="lg:col-span-6 space-y-6 text-center lg:text-start">
-                    <div class="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-sage/15 text-sage-dark text-xs font-medium tracking-wider uppercase">
+                <div class="lg:col-span-6 space-y-5 sm:space-y-6 text-center lg:text-start">
+                    <div class="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-sage/15 text-sage-dark text-[11px] sm:text-xs font-medium tracking-wider uppercase">
                         <i class="ph-fill ph-plant"></i>
                         <span data-i18n="hero.badge">Hand-Poured in Small Batches</span>
                     </div>
 
-                    <h1 class="font-serif text-4xl sm:text-6xl lg:text-[64px] text-espresso font-normal leading-[1.08] tracking-tight">
+                    <h1 class="font-serif text-[38px] sm:text-6xl lg:text-[64px] text-espresso font-normal leading-[1.1] tracking-tight">
                         <span data-i18n="hero.titleLine1">Sculpted Wax,</span> <br>
                         <span data-i18n="hero.titleLine2" class="italic font-normal text-terracotta">Warm Sanctuary.</span>
                     </h1>
 
-                    <p data-i18n="hero.subtitle" class="text-charcoal text-base sm:text-lg leading-relaxed max-w-xl mx-auto lg:mx-0 font-light">
+                    <p data-i18n="hero.subtitle" class="text-charcoal text-sm sm:text-lg leading-relaxed max-w-xl mx-auto lg:mx-0 font-light">
                         Artisanal soy & organic beeswax candles designed to elevate slow evenings. Infused with fine botanical oils—from Nile Jasmine and Mediterranean Fig to warm Siwa Amber.
                     </p>
 
-                    <div class="pt-2 flex flex-col sm:flex-row items-center justify-center lg:justify-start gap-4">
-                        <a href="#catalog" data-i18n="hero.ctaExplore" class="w-full sm:w-auto px-8 py-4 rounded-2xl bg-espresso text-cream font-medium text-sm tracking-wide hover:bg-terracotta transition-colors duration-300 shadow-soft text-center">
+                    <div class="pt-1 sm:pt-2 flex flex-col sm:flex-row items-center justify-center lg:justify-start gap-3 sm:gap-4">
+                        <a href="#catalog" data-i18n="hero.ctaExplore" class="w-full sm:w-auto px-7 sm:px-8 py-3.5 sm:py-4 rounded-2xl bg-espresso text-cream font-medium text-sm tracking-wide hover:bg-terracotta transition-colors duration-300 shadow-soft text-center">
                             Explore Collection
                         </a>
-                        <a href="#custom-builder" class="w-full sm:w-auto px-8 py-4 rounded-2xl bg-cream border border-espresso/25 text-espresso font-medium text-sm tracking-wide hover:border-terracotta hover:text-terracotta transition-colors duration-300 flex items-center justify-center gap-2">
+                        <a href="#custom-builder" class="w-full sm:w-auto px-7 sm:px-8 py-3.5 sm:py-4 rounded-2xl bg-cream border border-espresso/25 text-espresso font-medium text-sm tracking-wide hover:border-terracotta hover:text-terracotta transition-colors duration-300 flex items-center justify-center gap-2">
                             <i class="ph ph-magic-wand text-lg"></i>
                             <span data-i18n="hero.ctaStudio">Custom Candle Studio</span>
                         </a>
                     </div>
 
                     <!-- Trust Metrics -->
-                    <div class="pt-6 grid grid-cols-3 gap-4 border-t border-sand/80 max-w-lg mx-auto lg:mx-0 text-start">
+                    <div class="pt-5 sm:pt-6 grid grid-cols-3 gap-2 sm:gap-4 border-t border-sand/80 max-w-lg mx-auto lg:mx-0 text-center lg:text-start">
                         <div>
-                            <p data-i18n="hero.metric1Val" class="font-serif text-2xl font-semibold text-espresso">100%</p>
-                            <p data-i18n="hero.metric1Label" class="text-xs text-charcoal/85">Clean Soy & Beeswax</p>
+                            <p data-i18n="hero.metric1Val" class="font-serif text-lg sm:text-2xl font-semibold text-espresso leading-tight">100%</p>
+                            <p data-i18n="hero.metric1Label" class="text-[11px] sm:text-xs text-charcoal/85 mt-0.5 leading-snug">Clean Soy & Beeswax</p>
                         </div>
                         <div>
-                            <p data-i18n="hero.metric2Val" class="font-serif text-2xl font-semibold text-espresso">45–60 hrs</p>
-                            <p data-i18n="hero.metric2Label" class="text-xs text-charcoal/85">Slow, Even Burn</p>
+                            <p data-i18n="hero.metric2Val" class="font-serif text-lg sm:text-2xl font-semibold text-espresso leading-tight">45–60 hrs</p>
+                            <p data-i18n="hero.metric2Label" class="text-[11px] sm:text-xs text-charcoal/85 mt-0.5 leading-snug">Slow, Even Burn</p>
                         </div>
                         <div>
-                            <p data-i18n="hero.metric3Val" class="font-serif text-2xl font-semibold text-espresso">Cotton & Wood</p>
-                            <p data-i18n="hero.metric3Label" class="text-xs text-charcoal/85">Lead-Free Wicks</p>
+                            <p data-i18n="hero.metric3Val" class="font-serif text-lg sm:text-2xl font-semibold text-espresso leading-tight">Cotton & Wood</p>
+                            <p data-i18n="hero.metric3Label" class="text-[11px] sm:text-xs text-charcoal/85 mt-0.5 leading-snug">Lead-Free Wicks</p>
                         </div>
                     </div>
                 </div>
 
                 <!-- Right Column: Editorial Collage & Interactive Spotlight -->
                 <div class="lg:col-span-6 relative">
-                    <div class="relative mx-auto max-w-lg lg:max-w-none">
+                    <div class="relative mx-auto max-w-[320px] sm:max-w-lg lg:max-w-none">
                         <!-- Main Arch Image Card -->
-                        <div class="relative rounded-t-[180px] rounded-b-3xl overflow-hidden border-8 border-cream shadow-floating aspect-[4/5] bg-sand">
+                        <div class="relative rounded-t-[135px] sm:rounded-t-[180px] rounded-b-3xl overflow-hidden border-4 sm:border-8 border-cream shadow-floating aspect-[4/4.4] sm:aspect-[4/5] bg-sand">
                             <img src="https://images.unsplash.com/photo-1603006905003-be475563bc59?auto=format&fit=crop&w=1000&q=85" 
                                  alt="Aesthetic lit jar candle on linen"
                                  data-i18n-alt="hero.imageAlt"
                                  onerror="this.src='https://placehold.co/800x1000/E6DEC8/2C2523?text=Nor+%26+Clay+Candles'"
                                  class="w-full h-full object-cover object-center transform hover:scale-105 transition duration-700">
                             <div class="absolute inset-0 nc-photo-overlay"></div>
-                            <div class="absolute bottom-6 inset-x-6 nc-photo-caption flex items-end justify-between gap-3">
-                                <div>
-                                    <span data-i18n="hero.signatureLabel" class="text-xs uppercase tracking-widest nc-photo-caption-sub block">Signature Vessel</span>
-                                    <h3 data-i18n="hero.signatureTitle" class="font-serif text-2xl">Alexandria Coastal Fig</h3>
+                            <div class="absolute bottom-4 inset-x-4 sm:bottom-6 sm:inset-x-6 nc-photo-caption flex items-end justify-between gap-2.5">
+                                <div class="min-w-0">
+                                    <span data-i18n="hero.signatureLabel" class="text-[10px] sm:text-xs uppercase tracking-widest nc-photo-caption-sub block">Signature Vessel</span>
+                                    <h3 data-i18n="hero.signatureTitle" class="font-serif text-xl sm:text-2xl truncate">Alexandria Coastal Fig</h3>
                                 </div>
-                                <span data-i18n="hero.signaturePrice" class="nc-photo-pill backdrop-blur text-xs font-semibold px-3 py-1.5 rounded-full shrink-0">
+                                <span data-i18n="hero.signaturePrice" class="nc-photo-pill backdrop-blur text-[11px] sm:text-xs font-semibold px-2.5 sm:px-3 py-1 sm:py-1.5 rounded-full shrink-0">
                                     580 EGP
                                 </span>
                             </div>
                         </div>
 
-                        <!-- Floating Badge Top Start -->
+                        <!-- Mobile Compact Highlights Strip (Replaces hidden floating badges on < sm) -->
+                        <div class="grid grid-cols-2 gap-2.5 mt-3.5 sm:hidden">
+                            <div class="bg-cream p-3 rounded-2xl shadow-soft border border-sand flex items-center gap-2.5">
+                                <div class="w-8 h-8 rounded-xl bg-terracotta/15 text-terracotta flex items-center justify-center shrink-0">
+                                    <i class="ph-fill ph-flame text-base"></i>
+                                </div>
+                                <div class="min-w-0">
+                                    <p data-i18n="hero.badge1Title" class="text-[11px] font-semibold text-espresso leading-tight">Crackling Wood Wicks</p>
+                                    <p data-i18n="hero.badge1Sub" class="text-[10px] text-charcoal/80 leading-tight mt-0.5 truncate">Soothing fireplace ambiance</p>
+                                </div>
+                            </div>
+                            <div class="bg-cream p-3 rounded-2xl shadow-soft border border-sand flex items-center gap-2.5">
+                                <div class="w-8 h-8 rounded-xl bg-sage/20 flex items-center justify-center text-sage-dark font-serif italic text-sm shrink-0">
+                                    3
+                                </div>
+                                <div class="min-w-0">
+                                    <p data-i18n="hero.badge2Title" class="text-[11px] font-semibold text-espresso leading-tight">Crafted by 3 Friends</p>
+                                    <p data-i18n="hero.badge2Sub" class="text-[10px] text-charcoal/80 leading-tight mt-0.5 truncate">Artisanal studio in Egypt</p>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Floating Badge Top Start (Tablet & Desktop) -->
                         <div class="hidden sm:flex absolute -top-6 -start-6 bg-cream p-4 rounded-2xl shadow-floating border border-sand items-center gap-3 max-w-[230px]">
                             <div class="w-10 h-10 rounded-xl bg-terracotta/15 text-terracotta flex items-center justify-center shrink-0">
                                 <i class="ph-fill ph-flame text-xl"></i>
@@ -249,7 +271,7 @@
                             </div>
                         </div>
 
-                        <!-- Floating Mini Card Bottom End -->
+                        <!-- Floating Mini Card Bottom End (Tablet & Desktop) -->
                         <div class="hidden sm:block absolute -bottom-6 -end-6 bg-cream p-3.5 rounded-2xl shadow-floating border border-sand w-52">
                             <div class="flex items-center gap-2.5">
                                 <div class="w-12 h-12 rounded-xl bg-sage/20 flex items-center justify-center text-sage-dark font-serif italic text-lg shrink-0">
@@ -269,41 +291,41 @@
     </section>
 
     <!-- Product Catalog Section -->
-    <section id="catalog" class="py-16 sm:py-24 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+    <section id="catalog" class="py-12 sm:py-20 lg:py-24 max-w-7xl mx-auto px-3 sm:px-6 lg:px-8">
         <!-- Section Header -->
-        <div class="flex flex-col md:flex-row md:items-end justify-between mb-10 gap-6">
+        <div class="flex flex-col md:flex-row md:items-end justify-between mb-6 sm:mb-10 gap-3 sm:gap-6">
             <div>
-                <span data-i18n="catalog.eyebrow" class="text-xs uppercase tracking-[0.2em] text-terracotta font-semibold">Curated Sanctuary</span>
+                <span data-i18n="catalog.eyebrow" class="text-[11px] sm:text-xs uppercase tracking-[0.2em] text-terracotta font-semibold">Curated Sanctuary</span>
                 <h2 data-i18n="catalog.title" class="font-serif text-3xl sm:text-5xl text-espresso mt-1">The Candle Collection</h2>
             </div>
-            <p data-i18n="catalog.subtitle" class="text-charcoal/85 text-sm max-w-md">
+            <p data-i18n="catalog.subtitle" class="text-charcoal/85 text-xs sm:text-sm max-w-md leading-relaxed">
                 Every candle can be customized with your preferred botanical fragrance and wax tint before adding to your bag.
             </p>
         </div>
 
         <!-- Category Filter Pills & Sort Controls -->
-        <div class="flex flex-col sm:flex-row items-stretch sm:items-center justify-between gap-4 pb-8 border-b border-sand">
+        <div class="flex flex-col sm:flex-row items-stretch sm:items-center justify-between gap-3 sm:gap-4 pb-5 sm:pb-8 border-b border-sand">
             <!-- Filter Tabs -->
-            <div id="category-filters" class="flex items-center gap-2 overflow-x-auto pb-2 sm:pb-0 no-scrollbar">
-                <button data-category="all" data-i18n="catalog.filterAll" class="filter-btn active-filter px-5 py-2.5 rounded-full text-xs sm:text-sm font-medium transition whitespace-nowrap bg-espresso text-cream shadow-sm">
+            <div id="category-filters" class="flex items-center gap-2 overflow-x-auto pb-1 sm:pb-0 no-scrollbar">
+                <button data-category="all" data-i18n="catalog.filterAll" class="filter-btn active-filter px-4 sm:px-5 py-2 sm:py-2.5 rounded-full text-xs sm:text-sm font-medium transition whitespace-nowrap bg-espresso text-cream shadow-sm">
                     All Candles
                 </button>
-                <button data-category="Sculptural/Decorative" data-i18n="catalog.filterSculptural" class="filter-btn px-5 py-2.5 rounded-full text-xs sm:text-sm font-medium transition whitespace-nowrap bg-alabaster text-charcoal hover:bg-sand/70">
+                <button data-category="Sculptural/Decorative" data-i18n="catalog.filterSculptural" class="filter-btn px-4 sm:px-5 py-2 sm:py-2.5 rounded-full text-xs sm:text-sm font-medium transition whitespace-nowrap bg-alabaster text-charcoal hover:bg-sand/70">
                     Sculptural / Decorative
                 </button>
-                <button data-category="Jar Candles" data-i18n="catalog.filterJars" class="filter-btn px-5 py-2.5 rounded-full text-xs sm:text-sm font-medium transition whitespace-nowrap bg-alabaster text-charcoal hover:bg-sand/70">
+                <button data-category="Jar Candles" data-i18n="catalog.filterJars" class="filter-btn px-4 sm:px-5 py-2 sm:py-2.5 rounded-full text-xs sm:text-sm font-medium transition whitespace-nowrap bg-alabaster text-charcoal hover:bg-sand/70">
                     Jar Candles
                 </button>
-                <button data-category="Gift Sets" data-i18n="catalog.filterGifts" class="filter-btn px-5 py-2.5 rounded-full text-xs sm:text-sm font-medium transition whitespace-nowrap bg-alabaster text-charcoal hover:bg-sand/70">
+                <button data-category="Gift Sets" data-i18n="catalog.filterGifts" class="filter-btn px-4 sm:px-5 py-2 sm:py-2.5 rounded-full text-xs sm:text-sm font-medium transition whitespace-nowrap bg-alabaster text-charcoal hover:bg-sand/70">
                     Gift Sets
                 </button>
-                <button data-category="Seasonal" data-i18n="catalog.filterSeasonal" class="filter-btn px-5 py-2.5 rounded-full text-xs sm:text-sm font-medium transition whitespace-nowrap bg-alabaster text-charcoal hover:bg-sand/70">
+                <button data-category="Seasonal" data-i18n="catalog.filterSeasonal" class="filter-btn px-4 sm:px-5 py-2 sm:py-2.5 rounded-full text-xs sm:text-sm font-medium transition whitespace-nowrap bg-alabaster text-charcoal hover:bg-sand/70">
                     Seasonal Editions
                 </button>
             </div>
 
             <!-- Sort Dropdown -->
-            <div class="flex items-center gap-2 self-end sm:self-auto">
+            <div class="flex items-center justify-between sm:justify-end gap-2">
                 <label for="sort-select" data-i18n="catalog.sortBy" class="text-xs text-charcoal/80 whitespace-nowrap">Sort by:</label>
                 <select id="sort-select" class="bg-alabaster border border-sand rounded-xl px-3 py-2 text-xs font-medium text-espresso focus:outline-none focus:border-terracotta">
                     <option value="featured" data-i18n="catalog.sortFeatured">Featured</option>
@@ -313,40 +335,40 @@
             </div>
         </div>
 
-        <!-- Product Grid Container -->
-        <div id="product-grid" class="mt-10 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-7">
+        <!-- Product Grid Container (2-column boutique grid on mobile) -->
+        <div id="product-grid" class="mt-6 sm:mt-10 grid grid-cols-2 lg:grid-cols-4 gap-3 sm:gap-6 lg:gap-7">
             <!-- Dynamically populated by JavaScript -->
         </div>
     </section>
 
     <!-- Custom Order / Build Your Candle Section -->
-    <section id="custom-builder" class="py-16 sm:py-24 bg-alabaster border-y border-sand/80 relative overflow-hidden">
-        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-            <div class="text-center max-w-2xl mx-auto mb-12">
-                <span class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-terracotta/15 text-terracotta text-xs font-semibold uppercase tracking-widest">
+    <section id="custom-builder" class="py-12 sm:py-20 lg:py-24 bg-alabaster border-y border-sand/80 relative overflow-hidden">
+        <div class="max-w-7xl mx-auto px-3 sm:px-6 lg:px-8">
+            <div class="text-center max-w-2xl mx-auto mb-8 sm:mb-12">
+                <span class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-terracotta/15 text-terracotta text-[11px] sm:text-xs font-semibold uppercase tracking-widest">
                     <i class="ph-fill ph-sparkle"></i>
                     <span data-i18n="builder.eyebrow">Bespoke Apothecary</span>
                 </span>
-                <h2 data-i18n="builder.title" class="font-serif text-3xl sm:text-5xl text-espresso mt-3">Build Your Custom Candle</h2>
-                <p data-i18n="builder.subtitle" class="text-charcoal/85 text-sm sm:text-base mt-2">
+                <h2 data-i18n="builder.title" class="font-serif text-3xl sm:text-5xl text-espresso mt-2.5 sm:mt-3">Build Your Custom Candle</h2>
+                <p data-i18n="builder.subtitle" class="text-charcoal/85 text-xs sm:text-base mt-2 leading-relaxed">
                     Design a one-of-a-kind piece tailored to your space or engraved with a personal message for someone special.
                 </p>
             </div>
 
-            <div class="grid grid-cols-1 lg:grid-cols-12 gap-10 items-center bg-cream rounded-3xl p-6 sm:p-10 shadow-soft border border-sand">
+            <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 sm:gap-10 items-center bg-cream rounded-2xl sm:rounded-3xl p-4 sm:p-8 lg:p-10 shadow-soft border border-sand">
                 
                 <!-- Left Column: Live Visual SVG Candle Preview -->
-                <div class="lg:col-span-5 flex flex-col items-center justify-center bg-gradient-to-b from-alabaster to-sand/40 rounded-2xl p-8 border border-sand/60 relative min-h-[420px]">
-                    <span data-i18n="builder.livePreview" class="absolute top-4 start-4 text-[11px] uppercase tracking-widest text-charcoal/70 font-medium">
+                <div class="lg:col-span-5 flex flex-col items-center justify-center bg-gradient-to-b from-alabaster to-sand/40 rounded-2xl p-5 sm:p-8 border border-sand/60 relative min-h-[310px] sm:min-h-[420px]">
+                    <span data-i18n="builder.livePreview" class="absolute top-3.5 start-3.5 sm:top-4 sm:start-4 text-[10px] sm:text-[11px] uppercase tracking-widest text-charcoal/70 font-medium">
                         Live Studio Preview
                     </span>
-                    <span id="builder-live-price" class="absolute top-4 end-4 bg-espresso text-cream text-xs font-semibold px-3.5 py-1.5 rounded-full">
+                    <span id="builder-live-price" class="absolute top-3 end-3 sm:top-4 sm:end-4 bg-espresso text-cream text-[11px] sm:text-xs font-semibold px-3 py-1 sm:px-3.5 sm:py-1.5 rounded-full">
                         650 EGP
                     </span>
 
                     <!-- Interactive SVG Candle Illustration -->
-                    <div class="my-4 relative flex items-center justify-center">
-                        <svg id="custom-candle-svg" width="240" height="290" viewBox="0 0 240 290" fill="none" xmlns="http://www.w3.org/2000/svg">
+                    <div class="my-3 sm:my-4 pt-4 sm:pt-0 relative flex items-center justify-center">
+                        <svg id="custom-candle-svg" class="w-[185px] sm:w-[240px] h-auto" width="240" height="290" viewBox="0 0 240 290" fill="none" xmlns="http://www.w3.org/2000/svg">
                             <!-- Ambient Flame Glow -->
                             <circle cx="120" cy="52" r="38" fill="#F59E0B" fill-opacity="0.22" class="glow-animate"/>
                             <circle cx="120" cy="52" r="20" fill="#FBBF24" fill-opacity="0.35" class="glow-animate"/>
@@ -395,56 +417,71 @@
                     </div>
 
                     <!-- Live Specs Summary -->
-                    <div id="builder-spec-pill" class="text-center text-xs text-charcoal/85 bg-cream/90 px-4 py-2 rounded-xl border border-sand">
+                    <div id="builder-spec-pill" class="text-center text-[11px] sm:text-xs text-charcoal/85 bg-cream/90 px-3 sm:px-4 py-1.5 sm:py-2 rounded-xl border border-sand">
                         Terracotta Ceramic • Soy & Beeswax • Single Cotton Wick
                     </div>
                 </div>
 
                 <!-- Right Column: Step-by-Step Builder Controls -->
-                <div class="lg:col-span-7 space-y-6">
+                <div class="lg:col-span-7 space-y-5 sm:space-y-6">
                     <!-- Step 1: Vessel Style -->
                     <div>
-                        <label data-i18n="builder.step1" class="block text-xs font-semibold uppercase tracking-wider text-charcoal mb-2.5">
+                        <label data-i18n="builder.step1" class="block text-xs font-semibold uppercase tracking-wider text-charcoal mb-2">
                             1. Select Vessel & Size
                         </label>
-                        <div class="grid grid-cols-1 sm:grid-cols-3 gap-3" id="builder-vessels">
+                        <div class="grid grid-cols-1 sm:grid-cols-3 gap-2.5 sm:gap-3" id="builder-vessels">
                             <button type="button" data-vessel="Terracotta Ceramic (250g)" data-color="#C86D51" data-price="650"
-                                class="vessel-option active-builder-btn p-3.5 rounded-2xl border-2 border-terracotta bg-terracotta/5 text-start transition">
-                                <div class="flex items-center justify-between">
-                                    <span class="w-5 h-5 rounded-full bg-[#C86D51] border border-espresso/15"></span>
-                                    <span data-i18n="builder.vessel1Price" class="text-xs font-semibold text-terracotta">650 EGP</span>
+                                class="vessel-option active-builder-btn p-3 sm:p-3.5 rounded-2xl border-2 border-terracotta bg-terracotta/5 text-start transition flex sm:block items-center justify-between gap-3">
+                                <div class="flex items-center gap-2.5 sm:justify-between min-w-0">
+                                    <span class="w-5 h-5 rounded-full bg-[#C86D51] border border-espresso/15 shrink-0"></span>
+                                    <div class="sm:hidden min-w-0">
+                                        <p data-i18n="builder.vessel1Name" class="font-medium text-sm text-espresso leading-tight">Terracotta Clay</p>
+                                        <p data-i18n="builder.vessel1Meta" class="text-[11px] text-charcoal/75 mt-0.5">250g • 45 hr burn</p>
+                                    </div>
+                                    <span data-i18n="builder.vessel1Price" class="hidden sm:inline text-xs font-semibold text-terracotta">650 EGP</span>
                                 </div>
-                                <p data-i18n="builder.vessel1Name" class="font-medium text-sm text-espresso mt-2">Terracotta Clay</p>
-                                <p data-i18n="builder.vessel1Meta" class="text-[11px] text-charcoal/75">250g • 45 hr burn</p>
+                                <span data-i18n="builder.vessel1Price" class="sm:hidden text-xs font-semibold text-terracotta shrink-0">650 EGP</span>
+                                <p data-i18n="builder.vessel1Name" class="hidden sm:block font-medium text-sm text-espresso mt-2">Terracotta Clay</p>
+                                <p data-i18n="builder.vessel1Meta" class="hidden sm:block text-[11px] text-charcoal/75">250g • 45 hr burn</p>
                             </button>
 
                             <button type="button" data-vessel="Frosted Amber Glass (250g)" data-color="#B47B44" data-price="590"
-                                class="vessel-option p-3.5 rounded-2xl border border-sand bg-cream hover:border-terracotta/50 text-start transition">
-                                <div class="flex items-center justify-between">
-                                    <span class="w-5 h-5 rounded-full bg-[#B47B44] border border-espresso/15"></span>
-                                    <span data-i18n="builder.vessel2Price" class="text-xs font-semibold text-charcoal">590 EGP</span>
+                                class="vessel-option p-3 sm:p-3.5 rounded-2xl border border-sand bg-cream hover:border-terracotta/50 text-start transition flex sm:block items-center justify-between gap-3">
+                                <div class="flex items-center gap-2.5 sm:justify-between min-w-0">
+                                    <span class="w-5 h-5 rounded-full bg-[#B47B44] border border-espresso/15 shrink-0"></span>
+                                    <div class="sm:hidden min-w-0">
+                                        <p data-i18n="builder.vessel2Name" class="font-medium text-sm text-espresso leading-tight">Amber Apothecary</p>
+                                        <p data-i18n="builder.vessel2Meta" class="text-[11px] text-charcoal/75 mt-0.5">250g • 45 hr burn</p>
+                                    </div>
+                                    <span data-i18n="builder.vessel2Price" class="hidden sm:inline text-xs font-semibold text-charcoal">590 EGP</span>
                                 </div>
-                                <p data-i18n="builder.vessel2Name" class="font-medium text-sm text-espresso mt-2">Amber Apothecary</p>
-                                <p data-i18n="builder.vessel2Meta" class="text-[11px] text-charcoal/75">250g • 45 hr burn</p>
+                                <span data-i18n="builder.vessel2Price" class="sm:hidden text-xs font-semibold text-charcoal shrink-0">590 EGP</span>
+                                <p data-i18n="builder.vessel2Name" class="hidden sm:block font-medium text-sm text-espresso mt-2">Amber Apothecary</p>
+                                <p data-i18n="builder.vessel2Meta" class="hidden sm:block text-[11px] text-charcoal/75">250g • 45 hr burn</p>
                             </button>
 
                             <button type="button" data-vessel="Sage Stoneware (400g)" data-color="#7C8C76" data-price="820"
-                                class="vessel-option p-3.5 rounded-2xl border border-sand bg-cream hover:border-terracotta/50 text-start transition">
-                                <div class="flex items-center justify-between">
-                                    <span class="w-5 h-5 rounded-full bg-[#7C8C76] border border-espresso/15"></span>
-                                    <span data-i18n="builder.vessel3Price" class="text-xs font-semibold text-charcoal">820 EGP</span>
+                                class="vessel-option p-3 sm:p-3.5 rounded-2xl border border-sand bg-cream hover:border-terracotta/50 text-start transition flex sm:block items-center justify-between gap-3">
+                                <div class="flex items-center gap-2.5 sm:justify-between min-w-0">
+                                    <span class="w-5 h-5 rounded-full bg-[#7C8C76] border border-espresso/15 shrink-0"></span>
+                                    <div class="sm:hidden min-w-0">
+                                        <p data-i18n="builder.vessel3Name" class="font-medium text-sm text-espresso leading-tight">Sage Stoneware</p>
+                                        <p data-i18n="builder.vessel3Meta" class="text-[11px] text-charcoal/75 mt-0.5">400g • 65 hr burn</p>
+                                    </div>
+                                    <span data-i18n="builder.vessel3Price" class="hidden sm:inline text-xs font-semibold text-charcoal">820 EGP</span>
                                 </div>
-                                <p data-i18n="builder.vessel3Name" class="font-medium text-sm text-espresso mt-2">Sage Stoneware</p>
-                                <p data-i18n="builder.vessel3Meta" class="text-[11px] text-charcoal/75">400g • 65 hr burn</p>
+                                <span data-i18n="builder.vessel3Price" class="sm:hidden text-xs font-semibold text-charcoal shrink-0">820 EGP</span>
+                                <p data-i18n="builder.vessel3Name" class="hidden sm:block font-medium text-sm text-espresso mt-2">Sage Stoneware</p>
+                                <p data-i18n="builder.vessel3Meta" class="hidden sm:block text-[11px] text-charcoal/75">400g • 65 hr burn</p>
                             </button>
                         </div>
                     </div>
 
                     <!-- Step 2: Wax Tint & Botanical Scent -->
-                    <div class="grid grid-cols-1 sm:grid-cols-2 gap-5">
+                    <div class="grid grid-cols-1 sm:grid-cols-2 gap-4 sm:gap-5">
                         <!-- Wax Color Tint -->
                         <div>
-                            <label data-i18n="builder.step2" class="block text-xs font-semibold uppercase tracking-wider text-charcoal mb-2.5">
+                            <label data-i18n="builder.step2" class="block text-xs font-semibold uppercase tracking-wider text-charcoal mb-2">
                                 2. Natural Wax Tint
                             </label>
                             <div class="flex items-center gap-3 bg-alabaster p-3 rounded-2xl border border-sand flex-wrap sm:flex-nowrap" id="builder-wax-colors">
@@ -462,10 +499,10 @@
 
                         <!-- Scent Selection -->
                         <div>
-                            <label for="builder-scent-select" data-i18n="builder.step3" class="block text-xs font-semibold uppercase tracking-wider text-charcoal mb-2.5">
+                            <label for="builder-scent-select" data-i18n="builder.step3" class="block text-xs font-semibold uppercase tracking-wider text-charcoal mb-2">
                                 3. Signature Fragrance Oil
                             </label>
-                            <select id="builder-scent-select" class="w-full p-3.5 rounded-2xl bg-alabaster border border-sand text-sm text-espresso font-medium focus:outline-none focus:border-terracotta">
+                            <select id="builder-scent-select" class="w-full p-3 sm:p-3.5 rounded-2xl bg-alabaster border border-sand text-sm text-espresso font-medium focus:outline-none focus:border-terracotta">
                                 <option value="Nile Jasmine & Neroli" data-i18n="builder.scentOpt1">Nile Jasmine & Neroli (Floral)</option>
                                 <option value="Alexandria Fig & Cedar" data-i18n="builder.scentOpt2">Alexandria Fig & Cedar (Earthy)</option>
                                 <option value="Siwa Amber & Oud" data-i18n="builder.scentOpt3">Siwa Amber & Oud (Warm Spiced)</option>
@@ -476,19 +513,19 @@
                     </div>
 
                     <!-- Step 4: Wick Type & Custom Label Text -->
-                    <div class="grid grid-cols-1 sm:grid-cols-2 gap-5">
+                    <div class="grid grid-cols-1 sm:grid-cols-2 gap-4 sm:gap-5">
                         <!-- Wick Selector -->
                         <div>
-                            <label data-i18n="builder.step4" class="block text-xs font-semibold uppercase tracking-wider text-charcoal mb-2.5">
+                            <label data-i18n="builder.step4" class="block text-xs font-semibold uppercase tracking-wider text-charcoal mb-2">
                                 4. Wick Experience
                             </label>
                             <div class="grid grid-cols-2 gap-2.5" id="builder-wicks">
                                 <button type="button" data-wick="Single Cotton Wick" data-wick-extra="0" data-i18n="builder.wick1"
-                                    class="wick-option p-2.5 rounded-xl border-2 border-terracotta bg-terracotta/5 text-xs font-medium text-espresso">
+                                    class="wick-option py-3 px-2.5 sm:p-2.5 rounded-xl border-2 border-terracotta bg-terracotta/5 text-xs font-medium text-espresso">
                                     Braided Cotton (+0 EGP)
                                 </button>
                                 <button type="button" data-wick="Crackling Wood Wick" data-wick-extra="50" data-i18n="builder.wick2"
-                                    class="wick-option p-2.5 rounded-xl border border-sand bg-cream text-xs font-medium text-charcoal hover:border-terracotta/50">
+                                    class="wick-option py-3 px-2.5 sm:p-2.5 rounded-xl border border-sand bg-cream text-xs font-medium text-charcoal hover:border-terracotta/50">
                                     Crackling Wood (+50 EGP)
                                 </button>
                             </div>
@@ -496,24 +533,24 @@
 
                         <!-- Custom Label Dedication -->
                         <div>
-                            <label for="builder-label-input" class="block text-xs font-semibold uppercase tracking-wider text-charcoal mb-2.5">
+                            <label for="builder-label-input" class="block text-xs font-semibold uppercase tracking-wider text-charcoal mb-2">
                                 <span data-i18n="builder.step5">5. Custom Label Title</span>
                                 <span data-i18n="builder.maxChars" class="text-charcoal/65 font-normal">(Max 20 chars)</span>
                             </label>
                             <input type="text" id="builder-label-input" maxlength="20" value="Warm Sanctuary"
                                 placeholder="e.g., Happy Birthday Nour" data-i18n-placeholder="builder.labelPlaceholder"
-                                class="w-full p-2.5 px-3.5 rounded-xl bg-alabaster border border-sand text-sm text-espresso focus:outline-none focus:border-terracotta">
+                                class="w-full py-2.5 px-3.5 rounded-xl bg-alabaster border border-sand text-sm text-espresso focus:outline-none focus:border-terracotta">
                         </div>
                     </div>
 
                     <!-- Add Custom Candle Button -->
-                    <div class="pt-2 flex flex-col sm:flex-row items-center justify-between gap-4 border-t border-sand">
-                        <div class="text-xs text-charcoal/85 flex items-center">
+                    <div class="pt-3 flex flex-col sm:flex-row items-center justify-between gap-3 sm:gap-4 border-t border-sand">
+                        <div class="text-xs text-charcoal/85 flex items-center text-center sm:text-start">
                             <i class="ph-fill ph-check-circle text-sage-dark me-1.5 shrink-0"></i>
                             <span data-i18n="builder.studioNote">Hand-poured to order within 48 hours in our studio.</span>
                         </div>
                         <button type="button" id="add-custom-candle-btn"
-                            class="w-full sm:w-auto px-8 py-4 rounded-2xl nc-btn-terracotta font-medium text-sm tracking-wide transition shadow-soft flex items-center justify-center gap-2">
+                            class="w-full sm:w-auto px-7 sm:px-8 py-3.5 sm:py-4 rounded-2xl nc-btn-terracotta font-medium text-sm tracking-wide transition shadow-soft flex items-center justify-center gap-2">
                             <i class="ph ph-sparkle text-lg"></i>
                             <span><span data-i18n="builder.addBtnPrefix">Add Custom Candle —</span> <span id="builder-btn-price">650 EGP</span></span>
                         </button>
@@ -525,43 +562,43 @@
     </section>
 
     <!-- Botanical Scent Notes Bar -->
-    <section id="scent-guide" class="py-14 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-        <div class="text-center mb-10">
-            <span data-i18n="scents.eyebrow" class="text-xs uppercase tracking-[0.2em] text-sage-dark font-semibold">Olfactory Palette</span>
+    <section id="scent-guide" class="py-12 sm:py-16 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="text-center mb-7 sm:mb-10">
+            <span data-i18n="scents.eyebrow" class="text-[11px] sm:text-xs uppercase tracking-[0.2em] text-sage-dark font-semibold">Olfactory Palette</span>
             <h3 data-i18n="scents.title" class="font-serif text-3xl text-espresso mt-1">Signature Scent Profiles</h3>
         </div>
-        <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5">
-            <div class="p-6 rounded-2xl bg-alabaster/70 border border-sand hover:shadow-soft transition">
-                <span data-i18n="scents.c1Tag" class="text-xs font-semibold uppercase tracking-wider text-terracotta">01 • Earthy & Coastal</span>
-                <h4 data-i18n="scents.c1Title" class="font-serif text-2xl text-espresso mt-1">Alexandria Fig & Cedar</h4>
-                <p data-i18n="scents.c1Desc" class="text-xs text-charcoal/85 mt-2 leading-relaxed">Sun-ripened green fig leaf, sea breeze mist, grounded with warm Atlas cedarwood.</p>
+        <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3.5 sm:gap-5">
+            <div class="p-4 sm:p-6 rounded-2xl bg-alabaster/70 border border-sand hover:shadow-soft transition">
+                <span data-i18n="scents.c1Tag" class="text-[11px] sm:text-xs font-semibold uppercase tracking-wider text-terracotta">01 • Earthy & Coastal</span>
+                <h4 data-i18n="scents.c1Title" class="font-serif text-xl sm:text-2xl text-espresso mt-1">Alexandria Fig & Cedar</h4>
+                <p data-i18n="scents.c1Desc" class="text-xs text-charcoal/85 mt-1.5 sm:mt-2 leading-relaxed">Sun-ripened green fig leaf, sea breeze mist, grounded with warm Atlas cedarwood.</p>
             </div>
-            <div class="p-6 rounded-2xl bg-alabaster/70 border border-sand hover:shadow-soft transition">
-                <span data-i18n="scents.c2Tag" class="text-xs font-semibold uppercase tracking-wider text-sage-dark">02 • Floral Nocturne</span>
-                <h4 data-i18n="scents.c2Title" class="font-serif text-2xl text-espresso mt-1">Nile Jasmine & Neroli</h4>
-                <p data-i18n="scents.c2Desc" class="text-xs text-charcoal/85 mt-2 leading-relaxed">Night-blooming Egyptian sambac jasmine, bitter orange blossom, and soft white musk.</p>
+            <div class="p-4 sm:p-6 rounded-2xl bg-alabaster/70 border border-sand hover:shadow-soft transition">
+                <span data-i18n="scents.c2Tag" class="text-[11px] sm:text-xs font-semibold uppercase tracking-wider text-sage-dark">02 • Floral Nocturne</span>
+                <h4 data-i18n="scents.c2Title" class="font-serif text-xl sm:text-2xl text-espresso mt-1">Nile Jasmine & Neroli</h4>
+                <p data-i18n="scents.c2Desc" class="text-xs text-charcoal/85 mt-1.5 sm:mt-2 leading-relaxed">Night-blooming Egyptian sambac jasmine, bitter orange blossom, and soft white musk.</p>
             </div>
-            <div class="p-6 rounded-2xl bg-alabaster/70 border border-sand hover:shadow-soft transition">
-                <span data-i18n="scents.c3Tag" class="text-xs font-semibold uppercase tracking-wider text-terracotta">03 • Desert Warmth</span>
-                <h4 data-i18n="scents.c3Title" class="font-serif text-2xl text-espresso mt-1">Siwa Amber & Oud</h4>
-                <p data-i18n="scents.c3Desc" class="text-xs text-charcoal/85 mt-2 leading-relaxed">Golden resinous amber, smoky agarwood, sandalwood, and a whisper of black pepper.</p>
+            <div class="p-4 sm:p-6 rounded-2xl bg-alabaster/70 border border-sand hover:shadow-soft transition">
+                <span data-i18n="scents.c3Tag" class="text-[11px] sm:text-xs font-semibold uppercase tracking-wider text-terracotta">03 • Desert Warmth</span>
+                <h4 data-i18n="scents.c3Title" class="font-serif text-xl sm:text-2xl text-espresso mt-1">Siwa Amber & Oud</h4>
+                <p data-i18n="scents.c3Desc" class="text-xs text-charcoal/85 mt-1.5 sm:mt-2 leading-relaxed">Golden resinous amber, smoky agarwood, sandalwood, and a whisper of black pepper.</p>
             </div>
-            <div class="p-6 rounded-2xl bg-alabaster/70 border border-sand hover:shadow-soft transition">
-                <span data-i18n="scents.c4Tag" class="text-xs font-semibold uppercase tracking-wider text-sage-dark">04 • Spiced Comfort</span>
-                <h4 data-i18n="scents.c4Title" class="font-serif text-2xl text-espresso mt-1">Cardamom & Vanilla</h4>
-                <p data-i18n="scents.c4Desc" class="text-xs text-charcoal/85 mt-2 leading-relaxed">Crushed green cardamom pods, Madagascar vanilla bean, and toasted brown sugar.</p>
+            <div class="p-4 sm:p-6 rounded-2xl bg-alabaster/70 border border-sand hover:shadow-soft transition">
+                <span data-i18n="scents.c4Tag" class="text-[11px] sm:text-xs font-semibold uppercase tracking-wider text-sage-dark">04 • Spiced Comfort</span>
+                <h4 data-i18n="scents.c4Title" class="font-serif text-xl sm:text-2xl text-espresso mt-1">Cardamom & Vanilla</h4>
+                <p data-i18n="scents.c4Desc" class="text-xs text-charcoal/85 mt-1.5 sm:mt-2 leading-relaxed">Crushed green cardamom pods, Madagascar vanilla bean, and toasted brown sugar.</p>
             </div>
         </div>
     </section>
 
     <!-- Our Story Section: Three Friends -->
-    <section id="our-story" class="nc-story-section py-16 sm:py-24 relative overflow-hidden">
+    <section id="our-story" class="nc-story-section py-12 sm:py-20 lg:py-24 relative overflow-hidden">
         <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-            <div class="grid grid-cols-1 lg:grid-cols-12 gap-12 items-center">
+            <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 sm:gap-12 items-center">
                 
                 <!-- Story Text -->
-                <div class="lg:col-span-6 space-y-6">
-                    <span data-i18n="story.badge" class="inline-block px-3.5 py-1 rounded-full bg-terracotta/20 text-terracotta-light text-xs uppercase tracking-widest">
+                <div class="lg:col-span-6 space-y-4 sm:space-y-6">
+                    <span data-i18n="story.badge" class="inline-block px-3.5 py-1 rounded-full bg-terracotta/20 text-terracotta-light text-[11px] sm:text-xs uppercase tracking-widest">
                         Our Story • Born in 2024
                     </span>
                     <h2 class="font-serif text-3xl sm:text-5xl nc-story-heading leading-tight">
@@ -576,31 +613,37 @@
                     </p>
 
                     <!-- The Three Founders Cards -->
-                    <div class="pt-4 grid grid-cols-1 sm:grid-cols-3 gap-4">
-                        <div class="p-4 rounded-2xl nc-story-card">
-                            <div data-i18n="story.f1Initial" class="w-8 h-8 rounded-full bg-terracotta/30 text-terracotta-light flex items-center justify-center font-serif italic text-lg mb-2">L</div>
-                            <h4 data-i18n="story.f1Name" class="font-serif text-lg nc-story-heading">Laila Mansour</h4>
-                            <p data-i18n="story.f1Role" class="text-[11px] nc-story-muted uppercase tracking-wider">Sculptural Forms</p>
-                            <p data-i18n="story.f1Bio" class="text-xs nc-story-body mt-1">Architect designing our ribbed arches & geometric molds.</p>
+                    <div class="pt-2 sm:pt-4 grid grid-cols-1 sm:grid-cols-3 gap-3 sm:gap-4">
+                        <div class="p-3.5 sm:p-4 rounded-2xl nc-story-card flex sm:block items-start gap-3">
+                            <div data-i18n="story.f1Initial" class="w-8 h-8 rounded-full bg-terracotta/30 text-terracotta-light flex items-center justify-center font-serif italic text-lg shrink-0 sm:mb-2">L</div>
+                            <div class="min-w-0">
+                                <h4 data-i18n="story.f1Name" class="font-serif text-lg nc-story-heading leading-snug">Laila Mansour</h4>
+                                <p data-i18n="story.f1Role" class="text-[11px] nc-story-muted uppercase tracking-wider">Sculptural Forms</p>
+                                <p data-i18n="story.f1Bio" class="text-xs nc-story-body mt-1 leading-relaxed">Architect designing our ribbed arches & geometric molds.</p>
+                            </div>
                         </div>
-                        <div class="p-4 rounded-2xl nc-story-card">
-                            <div data-i18n="story.f2Initial" class="w-8 h-8 rounded-full bg-sage/30 text-sage-light flex items-center justify-center font-serif italic text-lg mb-2">F</div>
-                            <h4 data-i18n="story.f2Name" class="font-serif text-lg nc-story-heading">Farida Zaki</h4>
-                            <p data-i18n="story.f2Role" class="text-[11px] nc-story-muted uppercase tracking-wider">Scent Nose</p>
-                            <p data-i18n="story.f2Bio" class="text-xs nc-story-body mt-1">Botanical blender pairing pure essential oils & resins.</p>
+                        <div class="p-3.5 sm:p-4 rounded-2xl nc-story-card flex sm:block items-start gap-3">
+                            <div data-i18n="story.f2Initial" class="w-8 h-8 rounded-full bg-sage/30 text-sage-light flex items-center justify-center font-serif italic text-lg shrink-0 sm:mb-2">F</div>
+                            <div class="min-w-0">
+                                <h4 data-i18n="story.f2Name" class="font-serif text-lg nc-story-heading leading-snug">Farida Zaki</h4>
+                                <p data-i18n="story.f2Role" class="text-[11px] nc-story-muted uppercase tracking-wider">Scent Nose</p>
+                                <p data-i18n="story.f2Bio" class="text-xs nc-story-body mt-1 leading-relaxed">Botanical blender pairing pure essential oils & resins.</p>
+                            </div>
                         </div>
-                        <div class="p-4 rounded-2xl nc-story-card">
-                            <div data-i18n="story.f3Initial" class="w-8 h-8 rounded-full bg-terracotta/30 text-terracotta-light flex items-center justify-center font-serif italic text-lg mb-2">Y</div>
-                            <h4 data-i18n="story.f3Name" class="font-serif text-lg nc-story-heading">Youssef Nabil</h4>
-                            <p data-i18n="story.f3Role" class="text-[11px] nc-story-muted uppercase tracking-wider">Clay & Wax Master</p>
-                            <p data-i18n="story.f3Bio" class="text-xs nc-story-body mt-1">Ceramicist crafting reusable vessels & perfecting burn time.</p>
+                        <div class="p-3.5 sm:p-4 rounded-2xl nc-story-card flex sm:block items-start gap-3">
+                            <div data-i18n="story.f3Initial" class="w-8 h-8 rounded-full bg-terracotta/30 text-terracotta-light flex items-center justify-center font-serif italic text-lg shrink-0 sm:mb-2">Y</div>
+                            <div class="min-w-0">
+                                <h4 data-i18n="story.f3Name" class="font-serif text-lg nc-story-heading leading-snug">Youssef Nabil</h4>
+                                <p data-i18n="story.f3Role" class="text-[11px] nc-story-muted uppercase tracking-wider">Clay & Wax Master</p>
+                                <p data-i18n="story.f3Bio" class="text-xs nc-story-body mt-1 leading-relaxed">Ceramicist crafting reusable vessels & perfecting burn time.</p>
+                            </div>
                         </div>
                     </div>
                 </div>
 
                 <!-- Story Visual Grid -->
-                <div class="lg:col-span-6 grid grid-cols-2 gap-4 sm:gap-6">
-                    <div class="space-y-4 sm:space-y-6">
+                <div class="lg:col-span-6 grid grid-cols-2 gap-3 sm:gap-6">
+                    <div class="space-y-3 sm:space-y-6">
                         <div class="rounded-2xl overflow-hidden aspect-[4/5] border border-white/10">
                             <img src="https://images.unsplash.com/photo-1602874801007-bd458bb1b8b6?auto=format&fit=crop&w=700&q=80" 
                                  alt="Sculptural pillar candles"
@@ -608,14 +651,14 @@
                                  onerror="this.src='https://placehold.co/600x750/4A423F/FAF7F2?text=Sculpted+Forms'"
                                  class="w-full h-full object-cover">
                         </div>
-                        <div class="p-5 rounded-2xl nc-story-terracotta">
-                            <p data-i18n="story.quote" class="font-serif text-2xl italic">“When your candle finishes burning, the vessel begins its second life as a planter or espresso cup.”</p>
+                        <div class="p-3.5 sm:p-5 rounded-2xl nc-story-terracotta">
+                            <p data-i18n="story.quote" class="font-serif text-base sm:text-xl lg:text-2xl italic leading-snug">“When your candle finishes burning, the vessel begins its second life as a planter or espresso cup.”</p>
                         </div>
                     </div>
-                    <div class="space-y-4 sm:space-y-6 pt-8">
-                        <div class="p-5 rounded-2xl nc-story-sage">
-                            <span data-i18n="story.smallBatchTag" class="text-xs uppercase tracking-widest opacity-90">Small Batch</span>
-                            <p data-i18n="story.smallBatchTitle" class="font-serif text-3xl mt-1">Zero Paraffin. Zero Phthalates.</p>
+                    <div class="space-y-3 sm:space-y-6 pt-4 sm:pt-8">
+                        <div class="p-3.5 sm:p-5 rounded-2xl nc-story-sage">
+                            <span data-i18n="story.smallBatchTag" class="text-[10px] sm:text-xs uppercase tracking-widest opacity-90">Small Batch</span>
+                            <p data-i18n="story.smallBatchTitle" class="font-serif text-lg sm:text-2xl lg:text-3xl mt-1 leading-snug">Zero Paraffin. Zero Phthalates.</p>
                         </div>
                         <div class="rounded-2xl overflow-hidden aspect-[4/5] border border-white/10">
                             <img src="https://images.unsplash.com/photo-1572726729207-a78d6feb18d7?auto=format&fit=crop&w=700&q=80" 
@@ -634,20 +677,20 @@
     <!-- Newsletter & Footer -->
     <footer class="bg-alabaster border-t border-sand text-charcoal">
         <!-- Newsletter Banner -->
-        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-14 border-b border-sand">
-            <div class="bg-cream rounded-3xl p-8 sm:p-12 border border-sand shadow-soft flex flex-col lg:flex-row items-center justify-between gap-8">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-10 sm:py-14 border-b border-sand">
+            <div class="bg-cream rounded-2xl sm:rounded-3xl p-5 sm:p-10 lg:p-12 border border-sand shadow-soft flex flex-col lg:flex-row items-center justify-between gap-5 sm:gap-8">
                 <div class="max-w-xl text-center lg:text-start">
-                    <span data-i18n="newsletter.eyebrow" class="text-xs uppercase tracking-[0.2em] text-terracotta font-semibold">Join the Sanctuary</span>
-                    <h3 data-i18n="newsletter.title" class="font-serif text-3xl sm:text-4xl text-espresso mt-1">Receive 10% Off Your First Pour</h3>
-                    <p data-i18n="newsletter.body" class="text-xs sm:text-sm text-charcoal/85 mt-2">
+                    <span data-i18n="newsletter.eyebrow" class="text-[11px] sm:text-xs uppercase tracking-[0.2em] text-terracotta font-semibold">Join the Sanctuary</span>
+                    <h3 data-i18n="newsletter.title" class="font-serif text-2xl sm:text-4xl text-espresso mt-1">Receive 10% Off Your First Pour</h3>
+                    <p data-i18n="newsletter.body" class="text-xs sm:text-sm text-charcoal/85 mt-2 leading-relaxed">
                         Be the first to know about seasonal Ramadan & Winter releases, pottery workshops in Zamalek & Kafr Abdu, and private sales.
                     </p>
                 </div>
-                <form id="newsletter-form" class="w-full max-w-md flex flex-col sm:flex-row gap-3">
+                <form id="newsletter-form" class="w-full max-w-md flex flex-col sm:flex-row gap-2.5 sm:gap-3">
                     <input type="email" id="newsletter-email" required
                         placeholder="Enter your email address..." data-i18n-placeholder="newsletter.placeholder"
-                        class="flex-1 px-4 py-3.5 rounded-xl bg-alabaster border border-sand text-sm text-espresso focus:outline-none focus:border-terracotta">
-                    <button type="submit" data-i18n="newsletter.cta" class="px-6 py-3.5 rounded-xl bg-espresso hover:bg-terracotta text-cream text-sm font-medium transition whitespace-nowrap">
+                        class="flex-1 px-4 py-3 sm:py-3.5 rounded-xl bg-alabaster border border-sand text-sm text-espresso focus:outline-none focus:border-terracotta">
+                    <button type="submit" data-i18n="newsletter.cta" class="px-6 py-3 sm:py-3.5 rounded-xl bg-espresso hover:bg-terracotta text-cream text-sm font-medium transition whitespace-nowrap">
                         Subscribe
                     </button>
                 </form>
@@ -655,7 +698,7 @@
         </div>
 
         <!-- Main Footer Columns -->
-        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-12 grid grid-cols-1 md:grid-cols-4 gap-8 text-sm">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-10 sm:py-12 grid grid-cols-1 sm:grid-cols-2 md:grid-cols-4 gap-6 sm:gap-8 text-sm">
             <div class="space-y-3">
                 <span dir="ltr" class="bidi-ltr nc-brand-wordmark font-serif text-2xl font-semibold tracking-widest text-espresso block">NŌR &amp; CLAY</span>
                 <p data-i18n="footer.blurb" class="text-xs text-charcoal/85 leading-relaxed">
@@ -675,27 +718,27 @@
             </div>
 
             <div>
-                <h4 data-i18n="footer.col1Title" class="font-serif text-lg font-semibold text-espresso mb-3">Collections</h4>
+                <h4 data-i18n="footer.col1Title" class="font-serif text-lg font-semibold text-espresso mb-2.5 sm:mb-3">Collections</h4>
                 <ul class="space-y-2 text-xs text-charcoal/85">
-                    <li><a href="#catalog" onclick="filterByCategory('Sculptural/Decorative')" data-i18n="footer.col1Link1" class="hover:text-terracotta">Sculptural & Decorative</a></li>
-                    <li><a href="#catalog" onclick="filterByCategory('Jar Candles')" data-i18n="footer.col1Link2" class="hover:text-terracotta">Apothecary & Ceramic Jars</a></li>
-                    <li><a href="#catalog" onclick="filterByCategory('Gift Sets')" data-i18n="footer.col1Link3" class="hover:text-terracotta">Curated Gift Boxes</a></li>
-                    <li><a href="#catalog" onclick="filterByCategory('Seasonal')" data-i18n="footer.col1Link4" class="hover:text-terracotta">Seasonal Releases</a></li>
+                    <li><a href="#catalog" onclick="filterByCategory('Sculptural/Decorative')" data-i18n="footer.col1Link1" class="hover:text-terracotta inline-block py-0.5">Sculptural & Decorative</a></li>
+                    <li><a href="#catalog" onclick="filterByCategory('Jar Candles')" data-i18n="footer.col1Link2" class="hover:text-terracotta inline-block py-0.5">Apothecary & Ceramic Jars</a></li>
+                    <li><a href="#catalog" onclick="filterByCategory('Gift Sets')" data-i18n="footer.col1Link3" class="hover:text-terracotta inline-block py-0.5">Curated Gift Boxes</a></li>
+                    <li><a href="#catalog" onclick="filterByCategory('Seasonal')" data-i18n="footer.col1Link4" class="hover:text-terracotta inline-block py-0.5">Seasonal Releases</a></li>
                 </ul>
             </div>
 
             <div>
-                <h4 data-i18n="footer.col2Title" class="font-serif text-lg font-semibold text-espresso mb-3">Candle Care & Studio</h4>
+                <h4 data-i18n="footer.col2Title" class="font-serif text-lg font-semibold text-espresso mb-2.5 sm:mb-3">Candle Care & Studio</h4>
                 <ul class="space-y-2 text-xs text-charcoal/85">
-                    <li><a href="#custom-builder" data-i18n="footer.col2Link1" class="hover:text-terracotta">Build Your Custom Candle</a></li>
-                    <li><a href="#our-story" data-i18n="footer.col2Link2" class="hover:text-terracotta">Meet the Three Founders</a></li>
+                    <li><a href="#custom-builder" data-i18n="footer.col2Link1" class="hover:text-terracotta inline-block py-0.5">Build Your Custom Candle</a></li>
+                    <li><a href="#our-story" data-i18n="footer.col2Link2" class="hover:text-terracotta inline-block py-0.5">Meet the Three Founders</a></li>
                     <li><span data-i18n="footer.col2Tip1" class="text-charcoal/70">Trim wick to 5mm before every burn</span></li>
                     <li><span data-i18n="footer.col2Tip2" class="text-charcoal/70">Allow melt pool to reach edges on first light</span></li>
                 </ul>
             </div>
 
             <div>
-                <h4 data-i18n="footer.col3Title" class="font-serif text-lg font-semibold text-espresso mb-3">Visit & Contact</h4>
+                <h4 data-i18n="footer.col3Title" class="font-serif text-lg font-semibold text-espresso mb-2.5 sm:mb-3">Visit & Contact</h4>
                 <ul class="space-y-2 text-xs text-charcoal/85">
                     <li class="flex items-start gap-2">
                         <i class="ph ph-map-pin text-terracotta text-base shrink-0 mt-0.5"></i>
@@ -713,10 +756,10 @@
             </div>
         </div>
 
-        <div class="border-t border-sand/70 py-6 px-4 text-center text-xs text-charcoal/70 flex flex-col sm:flex-row items-center justify-center gap-2 sm:gap-4">
+        <div class="border-t border-sand/70 py-5 sm:py-6 px-4 text-center text-xs text-charcoal/70 flex flex-col sm:flex-row items-center justify-center gap-2 sm:gap-4">
             <span data-i18n="footer.copyright">© 2026 NŌR &amp; CLAY Artisanal Candles Egypt. All rights reserved. Prices inclusive of VAT in EGP.</span>
             <span class="hidden sm:inline opacity-40" aria-hidden="true">•</span>
-            <a href="admin.html" class="inline-flex items-center gap-1 text-charcoal/75 hover:text-terracotta transition font-medium">
+            <a href="admin.html" class="inline-flex items-center gap-1 text-charcoal/75 hover:text-terracotta transition font-medium py-1">
                 <i class="ph ph-lock-simple text-xs"></i>
                 <span data-i18n="footer.adminLink">Studio Admin</span>
             </a>
@@ -724,22 +767,22 @@
     </footer>
 
     <!-- Product Customization Modal -->
-    <div id="custom-modal" class="fixed inset-0 z-50 hidden flex items-center justify-center p-4 nc-backdrop backdrop-blur-sm">
-        <div class="bg-cream rounded-3xl max-w-lg w-full p-6 sm:p-8 border border-sand shadow-floating relative animate-fadeIn">
-            <button id="close-modal-btn" aria-label="Close modal" data-i18n-aria-label="modal.closeAria" class="absolute top-5 end-5 w-9 h-9 rounded-full bg-alabaster hover:bg-sand flex items-center justify-center text-espresso transition">
+    <div id="custom-modal" class="fixed inset-0 z-50 hidden flex items-center justify-center p-3 sm:p-4 nc-backdrop backdrop-blur-sm">
+        <div class="bg-cream rounded-2xl sm:rounded-3xl max-w-lg w-full max-h-[90dvh] overflow-y-auto p-5 sm:p-8 border border-sand shadow-floating relative animate-fadeIn">
+            <button id="close-modal-btn" aria-label="Close modal" data-i18n-aria-label="modal.closeAria" class="absolute top-4 end-4 sm:top-5 sm:end-5 w-9 h-9 rounded-full bg-alabaster hover:bg-sand flex items-center justify-center text-espresso transition">
                 <i class="ph ph-x text-lg"></i>
             </button>
 
-            <div class="flex items-center gap-4 pb-5 border-b border-sand pe-8">
-                <img id="modal-product-img" src="" alt="Product preview" data-i18n-alt="modal.imgAlt" class="w-20 h-20 rounded-2xl object-cover bg-sand shrink-0">
+            <div class="flex items-center gap-3.5 sm:gap-4 pb-4 sm:pb-5 border-b border-sand pe-9">
+                <img id="modal-product-img" src="" alt="Product preview" data-i18n-alt="modal.imgAlt" class="w-16 h-16 sm:w-20 sm:h-20 rounded-xl sm:rounded-2xl object-cover bg-sand shrink-0">
                 <div class="min-w-0">
-                    <span id="modal-product-category" class="text-[11px] uppercase tracking-widest text-terracotta font-semibold"></span>
-                    <h3 id="modal-product-title" class="font-serif text-2xl text-espresso"></h3>
+                    <span id="modal-product-category" class="text-[10px] sm:text-[11px] uppercase tracking-widest text-terracotta font-semibold"></span>
+                    <h3 id="modal-product-title" class="font-serif text-xl sm:text-2xl text-espresso leading-snug"></h3>
                     <p id="modal-product-price" class="text-sm font-semibold text-charcoal mt-0.5"></p>
                 </div>
             </div>
 
-            <div class="py-5 space-y-5">
+            <div class="py-4 sm:py-5 space-y-4 sm:space-y-5">
                 <!-- Scent Selector -->
                 <div>
                     <label for="modal-scent-select" data-i18n="modal.scentLabel" class="block text-xs font-semibold uppercase tracking-wider text-charcoal mb-2">
@@ -759,16 +802,16 @@
                     <label data-i18n="modal.colorLabel" class="block text-xs font-semibold uppercase tracking-wider text-charcoal mb-2">
                         Choose Wax Color Palette
                     </label>
-                    <div class="flex flex-wrap items-center gap-3" id="modal-color-swatches">
-                        <button type="button" data-color="Warm Cream" class="modal-swatch px-3.5 py-2 rounded-xl border-2 border-terracotta bg-terracotta/10 text-xs font-medium text-espresso flex items-center gap-2">
+                    <div class="flex flex-wrap items-center gap-2.5 sm:gap-3" id="modal-color-swatches">
+                        <button type="button" data-color="Warm Cream" class="modal-swatch px-3.5 py-2.5 sm:py-2 rounded-xl border-2 border-terracotta bg-terracotta/10 text-xs font-medium text-espresso flex items-center gap-2">
                             <span class="w-3.5 h-3.5 rounded-full bg-[#F3EDE2] border border-espresso/20 shrink-0"></span>
                             <span data-i18n="modal.swatchCream">Warm Cream</span>
                         </button>
-                        <button type="button" data-color="Terracotta Blush" class="modal-swatch px-3.5 py-2 rounded-xl border border-sand bg-cream text-xs font-medium text-charcoal flex items-center gap-2">
+                        <button type="button" data-color="Terracotta Blush" class="modal-swatch px-3.5 py-2.5 sm:py-2 rounded-xl border border-sand bg-cream text-xs font-medium text-charcoal flex items-center gap-2">
                             <span class="w-3.5 h-3.5 rounded-full bg-[#C86D51] shrink-0"></span>
                             <span data-i18n="modal.swatchTerracotta">Terracotta</span>
                         </button>
-                        <button type="button" data-color="Olive Sage" class="modal-swatch px-3.5 py-2 rounded-xl border border-sand bg-cream text-xs font-medium text-charcoal flex items-center gap-2">
+                        <button type="button" data-color="Olive Sage" class="modal-swatch px-3.5 py-2.5 sm:py-2 rounded-xl border border-sand bg-cream text-xs font-medium text-charcoal flex items-center gap-2">
                             <span class="w-3.5 h-3.5 rounded-full bg-[#7C8C76] shrink-0"></span>
                             <span data-i18n="modal.swatchSage">Sage</span>
                         </button>
@@ -776,7 +819,7 @@
                 </div>
             </div>
 
-            <div class="pt-3 flex items-center gap-3">
+            <div class="pt-2 sm:pt-3 flex items-center gap-3">
                 <button id="modal-confirm-add-btn" class="w-full py-3.5 rounded-xl bg-espresso hover:bg-terracotta text-cream text-sm font-medium transition shadow-soft flex items-center justify-center gap-2">
                     <i class="ph ph-handbag text-lg"></i>
                     <span data-i18n="modal.confirmBtn">Add Customized Candle to Bag</span>
@@ -791,12 +834,12 @@
         <div id="cart-backdrop" class="fixed inset-0 nc-backdrop backdrop-blur-xs"></div>
 
         <!-- Drawer Content -->
-        <div class="fixed inset-y-0 end-0 max-w-md w-full bg-cream nc-drawer-shadow border-s border-sand flex flex-col justify-between z-10">
+        <div class="fixed inset-y-0 end-0 max-w-md w-full nc-mobile-drawer bg-cream nc-drawer-shadow border-s border-sand flex flex-col justify-between z-10">
             <!-- Drawer Header -->
-            <div class="p-6 border-b border-sand flex items-center justify-between bg-alabaster/60">
+            <div class="p-4 sm:p-6 border-b border-sand flex items-center justify-between bg-alabaster/60 shrink-0">
                 <div class="flex items-center gap-2.5">
-                    <i class="ph ph-handbag text-2xl text-terracotta"></i>
-                    <h3 data-i18n="cart.title" class="font-serif text-2xl text-espresso">Your Sanctuary Bag</h3>
+                    <i class="ph ph-handbag text-xl sm:text-2xl text-terracotta"></i>
+                    <h3 data-i18n="cart.title" class="font-serif text-xl sm:text-2xl text-espresso">Your Sanctuary Bag</h3>
                 </div>
                 <button id="cart-close-btn" aria-label="Close Cart" data-i18n-aria-label="cart.closeAria" class="p-2 rounded-full hover:bg-sand/60 text-espresso transition">
                     <i class="ph ph-x text-xl"></i>
@@ -804,7 +847,7 @@
             </div>
 
             <!-- Free Shipping Progress Bar -->
-            <div class="px-6 py-3 bg-sage/15 border-b border-sand/80">
+            <div class="px-4 sm:px-6 py-2.5 sm:py-3 bg-sage/15 border-b border-sand/80 shrink-0">
                 <p id="free-shipping-text" class="text-xs text-espresso font-medium text-center">
                     Add <span class="font-semibold text-terracotta">1,500 EGP</span> more for complimentary delivery
                 </p>
@@ -814,12 +857,12 @@
             </div>
 
             <!-- Cart Items List -->
-            <div id="cart-items-container" class="flex-1 overflow-y-auto p-6 space-y-4">
+            <div id="cart-items-container" class="flex-1 overflow-y-auto p-4 sm:p-6 space-y-3 sm:space-y-4">
                 <!-- Populated dynamically -->
             </div>
 
             <!-- Cart Footer / Summary & Checkout -->
-            <div class="p-6 border-t border-sand bg-alabaster/70 space-y-4">
+            <div class="p-4 sm:p-6 nc-safe-bottom border-t border-sand bg-alabaster/70 space-y-3 sm:space-y-4 shrink-0">
                 <div class="space-y-1.5 text-sm">
                     <div class="flex justify-between text-charcoal/85 text-xs">
                         <span data-i18n="cart.subtotal">Subtotal</span>
@@ -829,23 +872,23 @@
                         <span data-i18n="cart.shipping">Shipping (Cairo & Alexandria)</span>
                         <span id="cart-shipping">75 EGP</span>
                     </div>
-                    <div class="flex justify-between text-espresso font-serif text-xl font-semibold pt-2 border-t border-sand">
+                    <div class="flex justify-between text-espresso font-serif text-lg sm:text-xl font-semibold pt-2 border-t border-sand">
                         <span data-i18n="cart.total">Total</span>
                         <span id="cart-total">0 EGP</span>
                     </div>
                 </div>
 
                 <!-- Checkout Form Toggle -->
-                <div id="checkout-drawer-form" class="hidden space-y-3 pt-2 border-t border-sand">
+                <div id="checkout-drawer-form" class="hidden space-y-2.5 pt-2 border-t border-sand">
                     <input type="text" id="checkout-name" placeholder="Full Name" data-i18n-placeholder="cart.namePlaceholder"
-                        class="w-full px-3.5 py-2.5 rounded-xl bg-cream border border-sand text-xs text-espresso focus:outline-none focus:border-terracotta">
+                        class="w-full px-3.5 py-2.5 rounded-xl bg-cream border border-sand text-sm sm:text-xs text-espresso focus:outline-none focus:border-terracotta">
                     <input type="tel" id="checkout-phone" placeholder="Egyptian Mobile (+20 1...)" data-i18n-placeholder="cart.phonePlaceholder"
-                        class="w-full px-3.5 py-2.5 rounded-xl bg-cream border border-sand text-xs text-espresso focus:outline-none focus:border-terracotta">
+                        class="w-full px-3.5 py-2.5 rounded-xl bg-cream border border-sand text-sm sm:text-xs text-espresso focus:outline-none focus:border-terracotta">
                     <input type="text" id="checkout-address" placeholder="City, Neighborhood & Street Address" data-i18n-placeholder="cart.addressPlaceholder"
-                        class="w-full px-3.5 py-2.5 rounded-xl bg-cream border border-sand text-xs text-espresso focus:outline-none focus:border-terracotta">
+                        class="w-full px-3.5 py-2.5 rounded-xl bg-cream border border-sand text-sm sm:text-xs text-espresso focus:outline-none focus:border-terracotta">
                 </div>
 
-                <button id="checkout-btn" class="w-full py-4 rounded-2xl bg-espresso hover:bg-terracotta text-cream font-medium text-sm tracking-wide transition shadow-soft flex items-center justify-center gap-2">
+                <button id="checkout-btn" class="w-full py-3.5 sm:py-4 rounded-2xl bg-espresso hover:bg-terracotta text-cream font-medium text-sm tracking-wide transition shadow-soft flex items-center justify-center gap-2">
                     <i class="ph ph-lock-key text-lg"></i>
                     <span id="checkout-btn-label" data-i18n="cart.checkoutProceed">Proceed to Checkout (COD / Instapay)</span>
                 </button>
@@ -854,8 +897,8 @@
     </div>
 
     <!-- Order Confirmed & WhatsApp Modal -->
-    <div id="order-confirm-modal" class="fixed inset-0 z-50 hidden flex items-center justify-center p-4 nc-backdrop backdrop-blur-sm">
-        <div class="bg-cream rounded-3xl max-w-md w-full p-6 sm:p-8 border border-sand shadow-floating text-center space-y-4 relative">
+    <div id="order-confirm-modal" class="fixed inset-0 z-50 hidden flex items-center justify-center p-3 sm:p-4 nc-backdrop backdrop-blur-sm">
+        <div class="bg-cream rounded-2xl sm:rounded-3xl max-w-md w-full max-h-[90dvh] overflow-y-auto p-5 sm:p-8 border border-sand shadow-floating text-center space-y-4 relative">
             <button id="order-confirm-close-btn" type="button" aria-label="Close modal" data-i18n-aria-label="modal.closeAria"
                 class="absolute top-4 end-4 w-9 h-9 rounded-full bg-alabaster hover:bg-sand flex items-center justify-center text-espresso transition">
                 <i class="ph ph-x text-lg"></i>
@@ -864,7 +907,7 @@
                 <i class="ph-fill ph-check-circle text-3xl"></i>
             </div>
             <div class="space-y-1">
-                <h3 data-i18n="cart.orderConfirmedTitle" class="font-serif text-3xl text-espresso">Order Received!</h3>
+                <h3 data-i18n="cart.orderConfirmedTitle" class="font-serif text-2xl sm:text-3xl text-espresso">Order Received!</h3>
                 <p class="text-xs text-charcoal/80">
                     <span data-i18n="cart.orderCodeLabel">Order Reference</span>:
                     <strong id="order-confirm-code" dir="ltr" class="bidi-ltr text-terracotta font-semibold"></strong>
@@ -888,11 +931,11 @@
     </div>
 
     <!-- Custom Toast Notification Box (No window.alert used) -->
-    <div id="toast-container" class="fixed bottom-5 end-5 z-50 flex flex-col gap-2 pointer-events-none"></div>
+    <div id="toast-container" class="fixed bottom-4 inset-x-4 sm:inset-x-auto sm:end-5 sm:max-w-sm z-50 flex flex-col gap-2 pointer-events-none"></div>
 
     <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
-    <script src="js/supabase-config.js?v=8"></script>
-    <script src="js/i18n-theme.js?v=8"></script>
+    <script src="js/supabase-config.js?v=9"></script>
+    <script src="js/i18n-theme.js?v=9"></script>
     <script>
         const defaultProducts = [
             {
@@ -1091,51 +1134,51 @@
             grid.innerHTML = filtered.map(product => {
                 const loc = NCApp.translateProduct(product);
                 return `
-                <div class="group bg-cream rounded-3xl border border-sand/90 overflow-hidden shadow-soft hover:shadow-floating transition-all duration-300 flex flex-col justify-between">
+                <div class="group bg-cream rounded-2xl sm:rounded-3xl border border-sand/90 overflow-hidden shadow-soft hover:shadow-floating transition-all duration-300 flex flex-col justify-between">
                     <div>
                         <!-- Image Box -->
-                        <div class="relative aspect-[4/5] overflow-hidden bg-alabaster">
+                        <div class="relative aspect-[4/4.5] sm:aspect-[4/5] overflow-hidden bg-alabaster">
                             <img src="${product.image}" alt="${loc.name}" 
                                  onerror="this.src='https://placehold.co/600x750/E6DEC8/2C2523?text=Candle'"
                                  class="w-full h-full object-cover object-center group-hover:scale-105 transition duration-500">
-                            <span class="absolute top-3.5 start-3.5 nc-photo-pill backdrop-blur-xs text-[11px] font-semibold px-3 py-1 rounded-full">
+                            <span class="absolute top-2 start-2 sm:top-3.5 sm:start-3.5 nc-photo-pill backdrop-blur-xs text-[10px] sm:text-[11px] font-semibold px-2 py-0.5 sm:px-3 sm:py-1 rounded-full max-w-[calc(100%-1rem)] truncate">
                                 ${loc.badge}
                             </span>
-                            <span class="absolute bottom-3.5 end-3.5 nc-burn-pill backdrop-blur-xs text-[11px] px-2.5 py-1 rounded-full flex items-center gap-1">
+                            <span class="absolute bottom-2 end-2 sm:bottom-3.5 sm:end-3.5 nc-burn-pill backdrop-blur-xs text-[10px] sm:text-[11px] px-2 py-0.5 sm:px-2.5 sm:py-1 rounded-full flex items-center gap-1">
                                 <i class="ph ph-clock"></i> ${loc.burnTime}
                             </span>
                         </div>
 
                         <!-- Info -->
-                        <div class="p-5">
-                            <div class="flex items-center justify-between gap-2 text-[11px] uppercase tracking-wider text-sage-dark font-semibold">
-                                <span>${loc.category}</span>
-                                <span>${loc.defaultColor}</span>
+                        <div class="p-3 sm:p-5">
+                            <div class="flex items-center justify-between gap-2 text-[10px] sm:text-[11px] uppercase tracking-wider text-sage-dark font-semibold">
+                                <span class="truncate">${loc.category}</span>
+                                <span class="hidden sm:inline shrink-0">${loc.defaultColor}</span>
                             </div>
-                            <h3 class="font-serif text-2xl text-espresso mt-1 group-hover:text-terracotta transition">${loc.name}</h3>
-                            <p class="text-xs text-charcoal/80 mt-1 line-clamp-2 leading-relaxed">${loc.description}</p>
+                            <h3 class="font-serif text-base sm:text-2xl text-espresso mt-1 leading-snug line-clamp-2 group-hover:text-terracotta transition">${loc.name}</h3>
+                            <p class="hidden sm:block text-xs text-charcoal/80 mt-1 line-clamp-2 leading-relaxed">${loc.description}</p>
                             
-                            <div class="mt-3 pt-3 border-t border-sand/60 flex items-center gap-1.5 text-xs text-charcoal">
+                            <div class="mt-2 sm:mt-3 pt-2 sm:pt-3 border-t border-sand/60 flex items-center gap-1 sm:gap-1.5 text-[11px] sm:text-xs text-charcoal">
                                 <i class="ph-fill ph-drop text-terracotta shrink-0"></i>
-                                <span class="truncate">${NCApp.t('catalog.defaultLabel')} <strong>${loc.defaultScent}</strong></span>
+                                <span class="truncate"><span class="hidden sm:inline">${NCApp.t('catalog.defaultLabel')} </span><strong>${loc.defaultScent}</strong></span>
                             </div>
                         </div>
                     </div>
 
                     <!-- Footer Actions -->
-                    <div class="px-5 pb-5 pt-1 flex items-center justify-between gap-2">
-                        <div>
-                            <span class="text-xs text-charcoal/70 block">${NCApp.t('catalog.priceLabel')}</span>
-                            <span class="font-serif text-xl font-semibold text-espresso">${NCApp.formatPrice(product.price)}</span>
+                    <div class="px-3 pb-3 sm:px-5 sm:pb-5 pt-1 flex flex-col sm:flex-row sm:items-center justify-between gap-2">
+                        <div class="flex items-baseline justify-between sm:block">
+                            <span class="text-[10px] sm:text-xs text-charcoal/70 sm:block">${NCApp.t('catalog.priceLabel')}</span>
+                            <span class="font-serif text-base sm:text-xl font-semibold text-espresso whitespace-nowrap">${NCApp.formatPrice(product.price)}</span>
                         </div>
-                        <div class="flex items-center gap-2">
+                        <div class="w-full sm:w-auto flex items-center gap-1.5 sm:gap-2">
                             <button onclick="openCustomizeModal('${product.id}')" title="${NCApp.t('catalog.customizeTitle')}"
-                                class="px-3.5 py-2.5 rounded-xl bg-alabaster hover:bg-sand text-espresso text-xs font-medium transition flex items-center gap-1 border border-sand">
-                                <i class="ph ph-sliders-horizontal text-sm"></i> ${NCApp.t('catalog.customize')}
+                                class="flex-1 sm:flex-none justify-center px-2.5 sm:px-3.5 py-2 sm:py-2.5 rounded-xl bg-alabaster hover:bg-sand text-espresso text-[11px] sm:text-xs font-medium transition flex items-center gap-1 border border-sand min-w-0">
+                                <i class="ph ph-sliders-horizontal text-xs sm:text-sm shrink-0"></i> <span class="truncate">${NCApp.t('catalog.customize')}</span>
                             </button>
                             <button onclick="quickAddToCart('${product.id}')" aria-label="${NCApp.t('catalog.quickAddAria')}" title="${NCApp.t('catalog.quickAddAria')}"
-                                class="p-2.5 rounded-xl bg-espresso hover:bg-terracotta text-cream transition shadow-xs">
-                                <i class="ph ph-plus text-base"></i>
+                                class="p-2 sm:p-2.5 rounded-xl bg-espresso hover:bg-terracotta text-cream transition shadow-xs shrink-0 flex items-center justify-center">
+                                <i class="ph ph-plus text-sm sm:text-base"></i>
                             </button>
                         </div>
                     </div>
@@ -1148,9 +1191,9 @@
             currentCategory = category;
             document.querySelectorAll('.filter-btn').forEach(btn => {
                 if (btn.dataset.category === category) {
-                    btn.className = 'filter-btn active-filter px-5 py-2.5 rounded-full text-xs sm:text-sm font-medium transition whitespace-nowrap bg-espresso text-cream shadow-sm';
+                    btn.className = 'filter-btn active-filter px-4 sm:px-5 py-2 sm:py-2.5 rounded-full text-xs sm:text-sm font-medium transition whitespace-nowrap bg-espresso text-cream shadow-sm';
                 } else {
-                    btn.className = 'filter-btn px-5 py-2.5 rounded-full text-xs sm:text-sm font-medium transition whitespace-nowrap bg-alabaster text-charcoal hover:bg-sand/70';
+                    btn.className = 'filter-btn px-4 sm:px-5 py-2 sm:py-2.5 rounded-full text-xs sm:text-sm font-medium transition whitespace-nowrap bg-alabaster text-charcoal hover:bg-sand/70';
                 }
             });
             renderProducts();
@@ -1178,9 +1221,9 @@
             // Update swatch highlight
             document.querySelectorAll('.modal-swatch').forEach(btn => {
                 if (btn.dataset.color === selectedModalColor) {
-                    btn.className = 'modal-swatch px-3.5 py-2 rounded-xl border-2 border-terracotta bg-terracotta/10 text-xs font-medium text-espresso flex items-center gap-2';
+                    btn.className = 'modal-swatch px-3.5 py-2.5 sm:py-2 rounded-xl border-2 border-terracotta bg-terracotta/10 text-xs font-medium text-espresso flex items-center gap-2';
                 } else {
-                    btn.className = 'modal-swatch px-3.5 py-2 rounded-xl border border-sand bg-cream text-xs font-medium text-charcoal flex items-center gap-2';
+                    btn.className = 'modal-swatch px-3.5 py-2.5 sm:py-2 rounded-xl border border-sand bg-cream text-xs font-medium text-charcoal flex items-center gap-2';
                 }
             });
 
@@ -1475,9 +1518,9 @@
                 btn.addEventListener('click', () => {
                     selectedModalColor = btn.dataset.color;
                     document.querySelectorAll('.modal-swatch').forEach(b => {
-                        b.className = 'modal-swatch px-3.5 py-2 rounded-xl border border-sand bg-cream text-xs font-medium text-charcoal flex items-center gap-2';
+                        b.className = 'modal-swatch px-3.5 py-2.5 sm:py-2 rounded-xl border border-sand bg-cream text-xs font-medium text-charcoal flex items-center gap-2';
                     });
-                    btn.className = 'modal-swatch px-3.5 py-2 rounded-xl border-2 border-terracotta bg-terracotta/10 text-xs font-medium text-espresso flex items-center gap-2';
+                    btn.className = 'modal-swatch px-3.5 py-2.5 sm:py-2 rounded-xl border-2 border-terracotta bg-terracotta/10 text-xs font-medium text-espresso flex items-center gap-2';
                 });
             });
 
@@ -1508,9 +1551,9 @@
                     builderState.basePrice = parseInt(btn.dataset.price, 10);
 
                     document.querySelectorAll('.vessel-option').forEach(b => {
-                        b.className = 'vessel-option p-3.5 rounded-2xl border border-sand bg-cream hover:border-terracotta/50 text-start transition';
+                        b.className = 'vessel-option p-3 sm:p-3.5 rounded-2xl border border-sand bg-cream hover:border-terracotta/50 text-start transition flex sm:block items-center justify-between gap-3';
                     });
-                    btn.className = 'vessel-option p-3.5 rounded-2xl border-2 border-terracotta bg-terracotta/5 text-start transition';
+                    btn.className = 'vessel-option active-builder-btn p-3 sm:p-3.5 rounded-2xl border-2 border-terracotta bg-terracotta/5 text-start transition flex sm:block items-center justify-between gap-3';
                     updateBuilderPreview();
                 });
             });
@@ -1536,9 +1579,9 @@
                     builderState.wick = btn.dataset.wick;
                     builderState.wickExtra = parseInt(btn.dataset.wickExtra, 10);
                     document.querySelectorAll('.wick-option').forEach(b => {
-                        b.className = 'wick-option p-2.5 rounded-xl border border-sand bg-cream text-xs font-medium text-charcoal hover:border-terracotta/50';
+                        b.className = 'wick-option py-3 px-2.5 sm:p-2.5 rounded-xl border border-sand bg-cream text-xs font-medium text-charcoal hover:border-terracotta/50';
                     });
-                    btn.className = 'wick-option p-2.5 rounded-xl border-2 border-terracotta bg-terracotta/5 text-xs font-medium text-espresso';
+                    btn.className = 'wick-option py-3 px-2.5 sm:p-2.5 rounded-xl border-2 border-terracotta bg-terracotta/5 text-xs font-medium text-espresso';
                     updateBuilderPreview();
                 });
             });

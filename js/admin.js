@@ -201,9 +201,9 @@
             const toggleIcon = mapped.isActive ? 'ph-eye-slash' : 'ph-eye';
 
             return `
-            <article class="bg-cream rounded-3xl border border-sand shadow-soft overflow-hidden flex flex-col justify-between">
-                <div class="p-4 flex gap-4">
-                    <div class="relative w-24 h-28 rounded-2xl overflow-hidden bg-alabaster border border-sand shrink-0">
+            <article class="bg-cream rounded-2xl sm:rounded-3xl border border-sand shadow-soft overflow-hidden flex flex-col justify-between">
+                <div class="p-3.5 sm:p-4 flex gap-3 sm:gap-4">
+                    <div class="relative w-20 h-24 sm:w-24 sm:h-28 rounded-xl sm:rounded-2xl overflow-hidden bg-alabaster border border-sand shrink-0">
                         <img src="${escapeHtml(mapped.image || FALLBACK_IMG)}" alt="${escapeHtml(loc.name)}"
                              onerror="this.src='${FALLBACK_IMG}'"
                              class="w-full h-full object-cover">
@@ -214,10 +214,10 @@
 
                     <div class="flex-1 min-w-0 space-y-1">
                         <div class="flex items-center justify-between gap-2">
-                            <span class="text-[11px] uppercase tracking-wider text-sage-dark font-semibold truncate">${escapeHtml(loc.category)}</span>
+                            <span class="text-[10px] sm:text-[11px] uppercase tracking-wider text-sage-dark font-semibold truncate">${escapeHtml(loc.category)}</span>
                             <span class="text-[10px] font-semibold px-2 py-0.5 rounded-full shrink-0 ${statusClass}">${escapeHtml(statusText)}</span>
                         </div>
-                        <h3 class="font-serif text-xl text-espresso leading-snug truncate">${escapeHtml(loc.name)}</h3>
+                        <h3 class="font-serif text-lg sm:text-xl text-espresso leading-snug truncate">${escapeHtml(loc.name)}</h3>
                         ${secondaryTitle && secondaryTitle !== loc.name
                             ? `<p class="text-xs text-charcoal/75 truncate">${escapeHtml(secondaryTitle)}</p>`
                             : ''}
@@ -228,32 +228,32 @@
                 </div>
 
                 <!-- Quick Inline Price Update -->
-                <div class="px-4 py-3 bg-alabaster/70 border-y border-sand/80 flex items-center gap-2">
+                <div class="px-3.5 sm:px-4 py-2.5 sm:py-3 bg-alabaster/70 border-y border-sand/80 flex flex-wrap sm:flex-nowrap items-center gap-2">
                     <label for="quick-price-${escapeHtml(mapped.id)}" class="text-[11px] font-semibold text-charcoal whitespace-nowrap">
                         ${escapeHtml(NCApp.t('admin.quickPriceLabel'))}
                     </label>
                     <input id="quick-price-${escapeHtml(mapped.id)}" type="number" min="0" step="1" value="${mapped.price}"
-                        class="quick-price-input w-24 px-2.5 py-1.5 rounded-xl bg-cream border border-sand text-xs font-semibold text-espresso focus:outline-none focus:border-terracotta">
+                        class="quick-price-input flex-1 sm:flex-none sm:w-24 min-w-[76px] px-2.5 py-1.5 rounded-xl bg-cream border border-sand text-xs font-semibold text-espresso focus:outline-none focus:border-terracotta">
                     <button type="button" data-action="save-price" data-id="${escapeHtml(mapped.id)}"
-                        class="ms-auto px-3 py-1.5 rounded-xl bg-espresso hover:bg-terracotta text-cream text-xs font-medium transition">
+                        class="sm:ms-auto px-3.5 py-2 sm:py-1.5 rounded-xl bg-espresso hover:bg-terracotta text-cream text-xs font-medium transition shrink-0">
                         ${escapeHtml(NCApp.t('admin.savePriceBtn'))}
                     </button>
                 </div>
 
                 <!-- Card Actions -->
-                <div class="px-4 py-3 flex items-center justify-between gap-2">
+                <div class="px-3.5 sm:px-4 py-2.5 sm:py-3 flex items-center justify-between gap-2">
                     <button type="button" data-action="edit" data-id="${escapeHtml(mapped.id)}"
-                        class="flex-1 py-2 px-3 rounded-xl bg-alabaster hover:bg-sand/80 border border-sand text-xs font-medium text-espresso transition inline-flex items-center justify-center gap-1.5">
+                        class="flex-1 py-2.5 sm:py-2 px-3 rounded-xl bg-alabaster hover:bg-sand/80 border border-sand text-xs font-medium text-espresso transition inline-flex items-center justify-center gap-1.5">
                         <i class="ph ph-pencil-simple text-sm"></i>
                         <span>${escapeHtml(NCApp.t('admin.editBtn'))}</span>
                     </button>
                     <button type="button" data-action="toggle" data-id="${escapeHtml(mapped.id)}"
-                        class="py-2 px-3 rounded-xl bg-alabaster hover:bg-sand/80 border border-sand text-xs font-medium text-charcoal transition inline-flex items-center gap-1">
+                        class="py-2.5 sm:py-2 px-3 rounded-xl bg-alabaster hover:bg-sand/80 border border-sand text-xs font-medium text-charcoal transition inline-flex items-center gap-1">
                         <i class="ph ${toggleIcon} text-sm"></i>
                         <span>${escapeHtml(toggleLabel)}</span>
                     </button>
                     <button type="button" data-action="delete" data-id="${escapeHtml(mapped.id)}" aria-label="${escapeHtml(NCApp.t('admin.deleteBtn'))}" title="${escapeHtml(NCApp.t('admin.deleteBtn'))}"
-                        class="p-2 rounded-xl bg-terracotta/10 hover:bg-terracotta/25 text-terracotta transition">
+                        class="p-2.5 sm:p-2 rounded-xl bg-terracotta/10 hover:bg-terracotta/25 text-terracotta transition shrink-0">
                         <i class="ph ph-trash text-base"></i>
                     </button>
                 </div>
@@ -407,8 +407,8 @@
         const prodPanel = document.getElementById('products-panel');
         const ordPanel = document.getElementById('orders-panel');
 
-        const activeCls = 'px-5 py-2.5 rounded-full text-xs sm:text-sm font-medium transition inline-flex items-center gap-2 bg-espresso text-cream shadow-sm';
-        const idleCls = 'px-5 py-2.5 rounded-full text-xs sm:text-sm font-medium transition inline-flex items-center gap-2 bg-alabaster text-charcoal hover:bg-sand/70';
+        const activeCls = 'flex-1 sm:flex-none justify-center px-4 sm:px-5 py-2.5 rounded-full text-xs sm:text-sm font-medium transition inline-flex items-center gap-2 bg-espresso text-cream shadow-sm';
+        const idleCls = 'flex-1 sm:flex-none justify-center px-4 sm:px-5 py-2.5 rounded-full text-xs sm:text-sm font-medium transition inline-flex items-center gap-2 bg-alabaster text-charcoal hover:bg-sand/70';
 
         prodBtn.className = activeTab === 'products' ? activeCls : idleCls;
         ordBtn.className = activeTab === 'orders' ? activeCls : idleCls;
@@ -552,17 +552,17 @@
             const waCustomerUrl = NCSupabase.buildWhatsAppUrl(replyMsg, order.customer_phone);
 
             return `
-            <article class="bg-cream rounded-3xl border border-sand shadow-soft overflow-hidden">
+            <article class="bg-cream rounded-2xl sm:rounded-3xl border border-sand shadow-soft overflow-hidden">
                 <!-- Header Row -->
-                <div class="p-4 sm:p-5 bg-alabaster/70 border-b border-sand flex flex-col sm:flex-row sm:items-center justify-between gap-3">
-                    <div class="flex flex-wrap items-center gap-2.5">
-                        <span dir="ltr" class="bidi-ltr font-serif text-lg font-semibold text-espresso">${escapeHtml(order.order_code || ('#' + order.id))}</span>
+                <div class="p-3.5 sm:p-5 bg-alabaster/70 border-b border-sand flex flex-col sm:flex-row sm:items-center justify-between gap-2.5 sm:gap-3">
+                    <div class="flex flex-wrap items-center gap-2 sm:gap-2.5">
+                        <span dir="ltr" class="bidi-ltr font-serif text-base sm:text-lg font-semibold text-espresso">${escapeHtml(order.order_code || ('#' + order.id))}</span>
                         <span class="text-[11px] font-semibold px-2.5 py-0.5 rounded-full ${getOrderStatusBadgeClass(order.status)}">${escapeHtml(getOrderStatusLabel(order.status))}</span>
                         <span class="text-xs text-charcoal/70">${escapeHtml(formatOrderDate(order.created_at))}</span>
                     </div>
 
-                    <div class="flex items-center gap-2">
-                        <select data-order-status-id="${escapeHtml(order.id)}" class="px-3 py-1.5 rounded-xl bg-cream border border-sand text-xs font-medium text-espresso focus:outline-none focus:border-terracotta">
+                    <div class="w-full sm:w-auto flex items-center gap-2">
+                        <select data-order-status-id="${escapeHtml(order.id)}" class="flex-1 sm:flex-none px-3 py-2 sm:py-1.5 rounded-xl bg-cream border border-sand text-xs font-medium text-espresso focus:outline-none focus:border-terracotta">
                             <option value="new" ${order.status === 'new' ? 'selected' : ''}>${escapeHtml(NCApp.t('admin.statusNew'))}</option>
                             <option value="preparing" ${order.status === 'preparing' ? 'selected' : ''}>${escapeHtml(NCApp.t('admin.statusPreparing'))}</option>
                             <option value="shipped" ${order.status === 'shipped' ? 'selected' : ''}>${escapeHtml(NCApp.t('admin.statusShipped'))}</option>
@@ -570,14 +570,14 @@
                             <option value="cancelled" ${order.status === 'cancelled' ? 'selected' : ''}>${escapeHtml(NCApp.t('admin.statusCancelled'))}</option>
                         </select>
                         <button type="button" data-order-delete-id="${escapeHtml(order.id)}" aria-label="${escapeHtml(NCApp.t('admin.deleteBtn'))}" title="${escapeHtml(NCApp.t('admin.deleteBtn'))}"
-                            class="p-2 rounded-xl bg-terracotta/10 hover:bg-terracotta/25 text-terracotta transition">
+                            class="p-2.5 sm:p-2 rounded-xl bg-terracotta/10 hover:bg-terracotta/25 text-terracotta transition shrink-0">
                             <i class="ph ph-trash text-base"></i>
                         </button>
                     </div>
                 </div>
 
                 <!-- Body: Customer + Items -->
-                <div class="p-4 sm:p-5 grid grid-cols-1 lg:grid-cols-12 gap-5">
+                <div class="p-3.5 sm:p-5 grid grid-cols-1 lg:grid-cols-12 gap-4 sm:gap-5">
                     <!-- Customer Info -->
                     <div class="lg:col-span-5 space-y-2 text-xs text-charcoal/85">
                         <p class="font-serif text-xl text-espresso font-semibold">${escapeHtml(order.customer_name)}</p>
