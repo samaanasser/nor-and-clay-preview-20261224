@@ -1,0 +1,1451 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>NŌR & CLAY | Hand-Poured Botanical & Sculptural Candles</title>
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Google Fonts: Cormorant Garamond for Editorial Serif & Plus Jakarta Sans for clean UI -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;0,700;1,400;1,600&family=Plus+Jakarta+Sans:wght@300;400;500;600&display=swap" rel="stylesheet">
+    <!-- Phosphor Icons -->
+    <script src="https://unpkg.com/@phosphor-icons/web"></script>
+
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        cream: '#FAF7F2',
+                        alabaster: '#F3EDE2',
+                        sand: '#E6DEC8',
+                        terracotta: {
+                            DEFAULT: '#C86D51',
+                            dark: '#B0583E',
+                            light: '#E6A18C'
+                        },
+                        sage: {
+                            DEFAULT: '#7C8C76',
+                            dark: '#5F6E59',
+                            light: '#B7C4B1'
+                        },
+                        espresso: '#2C2523',
+                        charcoal: '#4A423F',
+                        gold: '#D4AF37'
+                    },
+                    fontFamily: {
+                        serif: ['"Cormorant Garamond"', 'Georgia', 'serif'],
+                        sans: ['"Plus Jakarta Sans"', 'system-ui', 'sans-serif'],
+                    },
+                    boxShadow: {
+                        'soft': '0 10px 30px -5px rgba(44, 37, 35, 0.05)',
+                        'floating': '0 20px 40px -10px rgba(44, 37, 35, 0.12)',
+                    }
+                }
+            }
+        }
+    </script>
+
+    <style>
+        body {
+            background-color: #FAF7F2;
+            color: #2C2523;
+            font-family: 'Plus Jakarta Sans', sans-serif;
+            overflow-x: hidden;
+        }
+
+        h1, h2, h3, h4, .font-editorial {
+            font-family: 'Cormorant Garamond', serif;
+        }
+
+        /* Subtle Flame Flicker Animation */
+        @keyframes flicker {
+            0%, 100% { transform: scaleY(1) rotate(-1deg); opacity: 0.95; }
+            25% { transform: scaleY(1.06) rotate(1deg); opacity: 1; }
+            50% { transform: scaleY(0.95) rotate(-0.5deg); opacity: 0.9; }
+            75% { transform: scaleY(1.04) rotate(1.5deg); opacity: 0.98; }
+        }
+
+        @keyframes glowPulse {
+            0%, 100% { opacity: 0.4; transform: scale(1); }
+            50% { opacity: 0.65; transform: scale(1.08); }
+        }
+
+        .flame-animate {
+            transform-origin: center bottom;
+            animation: flicker 3s infinite ease-in-out;
+        }
+
+        .glow-animate {
+            transform-origin: center center;
+            animation: glowPulse 4s infinite ease-in-out;
+        }
+
+        /* Custom Scrollbar */
+        ::-webkit-scrollbar {
+            width: 8px;
+        }
+        ::-webkit-scrollbar-track {
+            background: #FAF7F2;
+        }
+        ::-webkit-scrollbar-thumb {
+            background: #D5CBB8;
+            border-radius: 4px;
+        }
+        ::-webkit-scrollbar-thumb:hover {
+            background: #C86D51;
+        }
+
+        /* Smooth modal transitions */
+        .backdrop-fade {
+            transition: opacity 0.3s ease-in-out;
+        }
+        .slide-over {
+            transition: transform 0.35s cubic-bezier(0.16, 1, 0.3, 1);
+        }
+    </style>
+</head>
+<body class="antialiased selection:bg-terracotta selection:text-white">
+
+    <!-- Top Announcement Bar -->
+    <div class="bg-espresso text-cream text-xs md:text-sm py-2.5 px-4 text-center tracking-wide font-light">
+        <span class="inline-flex items-center gap-2">
+            <i class="ph-fill ph-sparkle text-terracotta-light"></i>
+            Complimentary shipping across Cairo & Alexandria on orders over 1,500 EGP | 100% Natural Soy & Beeswax
+            <i class="ph-fill ph-sparkle text-terracotta-light"></i>
+        </span>
+    </div>
+
+    <!-- Header / Navigation -->
+    <header id="navbar" class="sticky top-0 z-40 bg-cream/90 backdrop-blur-md border-b border-sand/60 transition-all duration-300">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-20 flex items-center justify-between">
+            <!-- Mobile Menu Button -->
+            <button id="mobile-menu-btn" aria-label="Open Menu" class="lg:hidden p-2 rounded-xl text-espresso hover:bg-alabaster transition">
+                <i class="ph ph-list text-2xl"></i>
+            </button>
+
+            <!-- Left Navigation Links (Desktop) -->
+            <nav class="hidden lg:flex items-center space-x-8 text-sm font-medium text-charcoal">
+                <a href="#catalog" class="hover:text-terracotta transition py-1">Shop Collection</a>
+                <a href="#custom-builder" class="hover:text-terracotta transition py-1 flex items-center gap-1.5">
+                    <span class="w-2 h-2 rounded-full bg-terracotta inline-block"></span>
+                    Build Your Candle
+                </a>
+                <a href="#our-story" class="hover:text-terracotta transition py-1">Our Story</a>
+                <a href="#scent-guide" class="hover:text-terracotta transition py-1">Scent Notes</a>
+            </nav>
+
+            <!-- Brand Logo -->
+            <a href="#" class="text-center group">
+                <span class="font-serif text-2xl sm:text-3xl font-semibold tracking-widest text-espresso block leading-none">NŌR & CLAY</span>
+                <span class="text-[10px] uppercase tracking-[0.25em] text-sage-dark block mt-1">Alexandria • Cairo</span>
+            </a>
+
+            <!-- Right Actions -->
+            <div class="flex items-center space-x-3 sm:space-x-5">
+                <!-- Search Toggle -->
+                <button id="search-toggle-btn" aria-label="Search products" class="p-2.5 rounded-full hover:bg-alabaster text-espresso transition">
+                    <i class="ph ph-magnifying-glass text-xl"></i>
+                </button>
+
+                <!-- Currency Pill -->
+                <span class="hidden sm:inline-flex items-center px-2.5 py-1 rounded-full text-xs font-medium bg-alabaster text-charcoal border border-sand">
+                    EGP (ج.م)
+                </span>
+
+                <!-- Cart Trigger -->
+                <button id="cart-open-btn" aria-label="Shopping Cart" class="relative p-2.5 rounded-full bg-alabaster hover:bg-sand/70 text-espresso transition flex items-center gap-2 pr-3.5">
+                    <i class="ph ph-handbag text-xl"></i>
+                    <span id="cart-count-badge" class="text-xs font-semibold bg-terracotta text-white w-5 h-5 rounded-full flex items-center justify-center">0</span>
+                </button>
+            </div>
+        </div>
+
+        <!-- Expandable Search Bar -->
+        <div id="search-bar-container" class="hidden border-t border-sand/60 bg-alabaster/95 px-4 py-3">
+            <div class="max-w-2xl mx-auto relative flex items-center">
+                <i class="ph ph-magnifying-glass text-charcoal/60 text-lg absolute left-3.5"></i>
+                <input type="text" id="product-search-input" placeholder="Search by candle name, scent (e.g., Oud, Fig, Jasmine), or vessel..." 
+                    class="w-full pl-10 pr-10 py-2 rounded-xl bg-cream border border-sand focus:outline-none focus:border-terracotta text-sm text-espresso">
+                <button id="search-clear-btn" class="absolute right-3 text-charcoal/60 hover:text-espresso text-sm">Clear</button>
+            </div>
+        </div>
+
+        <!-- Mobile Navigation Drawer -->
+        <div id="mobile-menu" class="hidden lg:hidden bg-cream border-b border-sand px-6 py-5 space-y-4">
+            <a href="#catalog" class="mobile-nav-link block text-lg font-serif font-medium text-espresso hover:text-terracotta">Shop Collection</a>
+            <a href="#custom-builder" class="mobile-nav-link block text-lg font-serif font-medium text-terracotta">Build Your Custom Candle</a>
+            <a href="#our-story" class="mobile-nav-link block text-lg font-serif font-medium text-espresso hover:text-terracotta">Our Story (Three Friends)</a>
+            <a href="#scent-guide" class="mobile-nav-link block text-lg font-serif font-medium text-espresso hover:text-terracotta">Botanical Scent Library</a>
+        </div>
+    </header>
+
+    <!-- Hero Section -->
+    <section class="relative overflow-hidden py-12 sm:py-20 lg:py-24 bg-gradient-to-b from-alabaster/70 to-cream">
+        <!-- Decorative Soft Background Blobs -->
+        <div class="absolute -top-24 -left-24 w-96 h-96 rounded-full bg-terracotta/10 blur-3xl pointer-events-none"></div>
+        <div class="absolute top-1/2 -right-24 w-96 h-96 rounded-full bg-sage/15 blur-3xl pointer-events-none"></div>
+
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="grid grid-cols-1 lg:grid-cols-12 gap-12 items-center">
+                
+                <!-- Left Column: Copy & CTAs -->
+                <div class="lg:col-span-6 space-y-6 text-center lg:text-left">
+                    <div class="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-sage/15 text-sage-dark text-xs font-medium tracking-wider uppercase">
+                        <i class="ph-fill ph-plant"></i> Hand-Poured in Small Batches
+                    </div>
+
+                    <h1 class="font-serif text-4xl sm:text-6xl lg:text-[64px] text-espresso font-normal leading-[1.08] tracking-tight">
+                        Sculpted Wax, <br>
+                        <span class="italic font-normal text-terracotta">Warm Sanctuary.</span>
+                    </h1>
+
+                    <p class="text-charcoal text-base sm:text-lg leading-relaxed max-w-xl mx-auto lg:mx-0 font-light">
+                        Artisanal soy & organic beeswax candles designed to elevate slow evenings. Infused with fine botanical oils—from Nile Jasmine and Mediterranean Fig to warm Siwa Amber.
+                    </p>
+
+                    <div class="pt-2 flex flex-col sm:flex-row items-center justify-center lg:justify-start gap-4">
+                        <a href="#catalog" class="w-full sm:w-auto px-8 py-4 rounded-2xl bg-espresso text-cream font-medium text-sm tracking-wide hover:bg-terracotta transition-colors duration-300 shadow-soft text-center">
+                            Explore Collection
+                        </a>
+                        <a href="#custom-builder" class="w-full sm:w-auto px-8 py-4 rounded-2xl bg-cream border border-espresso/20 text-espresso font-medium text-sm tracking-wide hover:border-terracotta hover:text-terracotta transition-colors duration-300 flex items-center justify-center gap-2">
+                            <i class="ph ph-magic-wand text-lg"></i>
+                            Custom Candle Studio
+                        </a>
+                    </div>
+
+                    <!-- Trust Metrics -->
+                    <div class="pt-6 grid grid-cols-3 gap-4 border-t border-sand/80 max-w-lg mx-auto lg:mx-0 text-left">
+                        <div>
+                            <p class="font-serif text-2xl font-semibold text-espresso">100%</p>
+                            <p class="text-xs text-charcoal/80">Clean Soy & Beeswax</p>
+                        </div>
+                        <div>
+                            <p class="font-serif text-2xl font-semibold text-espresso">45–60 hrs</p>
+                            <p class="text-xs text-charcoal/80">Slow, Even Burn</p>
+                        </div>
+                        <div>
+                            <p class="font-serif text-2xl font-semibold text-espresso">Cotton & Wood</p>
+                            <p class="text-xs text-charcoal/80">Lead-Free Wicks</p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Right Column: Editorial Collage & Interactive Spotlight -->
+                <div class="lg:col-span-6 relative">
+                    <div class="relative mx-auto max-w-lg lg:max-w-none">
+                        <!-- Main Arch Image Card -->
+                        <div class="relative rounded-t-[180px] rounded-b-3xl overflow-hidden border-8 border-cream shadow-floating aspect-[4/5] bg-sand">
+                            <img src="https://images.unsplash.com/photo-1603006905003-be475563bc59?auto=format&fit=crop&w=1000&q=85" 
+                                 alt="Aesthetic lit jar candle on linen" 
+                                 onerror="this.src='https://placehold.co/800x1000/E6DEC8/2C2523?text=Nor+%26+Clay+Candles'"
+                                 class="w-full h-full object-cover object-center transform hover:scale-105 transition duration-700">
+                            <div class="absolute inset-0 bg-gradient-to-t from-espresso/60 via-transparent to-transparent"></div>
+                            <div class="absolute bottom-6 left-6 right-6 text-cream flex items-end justify-between">
+                                <div>
+                                    <span class="text-xs uppercase tracking-widest text-sand/90 block">Signature Vessel</span>
+                                    <h3 class="font-serif text-2xl">Alexandria Coastal Fig</h3>
+                                </div>
+                                <span class="bg-cream/90 backdrop-blur text-espresso text-xs font-semibold px-3 py-1.5 rounded-full">
+                                    580 EGP
+                                </span>
+                            </div>
+                        </div>
+
+                        <!-- Floating Badge Top Left -->
+                        <div class="hidden sm:flex absolute -top-6 -left-6 bg-cream p-4 rounded-2xl shadow-floating border border-sand items-center gap-3 max-w-[220px]">
+                            <div class="w-10 h-10 rounded-xl bg-terracotta/15 text-terracotta flex items-center justify-center shrink-0">
+                                <i class="ph-fill ph-flame text-xl"></i>
+                            </div>
+                            <div>
+                                <p class="text-xs font-semibold text-espresso">Crackling Wood Wicks</p>
+                                <p class="text-[11px] text-charcoal/75">Soothing fireplace ambiance</p>
+                            </div>
+                        </div>
+
+                        <!-- Floating Mini Card Bottom Right -->
+                        <div class="hidden sm:block absolute -bottom-6 -right-6 bg-cream p-3.5 rounded-2xl shadow-floating border border-sand w-48">
+                            <div class="flex items-center gap-2.5">
+                                <div class="w-12 h-12 rounded-xl bg-sage/20 flex items-center justify-center text-sage-dark font-serif italic text-lg shrink-0">
+                                    3
+                                </div>
+                                <div>
+                                    <p class="text-xs font-semibold text-espresso">Crafted by 3 Friends</p>
+                                    <p class="text-[11px] text-charcoal/75">Artisanal studio in Egypt</p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+            </div>
+        </div>
+    </section>
+
+    <!-- Product Catalog Section -->
+    <section id="catalog" class="py-16 sm:py-24 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <!-- Section Header -->
+        <div class="flex flex-col md:flex-row md:items-end justify-between mb-10 gap-6">
+            <div>
+                <span class="text-xs uppercase tracking-[0.2em] text-terracotta font-semibold">Curated Sanctuary</span>
+                <h2 class="font-serif text-3xl sm:text-5xl text-espresso mt-1">The Candle Collection</h2>
+            </div>
+            <p class="text-charcoal/80 text-sm max-w-md">
+                Every candle can be customized with your preferred botanical fragrance and wax tint before adding to your bag.
+            </p>
+        </div>
+
+        <!-- Category Filter Pills & Sort Controls -->
+        <div class="flex flex-col sm:flex-row items-stretch sm:items-center justify-between gap-4 pb-8 border-b border-sand">
+            <!-- Filter Tabs -->
+            <div id="category-filters" class="flex items-center gap-2 overflow-x-auto pb-2 sm:pb-0 no-scrollbar">
+                <button data-category="all" class="filter-btn active-filter px-5 py-2.5 rounded-full text-xs sm:text-sm font-medium transition whitespace-nowrap bg-espresso text-cream shadow-sm">
+                    All Candles
+                </button>
+                <button data-category="Sculptural/Decorative" class="filter-btn px-5 py-2.5 rounded-full text-xs sm:text-sm font-medium transition whitespace-nowrap bg-alabaster text-charcoal hover:bg-sand/70">
+                    Sculptural / Decorative
+                </button>
+                <button data-category="Jar Candles" class="filter-btn px-5 py-2.5 rounded-full text-xs sm:text-sm font-medium transition whitespace-nowrap bg-alabaster text-charcoal hover:bg-sand/70">
+                    Jar Candles
+                </button>
+                <button data-category="Gift Sets" class="filter-btn px-5 py-2.5 rounded-full text-xs sm:text-sm font-medium transition whitespace-nowrap bg-alabaster text-charcoal hover:bg-sand/70">
+                    Gift Sets
+                </button>
+                <button data-category="Seasonal" class="filter-btn px-5 py-2.5 rounded-full text-xs sm:text-sm font-medium transition whitespace-nowrap bg-alabaster text-charcoal hover:bg-sand/70">
+                    Seasonal Editions
+                </button>
+            </div>
+
+            <!-- Sort Dropdown -->
+            <div class="flex items-center gap-2 self-end sm:self-auto">
+                <label for="sort-select" class="text-xs text-charcoal/70 whitespace-nowrap">Sort by:</label>
+                <select id="sort-select" class="bg-alabaster border border-sand rounded-xl px-3 py-2 text-xs font-medium text-espresso focus:outline-none focus:border-terracotta">
+                    <option value="featured">Featured</option>
+                    <option value="price-asc">Price: Low to High</option>
+                    <option value="price-desc">Price: High to Low</option>
+                </select>
+            </div>
+        </div>
+
+        <!-- Product Grid Container -->
+        <div id="product-grid" class="mt-10 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-7">
+            <!-- Dynamically populated by JavaScript -->
+        </div>
+    </section>
+
+    <!-- Custom Order / Build Your Candle Section -->
+    <section id="custom-builder" class="py-16 sm:py-24 bg-alabaster border-y border-sand/80 relative overflow-hidden">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center max-w-2xl mx-auto mb-12">
+                <span class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-terracotta/15 text-terracotta text-xs font-semibold uppercase tracking-widest">
+                    <i class="ph-fill ph-sparkle"></i> Bespoke Apothecary
+                </span>
+                <h2 class="font-serif text-3xl sm:text-5xl text-espresso mt-3">Build Your Custom Candle</h2>
+                <p class="text-charcoal/80 text-sm sm:text-base mt-2">
+                    Design a one-of-a-kind piece tailored to your space or engraved with a personal message for someone special.
+                </p>
+            </div>
+
+            <div class="grid grid-cols-1 lg:grid-cols-12 gap-10 items-center bg-cream rounded-3xl p-6 sm:p-10 shadow-soft border border-sand">
+                
+                <!-- Left Column: Live Visual SVG Candle Preview -->
+                <div class="lg:col-span-5 flex flex-col items-center justify-center bg-gradient-to-b from-alabaster to-sand/40 rounded-2xl p-8 border border-sand/60 relative min-h-[420px]">
+                    <span class="absolute top-4 left-4 text-[11px] uppercase tracking-widest text-charcoal/60 font-medium">
+                        Live Studio Preview
+                    </span>
+                    <span id="builder-live-price" class="absolute top-4 right-4 bg-espresso text-cream text-xs font-semibold px-3.5 py-1.5 rounded-full">
+                        650 EGP
+                    </span>
+
+                    <!-- Interactive SVG Candle Illustration -->
+                    <div class="my-4 relative flex items-center justify-center">
+                        <svg id="custom-candle-svg" width="240" height="290" viewBox="0 0 240 290" fill="none" xmlns="http://www.w3.org/2000/svg">
+                            <!-- Ambient Flame Glow -->
+                            <circle cx="120" cy="52" r="38" fill="#F59E0B" fill-opacity="0.22" class="glow-animate"/>
+                            <circle cx="120" cy="52" r="20" fill="#FBBF24" fill-opacity="0.35" class="glow-animate"/>
+
+                            <!-- Animated Flame -->
+                            <g class="flame-animate">
+                                <path d="M120 22C120 22 134 40 134 52C134 60.8366 127.732 68 120 68C112.268 68 106 60.8366 106 52C106 40 120 22 120 22Z" fill="url(#flameGrad)"/>
+                                <path d="M120 36C120 36 127 46 127 53C127 57.4183 123.866 61 120 61C116.134 61 113 57.4183 113 53C113 46 120 36 120 36Z" fill="#FFFBEB"/>
+                            </g>
+
+                            <!-- Wick (Changes based on Cotton vs Wood) -->
+                            <rect id="svg-wick" x="118" y="65" width="4" height="18" rx="2" fill="#3E3532"/>
+
+                            <!-- Vessel Shadow -->
+                            <ellipse cx="120" cy="262" rx="72" ry="12" fill="#2C2523" fill-opacity="0.12"/>
+
+                            <!-- Wax Pool Top Ellipse -->
+                            <ellipse id="svg-wax-top" cx="120" cy="84" rx="64" ry="14" fill="#F5EFE6" stroke="#E5DEC9" stroke-width="1.5"/>
+
+                            <!-- Main Vessel Body -->
+                            <path id="svg-vessel-body" d="M56 84C56 84 60 232 66 246C72 260 95 264 120 264C145 264 168 260 174 246C180 232 184 84 184 84" fill="#C86D51" fill-opacity="0.9"/>
+                            
+                            <!-- Wax Fill Inside (Visible through frosted glass or peeking over rim) -->
+                            <path id="svg-wax-fill" d="M58 92C85 100 155 100 182 92L174 242C168 255 145 260 120 260C95 260 72 255 66 242L58 92Z" fill="#FAF7F2" fill-opacity="0.35"/>
+
+                            <!-- Vessel Rim Highlight -->
+                            <ellipse cx="120" cy="84" rx="64" ry="14" stroke="#FFFFFF" stroke-opacity="0.4" stroke-width="2"/>
+
+                            <!-- Custom Label on Front of Jar -->
+                            <rect x="74" y="132" width="92" height="82" rx="6" fill="#FAF7F2" stroke="#E6DEC8" stroke-width="1.5"/>
+                            <rect x="78" y="136" width="84" height="74" rx="4" stroke="#C86D51" stroke-opacity="0.3" stroke-width="0.75"/>
+
+                            <!-- Dynamic Text on Label -->
+                            <text x="120" y="153" text-anchor="middle" fill="#7C8C76" font-size="6.5" font-family="Plus Jakarta Sans" letter-spacing="2">NŌR &amp; CLAY</text>
+                            <text id="svg-label-title" x="120" y="173" text-anchor="middle" fill="#2C2523" font-size="11" font-weight="600" font-family="Cormorant Garamond">Warm Sanctuary</text>
+                            <text id="svg-label-scent" x="120" y="188" text-anchor="middle" fill="#4A423F" font-size="7.5" font-style="italic" font-family="Cormorant Garamond">Nile Jasmine &amp; Neroli</text>
+                            <text x="120" y="202" text-anchor="middle" fill="#9A8F85" font-size="5.5" font-family="Plus Jakarta Sans" letter-spacing="1">HAND-POURED IN EGYPT</text>
+
+                            <defs>
+                                <linearGradient id="flameGrad" x1="120" y1="22" x2="120" y2="68" gradientUnits="userSpaceOnUse">
+                                    <stop stop-color="#F59E0B"/>
+                                    <stop offset="1" stop-color="#EA580C"/>
+                                </linearGradient>
+                            </defs>
+                        </svg>
+                    </div>
+
+                    <!-- Live Specs Summary -->
+                    <div id="builder-spec-pill" class="text-center text-xs text-charcoal/80 bg-cream/90 px-4 py-2 rounded-xl border border-sand">
+                        Terracotta Ceramic • Soy & Beeswax • Single Cotton Wick
+                    </div>
+                </div>
+
+                <!-- Right Column: Step-by-Step Builder Controls -->
+                <div class="lg:col-span-7 space-y-6">
+                    <!-- Step 1: Vessel Style -->
+                    <div>
+                        <label class="block text-xs font-semibold uppercase tracking-wider text-charcoal mb-2.5">
+                            1. Select Vessel & Size
+                        </label>
+                        <div class="grid grid-cols-1 sm:grid-cols-3 gap-3" id="builder-vessels">
+                            <button type="button" data-vessel="Terracotta Ceramic (250g)" data-color="#C86D51" data-price="650"
+                                class="vessel-option active-builder-btn p-3.5 rounded-2xl border-2 border-terracotta bg-terracotta/5 text-left transition">
+                                <div class="flex items-center justify-between">
+                                    <span class="w-5 h-5 rounded-full bg-[#C86D51] border border-black/10"></span>
+                                    <span class="text-xs font-semibold text-terracotta">650 EGP</span>
+                                </div>
+                                <p class="font-medium text-sm text-espresso mt-2">Terracotta Clay</p>
+                                <p class="text-[11px] text-charcoal/70">250g • 45 hr burn</p>
+                            </button>
+
+                            <button type="button" data-vessel="Frosted Amber Glass (250g)" data-color="#B47B44" data-price="590"
+                                class="vessel-option p-3.5 rounded-2xl border border-sand bg-cream hover:border-terracotta/50 text-left transition">
+                                <div class="flex items-center justify-between">
+                                    <span class="w-5 h-5 rounded-full bg-[#B47B44] border border-black/10"></span>
+                                    <span class="text-xs font-semibold text-charcoal">590 EGP</span>
+                                </div>
+                                <p class="font-medium text-sm text-espresso mt-2">Amber Apothecary</p>
+                                <p class="text-[11px] text-charcoal/70">250g • 45 hr burn</p>
+                            </button>
+
+                            <button type="button" data-vessel="Sage Stoneware (400g)" data-color="#7C8C76" data-price="820"
+                                class="vessel-option p-3.5 rounded-2xl border border-sand bg-cream hover:border-terracotta/50 text-left transition">
+                                <div class="flex items-center justify-between">
+                                    <span class="w-5 h-5 rounded-full bg-[#7C8C76] border border-black/10"></span>
+                                    <span class="text-xs font-semibold text-charcoal">820 EGP</span>
+                                </div>
+                                <p class="font-medium text-sm text-espresso mt-2">Sage Stoneware</p>
+                                <p class="text-[11px] text-charcoal/70">400g • 65 hr burn</p>
+                            </button>
+                        </div>
+                    </div>
+
+                    <!-- Step 2: Wax Tint & Botanical Scent -->
+                    <div class="grid grid-cols-1 sm:grid-cols-2 gap-5">
+                        <!-- Wax Color Tint -->
+                        <div>
+                            <label class="block text-xs font-semibold uppercase tracking-wider text-charcoal mb-2.5">
+                                2. Natural Wax Tint
+                            </label>
+                            <div class="flex items-center gap-3 bg-alabaster p-3 rounded-2xl border border-sand" id="builder-wax-colors">
+                                <button type="button" data-wax-name="Raw Ivory" data-wax-hex="#FAF7F2" title="Raw Ivory"
+                                    class="wax-color-btn w-9 h-9 rounded-full bg-[#FAF7F2] ring-2 ring-offset-2 ring-terracotta border border-sand transition"></button>
+                                <button type="button" data-wax-name="Desert Sand" data-wax-hex="#E8DCCB" title="Desert Sand"
+                                    class="wax-color-btn w-9 h-9 rounded-full bg-[#E8DCCB] hover:scale-105 border border-sand transition"></button>
+                                <button type="button" data-wax-name="Blush Clay" data-wax-hex="#E6B8A2" title="Blush Clay"
+                                    class="wax-color-btn w-9 h-9 rounded-full bg-[#E6B8A2] hover:scale-105 border border-sand transition"></button>
+                                <button type="button" data-wax-name="Dried Sage" data-wax-hex="#C5D1BF" title="Dried Sage"
+                                    class="wax-color-btn w-9 h-9 rounded-full bg-[#C5D1BF] hover:scale-105 border border-sand transition"></button>
+                                <span id="selected-wax-label" class="text-xs text-charcoal font-medium ml-1">Raw Ivory</span>
+                            </div>
+                        </div>
+
+                        <!-- Scent Selection -->
+                        <div>
+                            <label for="builder-scent-select" class="block text-xs font-semibold uppercase tracking-wider text-charcoal mb-2.5">
+                                3. Signature Fragrance Oil
+                            </label>
+                            <select id="builder-scent-select" class="w-full p-3.5 rounded-2xl bg-alabaster border border-sand text-sm text-espresso font-medium focus:outline-none focus:border-terracotta">
+                                <option value="Nile Jasmine & Neroli">Nile Jasmine & Neroli (Floral)</option>
+                                <option value="Alexandria Fig & Cedar">Alexandria Fig & Cedar (Earthy)</option>
+                                <option value="Siwa Amber & Oud">Siwa Amber & Oud (Warm Spiced)</option>
+                                <option value="White Tea & Sage">White Tea & Sage (Fresh Botanical)</option>
+                                <option value="Roasted Cardamom & Vanilla">Roasted Cardamom & Vanilla (Gourmand)</option>
+                            </select>
+                        </div>
+                    </div>
+
+                    <!-- Step 4: Wick Type & Custom Label Text -->
+                    <div class="grid grid-cols-1 sm:grid-cols-2 gap-5">
+                        <!-- Wick Selector -->
+                        <div>
+                            <label class="block text-xs font-semibold uppercase tracking-wider text-charcoal mb-2.5">
+                                4. Wick Experience
+                            </label>
+                            <div class="grid grid-cols-2 gap-2.5" id="builder-wicks">
+                                <button type="button" data-wick="Single Cotton Wick" data-wick-extra="0"
+                                    class="wick-option p-2.5 rounded-xl border-2 border-terracotta bg-terracotta/5 text-xs font-medium text-espresso">
+                                    Braided Cotton (+0 EGP)
+                                </button>
+                                <button type="button" data-wick="Crackling Wood Wick" data-wick-extra="50"
+                                    class="wick-option p-2.5 rounded-xl border border-sand bg-cream text-xs font-medium text-charcoal hover:border-terracotta/50">
+                                    Crackling Wood (+50 EGP)
+                                </button>
+                            </div>
+                        </div>
+
+                        <!-- Custom Label Dedication -->
+                        <div>
+                            <label for="builder-label-input" class="block text-xs font-semibold uppercase tracking-wider text-charcoal mb-2.5">
+                                5. Custom Label Title <span class="text-charcoal/50 font-normal">(Max 20 chars)</span>
+                            </label>
+                            <input type="text" id="builder-label-input" maxlength="20" value="Warm Sanctuary" placeholder="e.g., Happy Birthday Nour"
+                                class="w-full p-2.5 px-3.5 rounded-xl bg-alabaster border border-sand text-sm text-espresso focus:outline-none focus:border-terracotta">
+                        </div>
+                    </div>
+
+                    <!-- Add Custom Candle Button -->
+                    <div class="pt-2 flex flex-col sm:flex-row items-center justify-between gap-4 border-t border-sand">
+                        <div class="text-xs text-charcoal/80">
+                            <i class="ph-fill ph-check-circle text-sage-dark mr-1"></i>
+                            Hand-poured to order within 48 hours in our studio.
+                        </div>
+                        <button type="button" id="add-custom-candle-btn"
+                            class="w-full sm:w-auto px-8 py-4 rounded-2xl bg-terracotta hover:bg-terracotta-dark text-white font-medium text-sm tracking-wide transition shadow-soft flex items-center justify-center gap-2">
+                            <i class="ph ph-Sparkle text-lg"></i>
+                            Add Custom Candle — <span id="builder-btn-price">650 EGP</span>
+                        </button>
+                    </div>
+                </div>
+
+            </div>
+        </div>
+    </section>
+
+    <!-- Botanical Scent Notes Bar -->
+    <section id="scent-guide" class="py-14 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="text-center mb-10">
+            <span class="text-xs uppercase tracking-[0.2em] text-sage-dark font-semibold">Olfactory Palette</span>
+            <h3 class="font-serif text-3xl text-espresso mt-1">Signature Scent Profiles</h3>
+        </div>
+        <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5">
+            <div class="p-6 rounded-2xl bg-alabaster/70 border border-sand hover:shadow-soft transition">
+                <span class="text-xs font-semibold uppercase tracking-wider text-terracotta">01 • Earthy & Coastal</span>
+                <h4 class="font-serif text-2xl text-espresso mt-1">Alexandria Fig & Cedar</h4>
+                <p class="text-xs text-charcoal/80 mt-2 leading-relaxed">Sun-ripened green fig leaf, sea breeze mist, grounded with warm Atlas cedarwood.</p>
+            </div>
+            <div class="p-6 rounded-2xl bg-alabaster/70 border border-sand hover:shadow-soft transition">
+                <span class="text-xs font-semibold uppercase tracking-wider text-sage-dark">02 • Floral Nocturne</span>
+                <h4 class="font-serif text-2xl text-espresso mt-1">Nile Jasmine & Neroli</h4>
+                <p class="text-xs text-charcoal/80 mt-2 leading-relaxed">Night-blooming Egyptian sambac jasmine, bitter orange blossom, and soft white musk.</p>
+            </div>
+            <div class="p-6 rounded-2xl bg-alabaster/70 border border-sand hover:shadow-soft transition">
+                <span class="text-xs font-semibold uppercase tracking-wider text-terracotta">03 • Desert Warmth</span>
+                <h4 class="font-serif text-2xl text-espresso mt-1">Siwa Amber & Oud</h4>
+                <p class="text-xs text-charcoal/80 mt-2 leading-relaxed">Golden resinous amber, smoky agarwood, sandalwood, and a whisper of black pepper.</p>
+            </div>
+            <div class="p-6 rounded-2xl bg-alabaster/70 border border-sand hover:shadow-soft transition">
+                <span class="text-xs font-semibold uppercase tracking-wider text-sage-dark">04 • Spiced Comfort</span>
+                <h4 class="font-serif text-2xl text-espresso mt-1">Cardamom & Vanilla</h4>
+                <p class="text-xs text-charcoal/80 mt-2 leading-relaxed">Crushed green cardamom pods, Madagascar vanilla bean, and toasted brown sugar.</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- Our Story Section: Three Friends -->
+    <section id="our-story" class="py-16 sm:py-24 bg-espresso text-cream relative overflow-hidden">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="grid grid-cols-1 lg:grid-cols-12 gap-12 items-center">
+                
+                <!-- Story Text -->
+                <div class="lg:col-span-6 space-y-6">
+                    <span class="inline-block px-3.5 py-1 rounded-full bg-terracotta/20 text-terracotta-light text-xs uppercase tracking-widest">
+                        Our Story • Born in 2024
+                    </span>
+                    <h2 class="font-serif text-3xl sm:text-5xl text-cream leading-tight">
+                        Handcrafted Artistry by <span class="italic text-terracotta-light">Three Friends.</span>
+                    </h2>
+                    <p class="text-sand/85 text-sm sm:text-base leading-relaxed font-light">
+                        Nōr & Clay began around a sunlit kitchen table in Alexandria, where three childhood friends—an architect, a ceramicist, and a botanical perfumer—shared a desire to bring slow, tactile beauty back into modern Egyptian homes.
+                    </p>
+                    <p class="text-sand/85 text-sm sm:text-base leading-relaxed font-light">
+                        Every sculptural silhouette is hand-molded, every ceramic vessel is thrown on local wheels, and each batch is hand-poured using sustainable soy and organic beeswax that burns cleanly without toxins.
+                    </p>
+
+                    <!-- The Three Founders Cards -->
+                    <div class="pt-4 grid grid-cols-1 sm:grid-cols-3 gap-4">
+                        <div class="p-4 rounded-2xl bg-white/5 border border-white/10">
+                            <div class="w-8 h-8 rounded-full bg-terracotta/30 text-terracotta-light flex items-center justify-center font-serif italic text-lg mb-2">L</div>
+                            <h4 class="font-serif text-lg text-cream">Laila Mansour</h4>
+                            <p class="text-[11px] text-sand/70 uppercase tracking-wider">Sculptural Forms</p>
+                            <p class="text-xs text-sand/80 mt-1">Architect designing our ribbed arches & geometric molds.</p>
+                        </div>
+                        <div class="p-4 rounded-2xl bg-white/5 border border-white/10">
+                            <div class="w-8 h-8 rounded-full bg-sage/30 text-sage-light flex items-center justify-center font-serif italic text-lg mb-2">F</div>
+                            <h4 class="font-serif text-lg text-cream">Farida Zaki</h4>
+                            <p class="text-[11px] text-sand/70 uppercase tracking-wider">Scent Nose</p>
+                            <p class="text-xs text-sand/80 mt-1">Botanical blender pairing pure essential oils & resins.</p>
+                        </div>
+                        <div class="p-4 rounded-2xl bg-white/5 border border-white/10">
+                            <div class="w-8 h-8 rounded-full bg-terracotta/30 text-terracotta-light flex items-center justify-center font-serif italic text-lg mb-2">Y</div>
+                            <h4 class="font-serif text-lg text-cream">Youssef Nabil</h4>
+                            <p class="text-[11px] text-sand/70 uppercase tracking-wider">Clay & Wax Master</p>
+                            <p class="text-xs text-sand/80 mt-1">Ceramicist crafting reusable vessels & perfecting burn time.</p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Story Visual Grid -->
+                <div class="lg:col-span-6 grid grid-cols-2 gap-4 sm:gap-6">
+                    <div class="space-y-4 sm:space-y-6">
+                        <div class="rounded-2xl overflow-hidden aspect-[4/5] border border-white/10">
+                            <img src="https://images.unsplash.com/photo-1602874801007-bd458bb1b8b6?auto=format&fit=crop&w=700&q=80" 
+                                 alt="Sculptural pillar candles" 
+                                 onerror="this.src='https://placehold.co/600x750/4A423F/FAF7F2?text=Sculpted+Forms'"
+                                 class="w-full h-full object-cover">
+                        </div>
+                        <div class="p-5 rounded-2xl bg-terracotta text-cream">
+                            <p class="font-serif text-2xl italic">“When your candle finishes burning, the vessel begins its second life as a planter or espresso cup.”</p>
+                        </div>
+                    </div>
+                    <div class="space-y-4 sm:space-y-6 pt-8">
+                        <div class="p-5 rounded-2xl bg-sage-dark text-cream">
+                            <span class="text-xs uppercase tracking-widest opacity-80">Small Batch</span>
+                            <p class="font-serif text-3xl mt-1">Zero Paraffin. Zero Phthalates.</p>
+                        </div>
+                        <div class="rounded-2xl overflow-hidden aspect-[4/5] border border-white/10">
+                            <img src="https://images.unsplash.com/photo-1572726729207-a78d6feb18d7?auto=format&fit=crop&w=700&q=80" 
+                                 alt="Warm minimal candle ambiance" 
+                                 onerror="this.src='https://placehold.co/600x750/4A423F/FAF7F2?text=Artisan+Pouring'"
+                                 class="w-full h-full object-cover">
+                        </div>
+                    </div>
+                </div>
+
+            </div>
+        </div>
+    </section>
+
+    <!-- Newsletter & Footer -->
+    <footer class="bg-alabaster border-t border-sand text-charcoal">
+        <!-- Newsletter Banner -->
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-14 border-b border-sand">
+            <div class="bg-cream rounded-3xl p-8 sm:p-12 border border-sand shadow-soft flex flex-col lg:flex-row items-center justify-between gap-8">
+                <div class="max-w-xl text-center lg:text-left">
+                    <span class="text-xs uppercase tracking-[0.2em] text-terracotta font-semibold">Join the Sanctuary</span>
+                    <h3 class="font-serif text-3xl sm:text-4xl text-espresso mt-1">Receive 10% Off Your First Pour</h3>
+                    <p class="text-xs sm:text-sm text-charcoal/80 mt-2">
+                        Be the first to know about seasonal Ramadan & Winter releases, pottery workshops in Zamalek & Kafr Abdu, and private sales.
+                    </p>
+                </div>
+                <form id="newsletter-form" class="w-full max-w-md flex flex-col sm:flex-row gap-3">
+                    <input type="email" id="newsletter-email" required placeholder="Enter your email address..."
+                        class="flex-1 px-4 py-3.5 rounded-xl bg-alabaster border border-sand text-sm text-espresso focus:outline-none focus:border-terracotta">
+                    <button type="submit" class="px-6 py-3.5 rounded-xl bg-espresso hover:bg-terracotta text-cream text-sm font-medium transition whitespace-nowrap">
+                        Subscribe
+                    </button>
+                </form>
+            </div>
+        </div>
+
+        <!-- Main Footer Columns -->
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-12 grid grid-cols-1 md:grid-cols-4 gap-8 text-sm">
+            <div class="space-y-3">
+                <span class="font-serif text-2xl font-semibold tracking-widest text-espresso block">NŌR & CLAY</span>
+                <p class="text-xs text-charcoal/80 leading-relaxed">
+                    Artisanal decorative and botanical scented candles hand-poured by three friends in Egypt.
+                </p>
+                <div class="flex items-center space-x-3 pt-2">
+                    <a href="# catalog" aria-label="Instagram" class="w-9 h-9 rounded-full bg-cream border border-sand flex items-center justify-center text-espresso hover:bg-terracotta hover:text-white transition">
+                        <i class="ph ph-instagram-logo text-lg"></i>
+                    </a>
+                    <a href="#catalog" aria-label="TikTok" class="w-9 h-9 rounded-full bg-cream border border-sand flex items-center justify-center text-espresso hover:bg-terracotta hover:text-white transition">
+                        <i class="ph ph-tiktok-logo text-lg"></i>
+                    </a>
+                    <a href="#catalog" aria-label="Pinterest" class="w-9 h-9 rounded-full bg-cream border border-sand flex items-center justify-center text-espresso hover:bg-terracotta hover:text-white transition">
+                        <i class="ph ph-pinterest-logo text-lg"></i>
+                    </a>
+                </div>
+            </div>
+
+            <div>
+                <h4 class="font-serif text-lg font-semibold text-espresso mb-3">Collections</h4>
+                <ul class="space-y-2 text-xs text-charcoal/80">
+                    <li><a href="#catalog" onclick="filterByCategory('Sculptural/Decorative')" class="hover:text-terracotta">Sculptural & Decorative</a></li>
+                    <li><a href="#catalog" onclick="filterByCategory('Jar Candles')" class="hover:text-terracotta">Apothecary & Ceramic Jars</a></li>
+                    <li><a href="#catalog" onclick="filterByCategory('Gift Sets')" class="hover:text-terracotta">Curated Gift Boxes</a></li>
+                    <li><a href="#catalog" onclick="filterByCategory('Seasonal')" class="hover:text-terracotta">Seasonal Releases</a></li>
+                </ul>
+            </div>
+
+            <div>
+                <h4 class="font-serif text-lg font-semibold text-espresso mb-3">Candle Care & Studio</h4>
+                <ul class="space-y-2 text-xs text-charcoal/80">
+                    <li><a href="#custom-builder" class="hover:text-terracotta">Build Your Custom Candle</a></li>
+                    <li><a href="#our-story" class="hover:text-terracotta">Meet the Three Founders</a></li>
+                    <li><span class="text-charcoal/60">Trim wick to 5mm before every burn</span></li>
+                    <li><span class="text-charcoal/60">Allow melt pool to reach edges on first light</span></li>
+                </ul>
+            </div>
+
+            <div>
+                <h4 class="font-serif text-lg font-semibold text-espresso mb-3">Visit & Contact</h4>
+                <ul class="space-y-2 text-xs text-charcoal/80">
+                    <li class="flex items-start gap-2">
+                        <i class="ph ph-map-pin text-terracotta text-base shrink-0 mt-0.5"></i>
+                        <span>Studio 4, Fouad Street, Alexandria & Zamalek Showroom, Cairo, Egypt</span>
+                    </li>
+                    <li class="flex items-center gap-2">
+                        <i class="ph ph-envelope-simple text-terracotta text-base shrink-0"></i>
+                        <span>hello@norandclay.eg</span>
+                    </li>
+                    <li class="flex items-center gap-2">
+                        <i class="ph ph-phone text-terracotta text-base shrink-0"></i>
+                        <span>+20 122 555 0194 (Sun–Thu, 10am–8pm)</span>
+                    </li>
+                </ul>
+            </div>
+        </div>
+
+        <div class="border-t border-sand/70 py-6 text-center text-xs text-charcoal/60">
+            © 2026 NŌR & CLAY Artisanal Candles Egypt. All rights reserved. Prices inclusive of VAT in EGP.
+        </div>
+    </footer>
+
+    <!-- Product Customization Modal -->
+    <div id="custom-modal" class="fixed inset-0 z-50 hidden flex items-center justify-center p-4 bg-espresso/60 backdrop-blur-sm">
+        <div class="bg-cream rounded-3xl max-w-lg w-full p-6 sm:p-8 border border-sand shadow-floating relative animate-fadeIn">
+            <button id="close-modal-btn" aria-label="Close modal" class="absolute top-5 right-5 w-9 h-9 rounded-full bg-alabaster hover:bg-sand flex items-center justify-center text-espresso transition">
+                <i class="ph ph-x text-lg"></i>
+            </button>
+
+            <div class="flex items-center gap-4 pb-5 border-b border-sand">
+                <img id="modal-product-img" src="" alt="Product preview" class="w-20 h-20 rounded-2xl object-cover bg-sand">
+                <div>
+                    <span id="modal-product-category" class="text-[11px] uppercase tracking-widest text-terracotta font-semibold"></span>
+                    <h3 id="modal-product-title" class="font-serif text-2xl text-espresso"></h3>
+                    <p id="modal-product-price" class="text-sm font-semibold text-charcoal mt-0.5"></p>
+                </div>
+            </div>
+
+            <div class="py-5 space-y-5">
+                <!-- Scent Selector -->
+                <div>
+                    <label for="modal-scent-select" class="block text-xs font-semibold uppercase tracking-wider text-charcoal mb-2">
+                        Choose Scent Infusion
+                    </label>
+                    <select id="modal-scent-select" class="w-full p-3 rounded-xl bg-alabaster border border-sand text-sm text-espresso font-medium focus:outline-none focus:border-terracotta">
+                        <option value="Alexandria Fig & Cedar">Alexandria Fig & Cedar</option>
+                        <option value="Nile Jasmine & Neroli">Nile Jasmine & Neroli</option>
+                        <option value="Siwa Amber & Oud">Siwa Amber & Oud</option>
+                        <option value="White Tea & Sage">White Tea & Sage</option>
+                        <option value="Unscented (Pure Organic Beeswax)">Unscented (Pure Organic Beeswax)</option>
+                    </select>
+                </div>
+
+                <!-- Wax Color Swatch Selector -->
+                <div>
+                    <label class="block text-xs font-semibold uppercase tracking-wider text-charcoal mb-2">
+                        Choose Wax Color Palette
+                    </label>
+                    <div class="flex items-center gap-3" id="modal-color-swatches">
+                        <button type="button" data-color="Warm Cream" class="modal-swatch px-3.5 py-2 rounded-xl border-2 border-terracotta bg-[#FAF7F2] text-xs font-medium text-espresso flex items-center gap-2">
+                            <span class="w-3.5 h-3.5 rounded-full bg-[#F3EDE2] border border-black/20"></span> Warm Cream
+                        </button>
+                        <button type="button" data-color="Terracotta Blush" class="modal-swatch px-3.5 py-2 rounded-xl border border-sand bg-cream text-xs font-medium text-charcoal flex items-center gap-2">
+                            <span class="w-3.5 h-3.5 rounded-full bg-[#C86D51]"></span> Terracotta
+                        </button>
+                        <button type="button" data-color="Olive Sage" class="modal-swatch px-3.5 py-2 rounded-xl border border-sand bg-cream text-xs font-medium text-charcoal flex items-center gap-2">
+                            <span class="w-3.5 h-3.5 rounded-full bg-[#7C8C76]"></span> Sage
+                        </button>
+                    </div>
+                </div>
+            </div>
+
+            <div class="pt-3 flex items-center gap-3">
+                <button id="modal-confirm-add-btn" class="w-full py-3.5 rounded-xl bg-espresso hover:bg-terracotta text-cream text-sm font-medium transition shadow-soft flex items-center justify-center gap-2">
+                    <i class="ph ph-handbag text-lg"></i>
+                    Add Customized Candle to Bag
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Slide-Over Shopping Cart Drawer -->
+    <div id="cart-overlay" class="fixed inset-0 z-50 hidden">
+        <!-- Backdrop -->
+        <div id="cart-backdrop" class="fixed inset-0 bg-espresso/50 backdrop-blur-xs"></div>
+
+        <!-- Drawer Content -->
+        <div class="fixed inset-y-0 right-0 max-w-md w-full bg-cream shadow-2xl border-l border-sand flex flex-col justify-between z-10">
+            <!-- Drawer Header -->
+            <div class="p-6 border-b border-sand flex items-center justify-between bg-alabaster/60">
+                <div class="flex items-center gap-2.5">
+                    <i class="ph ph-handbag text-2xl text-terracotta"></i>
+                    <h3 class="font-serif text-2xl text-espresso">Your Sanctuary Bag</h3>
+                </div>
+                <button id="cart-close-btn" aria-label="Close Cart" class="p-2 rounded-full hover:bg-sand/60 text-espresso transition">
+                    <i class="ph ph-x text-xl"></i>
+                </button>
+            </div>
+
+            <!-- Free Shipping Progress Bar -->
+            <div class="px-6 py-3 bg-sage/15 border-b border-sand/80">
+                <p id="free-shipping-text" class="text-xs text-espresso font-medium text-center">
+                    Add <span class="font-semibold text-terracotta">1,500 EGP</span> more for complimentary delivery
+                </p>
+                <div class="w-full h-1.5 bg-sand rounded-full overflow-hidden mt-1.5">
+                    <div id="free-shipping-bar" class="h-full bg-sage-dark transition-all duration-300" style="width: 0%"></div>
+                </div>
+            </div>
+
+            <!-- Cart Items List -->
+            <div id="cart-items-container" class="flex-1 overflow-y-auto p-6 space-y-4">
+                <!-- Populated dynamically -->
+            </div>
+
+            <!-- Cart Footer / Summary & Checkout -->
+            <div class="p-6 border-t border-sand bg-alabaster/70 space-y-4">
+                <div class="space-y-1.5 text-sm">
+                    <div class="flex justify-between text-charcoal/80 text-xs">
+                        <span>Subtotal</span>
+                        <span id="cart-subtotal">0 EGP</span>
+                    </div>
+                    <div class="flex justify-between text-charcoal/80 text-xs">
+                        <span>Shipping (Cairo & Alexandria)</span>
+                        <span id="cart-shipping">75 EGP</span>
+                    </div>
+                    <div class="flex justify-between text-espresso font-serif text-xl font-semibold pt-2 border-t border-sand">
+                        <span>Total</span>
+                        <span id="cart-total">0 EGP</span>
+                    </div>
+                </div>
+
+                <!-- Checkout Form Toggle -->
+                <div id="checkout-drawer-form" class="hidden space-y-3 pt-2 border-t border-sand">
+                    <input type="text" id="checkout-name" placeholder="Full Name" class="w-full px-3.5 py-2.5 rounded-xl bg-cream border border-sand text-xs">
+                    <input type="tel" id="checkout-phone" placeholder="Egyptian Mobile (+20 1...)" class="w-full px-3.5 py-2.5 rounded-xl bg-cream border border-sand text-xs">
+                    <input type="text" id="checkout-address" placeholder="City, Neighborhood & Street Address" class="w-full px-3.5 py-2.5 rounded-xl bg-cream border border-sand text-xs">
+                </div>
+
+                <button id="checkout-btn" class="w-full py-4 rounded-2xl bg-espresso hover:bg-terracotta text-cream font-medium text-sm tracking-wide transition shadow-soft flex items-center justify-center gap-2">
+                    <i class="ph ph-lock-key text-lg"></i>
+                    <span id="checkout-btn-label">Proceed to Checkout (COD / Instapay)</span>
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Custom Toast Notification Box (No window.alert used) -->
+    <div id="toast-container" class="fixed bottom-5 right-5 z-50 flex flex-col gap-2 pointer-events-none"></div>
+
+    <script>
+        const products = [
+            {
+                id: 'c1',
+                name: 'Ribbed Arch Pillar',
+                category: 'Sculptural/Decorative',
+                price: 420,
+                burnTime: '30 hrs',
+                defaultScent: 'Alexandria Fig & Cedar',
+                defaultColor: 'Warm Cream',
+                badge: 'Bestseller',
+                image: 'https://images.unsplash.com/photo-1602874801007-bd458bb1b8b6?auto=format&fit=crop&w=700&q=80',
+                description: 'Architectural geometric arch molded from organic beeswax and soy blend.'
+            },
+            {
+                id: 'c2',
+                name: 'Nile Jasmine Apothecary Jar',
+                category: 'Jar Candles',
+                price: 580,
+                burnTime: '50 hrs',
+                defaultScent: 'Nile Jasmine & Neroli',
+                defaultColor: 'Warm Cream',
+                badge: 'Signature',
+                image: 'https://images.unsplash.com/photo-1603006905003-be475563bc59?auto=format&fit=crop&w=700&q=80',
+                description: 'Hand-poured into reusable amber glass with crackling wooden wick.'
+            },
+            {
+                id: 'c3',
+                name: 'Venus Torso & Bubble Duo',
+                category: 'Sculptural/Decorative',
+                price: 490,
+                burnTime: '28 hrs',
+                defaultScent: 'White Tea & Sage',
+                defaultColor: 'Terracotta Blush',
+                badge: 'Art Piece',
+                image: 'https://images.unsplash.com/photo-1612196808214-b8e1d6145a8c?auto=format&fit=crop&w=700&q=80',
+                description: 'Minimalist sculptural pairing designed for coffee tables and travertine trays.'
+            },
+            {
+                id: 'c4',
+                name: 'Siwa Sunset Ceramic Vessel',
+                category: 'Jar Candles',
+                price: 690,
+                burnTime: '55 hrs',
+                defaultScent: 'Siwa Amber & Oud',
+                defaultColor: 'Terracotta Blush',
+                badge: 'Hand-Thrown Clay',
+                image: 'https://images.unsplash.com/photo-1572726729207-a78d6feb18d7?auto=format&fit=crop&w=700&q=80',
+                description: 'Wheel-thrown unglazed terracotta vessel infused with rich desert oud and amber.'
+            },
+            {
+                id: 'c5',
+                name: 'The Sanctuary Trio Gift Set',
+                category: 'Gift Sets',
+                price: 1350,
+                burnTime: '120 hrs total',
+                defaultScent: 'Alexandria Fig & Cedar',
+                defaultColor: 'Warm Cream',
+                badge: 'Gift Ready',
+                image: 'https://images.unsplash.com/photo-1547887537-6158d64c35b3?auto=format&fit=crop&w=700&q=80',
+                description: 'Three 180g botanical jar candles nestled in a linen-bound keepsake box with brass wick trimmer.'
+            },
+            {
+                id: 'c6',
+                name: 'Spiced Cardamom & Date Lantern',
+                category: 'Seasonal',
+                price: 640,
+                burnTime: '48 hrs',
+                defaultScent: 'Roasted Cardamom & Vanilla',
+                defaultColor: 'Warm Cream',
+                badge: 'Limited Edition',
+                image: 'https://images.unsplash.com/photo-1513519245088-0e12902e5a38?auto=format&fit=crop&w=700&q=80',
+                description: 'Warm festive blend of crushed green cardamom, roasted dates, and Madagascar vanilla.'
+            },
+            {
+                id: 'c7',
+                name: 'Twisted Taper Pair (Set of 2)',
+                category: 'Sculptural/Decorative',
+                price: 360,
+                burnTime: '18 hrs',
+                defaultScent: 'Unscented (Pure Organic Beeswax)',
+                defaultColor: 'Olive Sage',
+                badge: 'Table Dining',
+                image: 'https://images.unsplash.com/photo-1608181831718-c9ffd8685c6b?auto=format&fit=crop&w=700&q=80',
+                description: 'Hand-twisted dripless dinner candles for intimate dining tables.'
+            },
+            {
+                id: 'c8',
+                name: 'Lovers & Friends Ceramic Ritual Box',
+                category: 'Gift Sets',
+                price: 1120,
+                burnTime: '85 hrs total',
+                defaultScent: 'Nile Jasmine & Neroli',
+                defaultColor: 'Terracotta Blush',
+                badge: 'Curated Set',
+                image: 'https://images.unsplash.com/photo-1596433809252-260c2745dfdd?auto=format&fit=crop&w=700&q=80',
+                description: 'Includes our signature ceramic jar candle, one ribbed arch pillar, and long apothecary matches.'
+            }
+        ];
+
+        let currentCategory = 'all';
+        let currentSearchQuery = '';
+        let currentSort = 'featured';
+
+        // Pre-populate 1 signature candle so the user immediately sees EGP cart calculation
+        let cart = [
+            {
+                cartItemId: 'init-1',
+                name: 'Nile Jasmine Apothecary Jar',
+                price: 580,
+                qty: 1,
+                scent: 'Nile Jasmine & Neroli',
+                color: 'Warm Cream',
+                image: 'https://images.unsplash.com/photo-1603006905003-be475563bc59?auto=format&fit=crop&w=700&q=80'
+            }
+        ];
+
+        // Modal active product state
+        let activeModalProduct = null;
+        let selectedModalColor = 'Warm Cream';
+
+        // Custom Candle Studio State
+        let builderState = {
+            vessel: 'Terracotta Ceramic (250g)',
+            vesselColor: '#C86D51',
+            basePrice: 650,
+            waxName: 'Raw Ivory',
+            waxHex: '#FAF7F2',
+            scent: 'Nile Jasmine & Neroli',
+            wick: 'Single Cotton Wick',
+            wickExtra: 0,
+            labelTitle: 'Warm Sanctuary'
+        };
+
+        function showToast(message, icon = 'ph-sparkle') {
+            const container = document.getElementById('toast-container');
+            const toast = document.createElement('div');
+            toast.className = 'bg-espresso text-cream px-4 py-3 rounded-2xl shadow-floating border border-sand/20 flex items-center gap-3 text-xs sm:text-sm transform transition-all duration-300 translate-y-2 opacity-0 pointer-events-auto';
+            toast.innerHTML = `
+                <i class="ph-fill ${icon} text-terracotta-light text-lg"></i>
+                <span>${message}</span>
+            `;
+            container.appendChild(toast);
+
+            requestAnimationFrame(() => {
+                toast.classList.remove('translate-y-2', 'opacity-0');
+            });
+
+            setTimeout(() => {
+                toast.classList.add('opacity-0', 'translate-y-2');
+                setTimeout(() => toast.remove(), 300);
+            }, 3200);
+        }
+
+        function renderProducts() {
+            const grid = document.getElementById('product-grid');
+            let filtered = products.filter(p => {
+                const matchesCat = currentCategory === 'all' || p.category === currentCategory;
+                const matchesSearch = p.name.toLowerCase().includes(currentSearchQuery.toLowerCase()) ||
+                                      p.defaultScent.toLowerCase().includes(currentSearchQuery.toLowerCase()) ||
+                                      p.description.toLowerCase().includes(currentSearchQuery.toLowerCase());
+                return matchesCat && matchesSearch;
+            });
+
+            if (currentSort === 'price-asc') {
+                filtered.sort((a, b) => a.price - b.price);
+            } else if (currentSort === 'price-desc') {
+                filtered.sort((a, b) => b.price - a.price);
+            }
+
+            if (filtered.length === 0) {
+                grid.innerHTML = `
+                    <div class="col-span-full py-16 text-center bg-alabaster rounded-3xl border border-sand">
+                        <i class="ph ph-flame text-4xl text-terracotta mb-2"></i>
+                        <h3 class="font-serif text-2xl text-espresso">No candles match your filter</h3>
+                        <p class="text-xs text-charcoal/70 mt-1">Try clearing your search or selecting "All Candles".</p>
+                    </div>
+                `;
+                return;
+            }
+
+            grid.innerHTML = filtered.map(product => `
+                <div class="group bg-cream rounded-3xl border border-sand/90 overflow-hidden shadow-soft hover:shadow-floating transition-all duration-300 flex flex-col justify-between">
+                    <div>
+                        <!-- Image Box -->
+                        <div class="relative aspect-[4/5] overflow-hidden bg-alabaster">
+                            <img src="${product.image}" alt="${product.name}" 
+                                 onerror="this.src='https://placehold.co/600x750/E6DEC8/2C2523?text=Candle'"
+                                 class="w-full h-full object-cover object-center group-hover:scale-105 transition duration-500">
+                            <span class="absolute top-3.5 left-3.5 bg-cream/90 backdrop-blur-xs text-espresso text-[11px] font-semibold px-3 py-1 rounded-full border border-sand">
+                                ${product.badge}
+                            </span>
+                            <span class="absolute bottom-3.5 right-3.5 bg-espresso/80 backdrop-blur-xs text-cream text-[11px] px-2.5 py-1 rounded-full flex items-center gap-1">
+                                <i class="ph ph-clock"></i> ${product.burnTime}
+                            </span>
+                        </div>
+
+                        <!-- Info -->
+                        <div class="p-5">
+                            <div class="flex items-center justify-between text-[11px] uppercase tracking-wider text-sage-dark font-semibold">
+                                <span>${product.category}</span>
+                                <span>${product.defaultColor}</span>
+                            </div>
+                            <h3 class="font-serif text-2xl text-espresso mt-1 group-hover:text-terracotta transition">${product.name}</h3>
+                            <p class="text-xs text-charcoal/75 mt-1 line-clamp-2 leading-relaxed">${product.description}</p>
+                            
+                            <div class="mt-3 pt-3 border-t border-sand/60 flex items-center gap-1.5 text-xs text-charcoal">
+                                <i class="ph-fill ph-drop text-terracotta"></i>
+                                <span class="truncate">Default: <strong>${product.defaultScent}</strong></span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Footer Actions -->
+                    <div class="px-5 pb-5 pt-1 flex items-center justify-between gap-2">
+                        <div>
+                            <span class="text-xs text-charcoal/60 block">Price</span>
+                            <span class="font-serif text-xl font-semibold text-espresso">${product.price.toLocaleString()} EGP</span>
+                        </div>
+                        <div class="flex items-center gap-2">
+                            <button onclick="openCustomizeModal('${product.id}')" title="Customize Scent & Wax Color"
+                                class="px-3.5 py-2.5 rounded-xl bg-alabaster hover:bg-sand text-espresso text-xs font-medium transition flex items-center gap-1 border border-sand">
+                                <i class="ph ph-sliders-horizontal text-sm"></i> Customize
+                            </button>
+                            <button onclick="quickAddToCart('${product.id}')" aria-label="Quick Add"
+                                class="p-2.5 rounded-xl bg-espresso hover:bg-terracotta text-cream transition shadow-xs">
+                                <i class="ph ph-plus text-base"></i>
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            `).join('');
+        }
+
+        function filterByCategory(category) {
+            currentCategory = category;
+            document.querySelectorAll('.filter-btn').forEach(btn => {
+                if (btn.dataset.category === category) {
+                    btn.className = 'filter-btn active-filter px-5 py-2.5 rounded-full text-xs sm:text-sm font-medium transition whitespace-nowrap bg-espresso text-cream shadow-sm';
+                } else {
+                    btn.className = 'filter-btn px-5 py-2.5 rounded-full text-xs sm:text-sm font-medium transition whitespace-nowrap bg-alabaster text-charcoal hover:bg-sand/70';
+                }
+            });
+            renderProducts();
+        }
+
+        function openCustomizeModal(productId) {
+            const product = products.find(p => p.id === productId);
+            if (!product) return;
+            activeModalProduct = product;
+            selectedModalColor = product.defaultColor;
+
+            document.getElementById('modal-product-img').src = product.image;
+            document.getElementById('modal-product-category').textContent = product.category;
+            document.getElementById('modal-product-title').textContent = product.name;
+            document.getElementById('modal-product-price').textContent = `${product.price.toLocaleString()} EGP`;
+            document.getElementById('modal-scent-select').value = product.defaultScent;
+
+            // Update swatch highlight
+            document.querySelectorAll('.modal-swatch').forEach(btn => {
+                if (btn.dataset.color === selectedModalColor) {
+                    btn.className = 'modal-swatch px-3.5 py-2 rounded-xl border-2 border-terracotta bg-[#FAF7F2] text-xs font-medium text-espresso flex items-center gap-2';
+                } else {
+                    btn.className = 'modal-swatch px-3.5 py-2 rounded-xl border border-sand bg-cream text-xs font-medium text-charcoal flex items-center gap-2';
+                }
+            });
+
+            document.getElementById('custom-modal').classList.remove('hidden');
+        }
+
+        function quickAddToCart(productId) {
+            const product = products.find(p => p.id === productId);
+            if (!product) return;
+            addItemToCart({
+                name: product.name,
+                price: product.price,
+                scent: product.defaultScent,
+                color: product.defaultColor,
+                image: product.image
+            });
+        }
+
+        function addItemToCart(item) {
+            const existingIndex = cart.findIndex(c =>
+                c.name === item.name && c.scent === item.scent && c.color === item.color
+            );
+
+            if (existingIndex > -1) {
+                cart[existingIndex].qty += 1;
+            } else {
+                cart.push({
+                    cartItemId: 'item-' + Date.now() + Math.random().toString(36).substring(2, 6),
+                    ...item,
+                    qty: 1
+                });
+            }
+
+            updateCartUI();
+            showToast(`Added "${item.name}" (${item.scent}) to your bag!`);
+        }
+
+        function changeCartQty(cartItemId, delta) {
+            const idx = cart.findIndex(c => c.cartItemId === cartItemId);
+            if (idx === -1) return;
+            cart[idx].qty += delta;
+            if (cart[idx].qty <= 0) {
+                cart.splice(idx, 1);
+            }
+            updateCartUI();
+        }
+
+        function updateCartUI() {
+            const countBadge = document.getElementById('cart-count-badge');
+            const container = document.getElementById('cart-items-container');
+            const subtotalEl = document.getElementById('cart-subtotal');
+            const shippingEl = document.getElementById('cart-shipping');
+            const totalEl = document.getElementById('cart-total');
+            const freeShipText = document.getElementById('free-shipping-text');
+            const freeShipBar = document.getElementById('free-shipping-bar');
+
+            const totalItems = cart.reduce((sum, item) => sum + item.qty, 0);
+            countBadge.textContent = totalItems;
+
+            const subtotal = cart.reduce((sum, item) => sum + (item.price * item.qty), 0);
+            const freeShippingThreshold = 1500;
+            const shippingCost = subtotal === 0 ? 0 : (subtotal >= freeShippingThreshold ? 0 : 75);
+            const grandTotal = subtotal + shippingCost;
+
+            // Update free shipping progress bar
+            const progressPercent = Math.min(100, Math.round((subtotal / freeShippingThreshold) * 100));
+            freeShipBar.style.width = `${progressPercent}%`;
+            if (subtotal >= freeShippingThreshold) {
+                freeShipText.innerHTML = `<i class="ph-fill ph-check-circle text-sage-dark"></i> You've unlocked <strong>Complimentary Express Shipping</strong>!`;
+            } else {
+                const remaining = freeShippingThreshold - subtotal;
+                freeShipText.innerHTML = `Add <span class="font-semibold text-terracotta">${remaining.toLocaleString()} EGP</span> more for complimentary shipping`;
+            }
+
+            subtotalEl.textContent = `${subtotal.toLocaleString()} EGP`;
+            shippingEl.textContent = shippingCost === 0 ? 'FREE' : `${shippingCost} EGP`;
+            totalEl.textContent = `${grandTotal.toLocaleString()} EGP`;
+
+            if (cart.length === 0) {
+                container.innerHTML = `
+                    <div class="text-center py-16">
+                        <i class="ph ph-handbag text-4xl text-charcoal/40"></i>
+                        <p class="font-serif text-2xl text-espresso mt-2">Your bag is currently empty</p>
+                        <p class="text-xs text-charcoal/70 mt-1">Explore our hand-poured collection or build a bespoke candle.</p>
+                    </div>
+                `;
+                return;
+            }
+
+            container.innerHTML = cart.map(item => `
+                <div class="flex gap-3.5 p-3.5 rounded-2xl bg-alabaster/70 border border-sand items-center">
+                    <img src="${item.image}" alt="${item.name}" 
+                         onerror="this.src='https://placehold.co/120x120/E6DEC8/2C2523?text=Candle'"
+                         class="w-16 h-16 rounded-xl object-cover bg-sand shrink-0">
+                    <div class="flex-1 min-w-0">
+                        <h4 class="font-serif text-lg text-espresso truncate leading-tight">${item.name}</h4>
+                        <p class="text-[11px] text-charcoal/80 truncate mt-0.5">Scent: ${item.scent}</p>
+                        <p class="text-[11px] text-sage-dark truncate">Finish: ${item.color}</p>
+                        <div class="flex items-center justify-between mt-2">
+                            <span class="text-xs font-semibold text-espresso">${(item.price * item.qty).toLocaleString()} EGP</span>
+                            <div class="flex items-center gap-2 bg-cream rounded-lg border border-sand px-2 py-0.5">
+                                <button onclick="changeCartQty('${item.cartItemId}', -1)" class="text-xs text-charcoal hover:text-terracotta font-bold px-1">−</button>
+                                <span class="text-xs font-medium text-espresso">${item.qty}</span>
+                                <button onclick="changeCartQty('${item.cartItemId}', 1)" class="text-xs text-charcoal hover:text-terracotta font-bold px-1">+</button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            `).join('');
+        }
+
+        function updateBuilderPreview() {
+            const totalPrice = builderState.basePrice + builderState.wickExtra;
+
+            // Update SVG Vessel & Wax Colors
+            document.getElementById('svg-vessel-body').setAttribute('fill', builderState.vesselColor);
+            document.getElementById('svg-wax-top').setAttribute('fill', builderState.waxHex);
+            document.getElementById('svg-wax-fill').setAttribute('fill', builderState.waxHex);
+
+            // Update SVG Wick width for wood vs cotton
+            const wickEl = document.getElementById('svg-wick');
+            if (builderState.wick.includes('Wood')) {
+                wickEl.setAttribute('width', '10');
+                wickEl.setAttribute('x', '115');
+                wickEl.setAttribute('fill', '#6E473B');
+            } else {
+                wickEl.setAttribute('width', '4');
+                wickEl.setAttribute('x', '118');
+                wickEl.setAttribute('fill', '#3E3532');
+            }
+
+            // Update SVG Label Text
+            document.getElementById('svg-label-title').textContent = builderState.labelTitle || 'Warm Sanctuary';
+            document.getElementById('svg-label-scent').textContent = builderState.scent;
+
+            // Update Price badges & summary pill
+            document.getElementById('builder-live-price').textContent = `${totalPrice} EGP`;
+            document.getElementById('builder-btn-price').textContent = `${totalPrice} EGP`;
+            document.getElementById('builder-spec-pill').textContent =
+                `${builderState.vessel} • ${builderState.waxName} Wax • ${builderState.wick}`;
+        }
+
+        document.addEventListener('DOMContentLoaded', () => {
+            renderProducts();
+            updateCartUI();
+            updateBuilderPreview();
+
+            // Category filter clicks
+            document.querySelectorAll('.filter-btn').forEach(btn => {
+                btn.addEventListener('click', () => filterByCategory(btn.dataset.category));
+            });
+
+            // Sort dropdown
+            document.getElementById('sort-select').addEventListener('change', (e) => {
+                currentSort = e.target.value;
+                renderProducts();
+            });
+
+            // Search bar toggle & input
+            const searchBar = document.getElementById('search-bar-container');
+            const searchInput = document.getElementById('product-search-input');
+            document.getElementById('search-toggle-btn').addEventListener('click', () => {
+                searchBar.classList.toggle('hidden');
+                if (!searchBar.classList.contains('hidden')) searchInput.focus();
+            });
+
+            searchInput.addEventListener('input', (e) => {
+                currentSearchQuery = e.target.value;
+                renderProducts();
+            });
+
+            document.getElementById('search-clear-btn').addEventListener('click', () => {
+                searchInput.value = '';
+                currentSearchQuery = '';
+                renderProducts();
+            });
+
+            // Mobile Menu
+            const mobileMenu = document.getElementById('mobile-menu');
+            document.getElementById('mobile-menu-btn').addEventListener('click', () => {
+                mobileMenu.classList.toggle('hidden');
+            });
+            document.querySelectorAll('.mobile-nav-link').forEach(link => {
+                link.addEventListener('click', () => mobileMenu.classList.add('hidden'));
+            });
+
+            // Modal Swatch Selection
+            document.querySelectorAll('.modal-swatch').forEach(btn => {
+                btn.addEventListener('click', () => {
+                    selectedModalColor = btn.dataset.color;
+                    document.querySelectorAll('.modal-swatch').forEach(b => {
+                        b.className = 'modal-swatch px-3.5 py-2 rounded-xl border border-sand bg-cream text-xs font-medium text-charcoal flex items-center gap-2';
+                    });
+                    btn.className = 'modal-swatch px-3.5 py-2 rounded-xl border-2 border-terracotta bg-[#FAF7F2] text-xs font-medium text-espresso flex items-center gap-2';
+                });
+            });
+
+            // Modal Confirm Add
+            document.getElementById('modal-confirm-add-btn').addEventListener('click', () => {
+                if (!activeModalProduct) return;
+                const chosenScent = document.getElementById('modal-scent-select').value;
+                addItemToCart({
+                    name: activeModalProduct.name,
+                    price: activeModalProduct.price,
+                    scent: chosenScent,
+                    color: selectedModalColor,
+                    image: activeModalProduct.image
+                });
+                document.getElementById('custom-modal').classList.add('hidden');
+            });
+
+            document.getElementById('close-modal-btn').addEventListener('click', () => {
+                document.getElementById('custom-modal').classList.add('hidden');
+            });
+
+            // Custom Candle Builder Events
+            document.querySelectorAll('.vessel-option').forEach(btn => {
+                btn.addEventListener('click', () => {
+                    builderState.vessel = btn.dataset.vessel;
+                    builderState.vesselColor = btn.dataset.color;
+                    builderState.basePrice = parseInt(btn.dataset.price, 10);
+
+                    document.querySelectorAll('.vessel-option').forEach(b => {
+                        b.className = 'vessel-option p-3.5 rounded-2xl border border-sand bg-cream hover:border-terracotta/50 text-left transition';
+                    });
+                    btn.className = 'vessel-option p-3.5 rounded-2xl border-2 border-terracotta bg-terracotta/5 text-left transition';
+                    updateBuilderPreview();
+                });
+            });
+
+            document.querySelectorAll('.wax-color-btn').forEach(btn => {
+                btn.addEventListener('click', () => {
+                    builderState.waxName = btn.dataset.waxName;
+                    builderState.waxHex = btn.dataset.waxHex;
+                    document.getElementById('selected-wax-label').textContent = builderState.waxName;
+
+                    document.querySelectorAll('.wax-color-btn').forEach(b => b.classList.remove('ring-2', 'ring-offset-2', 'ring-terracotta'));
+                    btn.classList.add('ring-2', 'ring-offset-2', 'ring-terracotta');
+                    updateBuilderPreview();
+                });
+            });
+
+            document.getElementById('builder-scent-select').addEventListener('change', (e) => {
+                builderState.scent = e.target.value;
+                updateBuilderPreview();
+            });
+
+            document.querySelectorAll('.wick-option').forEach(btn => {
+                btn.addEventListener('click', () => {
+                    builderState.wick = btn.dataset.wick;
+                    builderState.wickExtra = parseInt(btn.dataset.wickExtra, 10);
+                    document.querySelectorAll('.wick-option').forEach(b => {
+                        b.className = 'wick-option p-2.5 rounded-xl border border-sand bg-cream text-xs font-medium text-charcoal hover:border-terracotta/50';
+                    });
+                    btn.className = 'wick-option p-2.5 rounded-xl border-2 border-terracotta bg-terracotta/5 text-xs font-medium text-espresso';
+                    updateBuilderPreview();
+                });
+            });
+
+            document.getElementById('builder-label-input').addEventListener('input', (e) => {
+                builderState.labelTitle = e.target.value;
+                updateBuilderPreview();
+            });
+
+            document.getElementById('add-custom-candle-btn').addEventListener('click', () => {
+                const finalPrice = builderState.basePrice + builderState.wickExtra;
+                const customLabel = builderState.labelTitle.trim() || 'Warm Sanctuary';
+                addItemToCart({
+                    name: `Bespoke "${customLabel}" (${builderState.vessel})`,
+                    price: finalPrice,
+                    scent: builderState.scent,
+                    color: `${builderState.waxName} • ${builderState.wick}`,
+                    image: 'https://images.unsplash.com/photo-1572726729207-a78d6feb18d7?auto=format&fit=crop&w=700&q=80'
+                });
+                openCartDrawer();
+            });
+
+            // Cart Slide-Over Open / Close
+            const cartOverlay = document.getElementById('cart-overlay');
+            function openCartDrawer() {
+                cartOverlay.classList.remove('hidden');
+            }
+            function closeCartDrawer() {
+                cartOverlay.classList.add('hidden');
+            }
+
+            document.getElementById('cart-open-btn').addEventListener('click', openCartDrawer);
+            document.getElementById('cart-close-btn').addEventListener('click', closeCartDrawer);
+            document.getElementById('cart-backdrop').addEventListener('click', closeCartDrawer);
+
+            // Checkout Flow inside Cart Drawer
+            const checkoutForm = document.getElementById('checkout-drawer-form');
+            const checkoutBtnLabel = document.getElementById('checkout-btn-label');
+            document.getElementById('checkout-btn').addEventListener('click', () => {
+                if (cart.length === 0) {
+                    showToast('Your bag is empty! Add a candle first.', 'ph-warning-circle');
+                    return;
+                }
+                if (checkoutForm.classList.contains('hidden')) {
+                    checkoutForm.classList.remove('hidden');
+                    checkoutBtnLabel.textContent = 'Confirm Order (Cash on Delivery / Instapay)';
+                    document.getElementById('checkout-name').focus();
+                } else {
+                    const name = document.getElementById('checkout-name').value.trim();
+                    const phone = document.getElementById('checkout-phone').value.trim();
+                    if (!name || !phone) {
+                        showToast('Please enter your name and Egyptian mobile number.', 'ph-warning-circle');
+                        return;
+                    }
+                    cart = [];
+                    checkoutForm.classList.add('hidden');
+                    checkoutBtnLabel.textContent = 'Proceed to Checkout (COD / Instapay)';
+                    updateCartUI();
+                    closeCartDrawer();
+                    showToast(`Shukran ${name}! Your artisanal candle order has been received.`, 'ph-check-circle');
+                }
+            });
+
+            // Newsletter Form Submission
+            document.getElementById('newsletter-form').addEventListener('submit', (e) => {
+                e.preventDefault();
+                const emailInput = document.getElementById('newsletter-email');
+                if (emailInput.value) {
+                    showToast('Welcome to Nōr & Clay! Use code SANCTUARY10 for 10% off.', 'ph-envelope-open');
+                    emailInput.value = '';
+                }
+            });
+        });
+    </script>
+</body>
+</html>
