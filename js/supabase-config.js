@@ -13,8 +13,8 @@
     'use strict';
 
     const DEFAULT_CONFIG = {
-        url: 'YOUR_SUPABASE_PROJECT_URL',
-        anonKey: 'YOUR_SUPABASE_PUBLISHABLE_KEY',
+        url: 'https://yzkpxlqqbrtyriqzdplj.supabase.co',
+        anonKey: 'sb_publishable_e8nSTNKbPiA06SQzlhQEJg_Rw5Es_ZS',
         bucket: 'product-images'
     };
 
