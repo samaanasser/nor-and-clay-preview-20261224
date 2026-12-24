@@ -14,6 +14,12 @@
     let isEditingMode = false;
     let authSubscription = null;
 
+    let adminOrders = [];
+    let ordersSearchQuery = '';
+    let ordersStatusFilter = 'all';
+    let activeTab = 'products';
+    let pendingDeleteOrder = null;
+
     /* ----------------------------------------------------------------------
        Toast Helper
        ---------------------------------------------------------------------- */
@@ -105,7 +111,7 @@
     async function enterDashboard(user) {
         document.getElementById('admin-user-email').textContent = user.email || '';
         showView('dashboard');
-        await loadAdminProducts();
+        await Promise.all([loadAdminProducts(), loadAdminOrders()]);
     }
 
     /* ----------------------------------------------------------------------
@@ -315,22 +321,58 @@
     function openDeleteModal(productId) {
         const item = adminProducts.find(p => p.mapped.id === productId);
         if (!item) return;
+        pendingDeleteOrder = null;
         pendingDeleteProduct = item.mapped;
         const locName = NCApp.translateProduct(item.mapped).name;
         document.getElementById('delete-confirm-text').textContent = NCApp.t('admin.deleteConfirmText', { name: locName });
         document.getElementById('delete-modal').classList.remove('hidden');
     }
 
+    function openDeleteOrderModal(orderId) {
+        const order = adminOrders.find(o => String(o.id) === String(orderId));
+        if (!order) return;
+        pendingDeleteProduct = null;
+        pendingDeleteOrder = order;
+        document.getElementById('delete-confirm-text').textContent = NCApp.t('admin.ordersDeleteConfirm', { code: order.order_code || order.id });
+        document.getElementById('delete-modal').classList.remove('hidden');
+    }
+
     function closeDeleteModal() {
         pendingDeleteProduct = null;
+        pendingDeleteOrder = null;
         document.getElementById('delete-modal').classList.add('hidden');
     }
 
     async function confirmDeleteProduct() {
-        if (!pendingDeleteProduct) return;
         const client = NCSupabase.getClient();
         if (!client) return;
 
+        if (pendingDeleteOrder) {
+            const targetOrder = pendingDeleteOrder;
+            const btn = document.getElementById('delete-confirm-btn');
+            btn.disabled = true;
+
+            const { error } = await client
+                .from('orders')
+                .delete()
+                .eq('id', targetOrder.id);
+
+            btn.disabled = false;
+            closeDeleteModal();
+
+            if (error) {
+                showToast(error.message, 'ph-warning-circle');
+                return;
+            }
+
+            adminOrders = adminOrders.filter(o => String(o.id) !== String(targetOrder.id));
+            updateOrderKPIs();
+            renderAdminOrders();
+            showToast(NCApp.t('admin.ordersDeleted', { code: targetOrder.order_code || targetOrder.id }), 'ph-trash');
+            return;
+        }
+
+        if (!pendingDeleteProduct) return;
         const target = pendingDeleteProduct;
         const btn = document.getElementById('delete-confirm-btn');
         btn.disabled = true;
@@ -353,6 +395,261 @@
         renderAdminProducts();
         const locName = NCApp.translateProduct(target).name;
         showToast(NCApp.t('admin.toastDeleted', { name: locName }), 'ph-trash');
+    }
+
+    /* ----------------------------------------------------------------------
+       Tabs & Orders Management
+       ---------------------------------------------------------------------- */
+    function switchTab(tab) {
+        activeTab = tab === 'orders' ? 'orders' : 'products';
+        const prodBtn = document.getElementById('tab-products-btn');
+        const ordBtn = document.getElementById('tab-orders-btn');
+        const prodPanel = document.getElementById('products-panel');
+        const ordPanel = document.getElementById('orders-panel');
+
+        const activeCls = 'px-5 py-2.5 rounded-full text-xs sm:text-sm font-medium transition inline-flex items-center gap-2 bg-espresso text-cream shadow-sm';
+        const idleCls = 'px-5 py-2.5 rounded-full text-xs sm:text-sm font-medium transition inline-flex items-center gap-2 bg-alabaster text-charcoal hover:bg-sand/70';
+
+        prodBtn.className = activeTab === 'products' ? activeCls : idleCls;
+        ordBtn.className = activeTab === 'orders' ? activeCls : idleCls;
+        prodPanel.classList.toggle('hidden', activeTab !== 'products');
+        ordPanel.classList.toggle('hidden', activeTab !== 'orders');
+    }
+
+    function getOrderStatusLabel(status) {
+        const map = {
+            new: 'admin.statusNew',
+            preparing: 'admin.statusPreparing',
+            shipped: 'admin.statusShipped',
+            delivered: 'admin.statusDelivered',
+            cancelled: 'admin.statusCancelled'
+        };
+        return NCApp.t(map[status] || 'admin.statusNew');
+    }
+
+    function getOrderStatusBadgeClass(status) {
+        switch (status) {
+            case 'new':
+                return 'bg-terracotta/15 text-terracotta border border-terracotta/30';
+            case 'preparing':
+            case 'shipped':
+                return 'bg-gold/15 text-espresso border border-gold/40';
+            case 'delivered':
+                return 'bg-sage/20 text-sage-dark border border-sage/30';
+            case 'cancelled':
+                return 'bg-sand/60 text-charcoal/75 border border-sand';
+            default:
+                return 'bg-alabaster text-charcoal border border-sand';
+        }
+    }
+
+    function formatOrderDate(iso) {
+        if (!iso) return '';
+        try {
+            const d = new Date(iso);
+            const locale = NCApp.getLang() === 'ar' ? 'ar-EG' : 'en-GB';
+            return d.toLocaleString(locale, {
+                day: '2-digit',
+                month: 'short',
+                year: 'numeric',
+                hour: '2-digit',
+                minute: '2-digit'
+            });
+        } catch (_) {
+            return iso;
+        }
+    }
+
+    async function loadAdminOrders() {
+        const client = NCSupabase.getClient();
+        const container = document.getElementById('admin-orders-list');
+        if (!client || !container) return;
+
+        container.innerHTML = `
+            <div class="py-14 text-center bg-alabaster/60 rounded-3xl border border-sand text-sm text-charcoal/80">
+                <i class="ph ph-spinner-gap animate-spin text-2xl text-terracotta inline-block mb-2"></i>
+                <p>${escapeHtml(NCApp.t('admin.ordersLoading'))}</p>
+            </div>
+        `;
+
+        const { data, error } = await client
+            .from('orders')
+            .select('*')
+            .order('created_at', { ascending: false });
+
+        if (error) {
+            const isMissingTable = /orders/i.test(error.message || '') && /(does not exist|schema cache|404)/i.test(error.message || '');
+            container.innerHTML = `
+                <div class="py-12 px-6 text-center bg-terracotta/10 rounded-3xl border border-terracotta/30 text-sm text-espresso space-y-1">
+                    <i class="ph ph-warning-circle text-3xl text-terracotta mb-1 inline-block"></i>
+                    <p class="font-medium">${escapeHtml(isMissingTable ? NCApp.t('admin.ordersTableMissing') : error.message)}</p>
+                </div>
+            `;
+            adminOrders = [];
+            updateOrderKPIs();
+            return;
+        }
+
+        adminOrders = data || [];
+        updateOrderKPIs();
+        renderAdminOrders();
+    }
+
+    function updateOrderKPIs() {
+        const total = adminOrders.length;
+        const newCount = adminOrders.filter(o => o.status === 'new').length;
+        const activeCount = adminOrders.filter(o => o.status === 'preparing' || o.status === 'shipped').length;
+        const revenue = adminOrders
+            .filter(o => o.status !== 'cancelled')
+            .reduce((sum, o) => sum + (Number(o.total) || 0), 0);
+
+        document.getElementById('orders-kpi-total').textContent = total;
+        document.getElementById('orders-kpi-new').textContent = newCount;
+        document.getElementById('orders-kpi-active').textContent = activeCount;
+        document.getElementById('orders-kpi-revenue').textContent = NCApp.formatPrice(revenue);
+
+        const badge = document.getElementById('orders-new-badge');
+        if (badge) {
+            badge.textContent = newCount;
+            badge.classList.toggle('hidden', newCount === 0);
+        }
+    }
+
+    function renderAdminOrders() {
+        const container = document.getElementById('admin-orders-list');
+        if (!container) return;
+
+        const q = ordersSearchQuery.toLowerCase().trim();
+        const filtered = adminOrders.filter(order => {
+            const matchesStatus = ordersStatusFilter === 'all' || order.status === ordersStatusFilter;
+            const matchesSearch = !q || [
+                order.order_code,
+                order.customer_name,
+                order.customer_phone,
+                order.customer_address
+            ].some(v => String(v || '').toLowerCase().includes(q));
+            return matchesStatus && matchesSearch;
+        });
+
+        if (filtered.length === 0) {
+            container.innerHTML = `
+                <div class="py-16 text-center bg-alabaster/70 rounded-3xl border border-sand">
+                    <i class="ph ph-receipt text-4xl text-terracotta mb-2"></i>
+                    <h3 class="font-serif text-2xl text-espresso">${escapeHtml(NCApp.t('admin.ordersEmptyTitle'))}</h3>
+                    <p class="text-xs text-charcoal/80 mt-1">${escapeHtml(NCApp.t('admin.ordersEmptySub'))}</p>
+                </div>
+            `;
+            return;
+        }
+
+        const isAr = NCApp.getLang() === 'ar';
+
+        container.innerHTML = filtered.map(order => {
+            const items = Array.isArray(order.items) ? order.items : [];
+            const replyMsg = isAr
+                ? `أهلاً ${order.customer_name} 🕯️ بخصوص طلبك رقم ${order.order_code} من NŌR & CLAY (الإجمالي: ${NCApp.formatPrice(order.total)}).`
+                : `Hi ${order.customer_name} 🕯️ Regarding your NŌR & CLAY order ${order.order_code} (Total: ${NCApp.formatPrice(order.total)}).`;
+            const waCustomerUrl = NCSupabase.buildWhatsAppUrl(replyMsg, order.customer_phone);
+
+            return `
+            <article class="bg-cream rounded-3xl border border-sand shadow-soft overflow-hidden">
+                <!-- Header Row -->
+                <div class="p-4 sm:p-5 bg-alabaster/70 border-b border-sand flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+                    <div class="flex flex-wrap items-center gap-2.5">
+                        <span dir="ltr" class="bidi-ltr font-serif text-lg font-semibold text-espresso">${escapeHtml(order.order_code || ('#' + order.id))}</span>
+                        <span class="text-[11px] font-semibold px-2.5 py-0.5 rounded-full ${getOrderStatusBadgeClass(order.status)}">${escapeHtml(getOrderStatusLabel(order.status))}</span>
+                        <span class="text-xs text-charcoal/70">${escapeHtml(formatOrderDate(order.created_at))}</span>
+                    </div>
+
+                    <div class="flex items-center gap-2">
+                        <select data-order-status-id="${escapeHtml(order.id)}" class="px-3 py-1.5 rounded-xl bg-cream border border-sand text-xs font-medium text-espresso focus:outline-none focus:border-terracotta">
+                            <option value="new" ${order.status === 'new' ? 'selected' : ''}>${escapeHtml(NCApp.t('admin.statusNew'))}</option>
+                            <option value="preparing" ${order.status === 'preparing' ? 'selected' : ''}>${escapeHtml(NCApp.t('admin.statusPreparing'))}</option>
+                            <option value="shipped" ${order.status === 'shipped' ? 'selected' : ''}>${escapeHtml(NCApp.t('admin.statusShipped'))}</option>
+                            <option value="delivered" ${order.status === 'delivered' ? 'selected' : ''}>${escapeHtml(NCApp.t('admin.statusDelivered'))}</option>
+                            <option value="cancelled" ${order.status === 'cancelled' ? 'selected' : ''}>${escapeHtml(NCApp.t('admin.statusCancelled'))}</option>
+                        </select>
+                        <button type="button" data-order-delete-id="${escapeHtml(order.id)}" aria-label="${escapeHtml(NCApp.t('admin.deleteBtn'))}" title="${escapeHtml(NCApp.t('admin.deleteBtn'))}"
+                            class="p-2 rounded-xl bg-terracotta/10 hover:bg-terracotta/25 text-terracotta transition">
+                            <i class="ph ph-trash text-base"></i>
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Body: Customer + Items -->
+                <div class="p-4 sm:p-5 grid grid-cols-1 lg:grid-cols-12 gap-5">
+                    <!-- Customer Info -->
+                    <div class="lg:col-span-5 space-y-2 text-xs text-charcoal/85">
+                        <p class="font-serif text-xl text-espresso font-semibold">${escapeHtml(order.customer_name)}</p>
+                        <p class="flex items-center gap-2">
+                            <i class="ph ph-phone text-terracotta text-base shrink-0"></i>
+                            <a href="tel:${escapeHtml(order.customer_phone)}" dir="ltr" class="bidi-ltr hover:text-terracotta transition font-medium">${escapeHtml(order.customer_phone)}</a>
+                        </p>
+                        <p class="flex items-start gap-2">
+                            <i class="ph ph-map-pin text-terracotta text-base shrink-0 mt-0.5"></i>
+                            <span>${escapeHtml(order.customer_address || '—')}</span>
+                        </p>
+                        <div class="pt-2">
+                            <a href="${escapeHtml(waCustomerUrl)}" target="_blank" rel="noopener noreferrer"
+                                class="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl bg-[#25D366]/15 hover:bg-[#25D366]/25 border border-[#25D366]/40 text-espresso text-xs font-medium transition">
+                                <i class="ph-fill ph-whatsapp-logo text-[#1EBE5D] text-base"></i>
+                                <span>${escapeHtml(NCApp.t('admin.ordersWhatsappCustomer'))}</span>
+                            </a>
+                        </div>
+                    </div>
+
+                    <!-- Ordered Items -->
+                    <div class="lg:col-span-7 space-y-2.5">
+                        <p class="text-[11px] uppercase tracking-wider font-semibold text-sage-dark">${escapeHtml(NCApp.t('admin.ordersItemsLabel'))}</p>
+                        <div class="space-y-2">
+                            ${items.map(it => `
+                                <div class="p-3 rounded-xl bg-alabaster/70 border border-sand/80 flex items-center justify-between gap-3 text-xs">
+                                    <div class="min-w-0">
+                                        <p class="font-medium text-espresso truncate">${escapeHtml(it.displayName || it.name)} <span class="text-terracotta font-semibold">× ${Number(it.qty) || 1}</span></p>
+                                        <p class="text-[11px] text-charcoal/75 truncate">${escapeHtml(it.scentLabel || it.scent || '')}${it.colorLabel || it.color ? ' • ' + escapeHtml(it.colorLabel || it.color) : ''}</p>
+                                    </div>
+                                    <span class="font-semibold text-espresso whitespace-nowrap">${escapeHtml(NCApp.formatPrice(it.lineTotal || (it.price * it.qty) || 0))}</span>
+                                </div>
+                            `).join('')}
+                        </div>
+                        <div class="pt-2 border-t border-sand flex flex-wrap items-center justify-between gap-2 text-xs text-charcoal/80">
+                            <span>${escapeHtml(NCApp.t('cart.subtotal'))}: <strong class="text-espresso">${escapeHtml(NCApp.formatPrice(order.subtotal || 0))}</strong> • ${escapeHtml(NCApp.t('cart.shipping'))}: <strong class="text-espresso">${Number(order.shipping) === 0 ? escapeHtml(NCApp.t('cart.free')) : escapeHtml(NCApp.formatPrice(order.shipping || 0))}</strong></span>
+                            <span class="font-serif text-lg font-semibold text-espresso">${escapeHtml(NCApp.t('cart.total'))}: ${escapeHtml(NCApp.formatPrice(order.total || 0))}</span>
+                        </div>
+                    </div>
+                </div>
+            </article>
+        `;
+        }).join('');
+    }
+
+    async function handleOrderStatusChange(orderId, newStatus) {
+        const client = NCSupabase.getClient();
+        if (!client) return;
+
+        const { error } = await client
+            .from('orders')
+            .update({ status: newStatus })
+            .eq('id', orderId);
+
+        if (error) {
+            showToast(error.message, 'ph-warning-circle');
+            return;
+        }
+
+        const target = adminOrders.find(o => String(o.id) === String(orderId));
+        if (target) {
+            target.status = newStatus;
+        }
+        updateOrderKPIs();
+        renderAdminOrders();
+        showToast(
+            NCApp.t('admin.ordersStatusSaved', {
+                code: (target && target.order_code) || orderId,
+                status: getOrderStatusLabel(newStatus)
+            }),
+            'ph-check-circle'
+        );
     }
 
     /* ----------------------------------------------------------------------
@@ -546,6 +843,8 @@
             translateSelectOptions();
             updateKPIs();
             renderAdminProducts();
+            updateOrderKPIs();
+            renderAdminOrders();
             const heading = document.getElementById('product-modal-heading');
             if (heading) {
                 heading.textContent = isEditingMode
@@ -555,7 +854,16 @@
             if (pendingDeleteProduct) {
                 const locName = NCApp.translateProduct(pendingDeleteProduct).name;
                 document.getElementById('delete-confirm-text').textContent = NCApp.t('admin.deleteConfirmText', { name: locName });
+            } else if (pendingDeleteOrder) {
+                document.getElementById('delete-confirm-text').textContent = NCApp.t('admin.ordersDeleteConfirm', { code: pendingDeleteOrder.order_code || pendingDeleteOrder.id });
             }
+        });
+
+        // Dashboard Tabs
+        document.getElementById('tab-products-btn').addEventListener('click', () => switchTab('products'));
+        document.getElementById('tab-orders-btn').addEventListener('click', () => {
+            switchTab('orders');
+            loadAdminOrders();
         });
 
         // Supabase Quick-Setup Form (browser-local override)
@@ -619,7 +927,7 @@
             showView('login');
         });
 
-        // Search & Filter & Refresh & Add
+        // Search & Filter & Refresh & Add (Products)
         document.getElementById('admin-search-input').addEventListener('input', (e) => {
             searchQuery = e.target.value;
             renderAdminProducts();
@@ -631,7 +939,7 @@
         document.getElementById('admin-refresh-btn').addEventListener('click', loadAdminProducts);
         document.getElementById('admin-add-btn').addEventListener('click', () => openProductModal(null));
 
-        // Delegated card actions
+        // Delegated product card actions
         document.getElementById('admin-products-grid').addEventListener('click', (e) => {
             const btn = e.target.closest('button[data-action]');
             if (!btn) return;
@@ -641,6 +949,30 @@
             else if (action === 'edit') openProductModal(id);
             else if (action === 'toggle') handleToggleVisibility(id);
             else if (action === 'delete') openDeleteModal(id);
+        });
+
+        // Search & Filter & Refresh (Orders)
+        document.getElementById('orders-search-input').addEventListener('input', (e) => {
+            ordersSearchQuery = e.target.value;
+            renderAdminOrders();
+        });
+        document.getElementById('orders-status-filter').addEventListener('change', (e) => {
+            ordersStatusFilter = e.target.value;
+            renderAdminOrders();
+        });
+        document.getElementById('orders-refresh-btn').addEventListener('click', loadAdminOrders);
+
+        // Delegated order status change & delete
+        const ordersListEl = document.getElementById('admin-orders-list');
+        ordersListEl.addEventListener('change', (e) => {
+            const sel = e.target.closest('select[data-order-status-id]');
+            if (!sel) return;
+            handleOrderStatusChange(sel.dataset.orderStatusId, sel.value);
+        });
+        ordersListEl.addEventListener('click', (e) => {
+            const btn = e.target.closest('button[data-order-delete-id]');
+            if (!btn) return;
+            openDeleteOrderModal(btn.dataset.orderDeleteId);
         });
 
         // Modal Events

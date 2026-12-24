@@ -237,60 +237,131 @@
                 </button>
             </div>
 
-            <!-- KPI Summary Strip -->
-            <div class="grid grid-cols-2 lg:grid-cols-4 gap-4">
-                <div class="p-5 rounded-2xl bg-alabaster/80 border border-sand">
-                    <p data-i18n="admin.kpiTotal" class="text-xs text-charcoal/80">Total Candles</p>
-                    <p id="kpi-total" class="font-serif text-3xl font-semibold text-espresso mt-1">0</p>
+            <!-- Dashboard Tabs (Candles / Orders) -->
+            <div class="flex items-center gap-2 border-b border-sand pb-3">
+                <button id="tab-products-btn" type="button"
+                    class="px-5 py-2.5 rounded-full text-xs sm:text-sm font-medium transition inline-flex items-center gap-2 bg-espresso text-cream shadow-sm">
+                    <i class="ph ph-flame text-base"></i>
+                    <span data-i18n="admin.tabProducts">Candles</span>
+                </button>
+                <button id="tab-orders-btn" type="button"
+                    class="px-5 py-2.5 rounded-full text-xs sm:text-sm font-medium transition inline-flex items-center gap-2 bg-alabaster text-charcoal hover:bg-sand/70">
+                    <i class="ph ph-receipt text-base"></i>
+                    <span data-i18n="admin.tabOrders">Orders</span>
+                    <span id="orders-new-badge" class="hidden nc-cart-badge text-[11px] font-semibold px-2 py-0.5 rounded-full">0</span>
+                </button>
+            </div>
+
+            <!-- Panel 1: Products Management -->
+            <div id="products-panel" class="space-y-6">
+                <!-- KPI Summary Strip -->
+                <div class="grid grid-cols-2 lg:grid-cols-4 gap-4">
+                    <div class="p-5 rounded-2xl bg-alabaster/80 border border-sand">
+                        <p data-i18n="admin.kpiTotal" class="text-xs text-charcoal/80">Total Candles</p>
+                        <p id="kpi-total" class="font-serif text-3xl font-semibold text-espresso mt-1">0</p>
+                    </div>
+                    <div class="p-5 rounded-2xl bg-alabaster/80 border border-sand">
+                        <p data-i18n="admin.kpiActive" class="text-xs text-charcoal/80">Live on Store</p>
+                        <p id="kpi-active" class="font-serif text-3xl font-semibold text-sage-dark mt-1">0</p>
+                    </div>
+                    <div class="p-5 rounded-2xl bg-alabaster/80 border border-sand">
+                        <p data-i18n="admin.kpiHidden" class="text-xs text-charcoal/80">Hidden Drafts</p>
+                        <p id="kpi-hidden" class="font-serif text-3xl font-semibold text-terracotta mt-1">0</p>
+                    </div>
+                    <div class="p-5 rounded-2xl bg-alabaster/80 border border-sand">
+                        <p data-i18n="admin.kpiAvgPrice" class="text-xs text-charcoal/80">Average Price</p>
+                        <p id="kpi-avg-price" class="font-serif text-3xl font-semibold text-espresso mt-1">0 EGP</p>
+                    </div>
                 </div>
-                <div class="p-5 rounded-2xl bg-alabaster/80 border border-sand">
-                    <p data-i18n="admin.kpiActive" class="text-xs text-charcoal/80">Live on Store</p>
-                    <p id="kpi-active" class="font-serif text-3xl font-semibold text-sage-dark mt-1">0</p>
+
+                <!-- Toolbar -->
+                <div class="flex flex-col md:flex-row items-stretch md:items-center justify-between gap-3 p-4 rounded-2xl bg-alabaster/70 border border-sand">
+                    <div class="flex flex-col sm:flex-row items-stretch sm:items-center gap-3 flex-1">
+                        <div class="relative flex-1">
+                            <i class="ph ph-magnifying-glass text-charcoal/60 text-base absolute start-3.5 top-1/2 -translate-y-1/2 pointer-events-none"></i>
+                            <input id="admin-search-input" type="text"
+                                placeholder="Search products by English or Arabic name..."
+                                data-i18n-placeholder="admin.searchPlaceholder"
+                                class="w-full ps-10 pe-4 py-2.5 rounded-xl bg-cream border border-sand text-sm text-espresso focus:outline-none focus:border-terracotta">
+                        </div>
+                        <select id="admin-category-filter" class="px-3.5 py-2.5 rounded-xl bg-cream border border-sand text-xs sm:text-sm font-medium text-espresso focus:outline-none focus:border-terracotta">
+                            <option value="all" data-i18n="admin.allCategories">All Categories</option>
+                            <option value="Sculptural/Decorative" data-i18n="catalog.filterSculptural">Sculptural / Decorative</option>
+                            <option value="Jar Candles" data-i18n="catalog.filterJars">Jar Candles</option>
+                            <option value="Gift Sets" data-i18n="catalog.filterGifts">Gift Sets</option>
+                            <option value="Seasonal" data-i18n="catalog.filterSeasonal">Seasonal Editions</option>
+                        </select>
+                    </div>
+
+                    <div class="flex items-center gap-2.5">
+                        <button id="admin-refresh-btn" type="button" class="px-3.5 py-2.5 rounded-xl bg-cream hover:bg-sand/70 border border-sand text-xs sm:text-sm font-medium text-espresso transition inline-flex items-center gap-1.5">
+                            <i class="ph ph-arrows-clockwise text-base"></i>
+                            <span data-i18n="admin.refreshBtn">Refresh</span>
+                        </button>
+                        <button id="admin-add-btn" type="button" class="flex-1 sm:flex-none px-5 py-2.5 rounded-xl nc-btn-terracotta text-xs sm:text-sm font-medium transition shadow-soft inline-flex items-center justify-center gap-1.5">
+                            <i class="ph ph-plus-circle text-base"></i>
+                            <span data-i18n="admin.addProductBtn">Add New Candle</span>
+                        </button>
+                    </div>
                 </div>
-                <div class="p-5 rounded-2xl bg-alabaster/80 border border-sand">
-                    <p data-i18n="admin.kpiHidden" class="text-xs text-charcoal/80">Hidden Drafts</p>
-                    <p id="kpi-hidden" class="font-serif text-3xl font-semibold text-terracotta mt-1">0</p>
-                </div>
-                <div class="p-5 rounded-2xl bg-alabaster/80 border border-sand">
-                    <p data-i18n="admin.kpiAvgPrice" class="text-xs text-charcoal/80">Average Price</p>
-                    <p id="kpi-avg-price" class="font-serif text-3xl font-semibold text-espresso mt-1">0 EGP</p>
+
+                <!-- Admin Products Grid -->
+                <div id="admin-products-grid" class="grid grid-cols-1 md:grid-cols-2 xl:grid-cols-3 gap-5">
+                    <!-- Populated by js/admin.js -->
                 </div>
             </div>
 
-            <!-- Toolbar -->
-            <div class="flex flex-col md:flex-row items-stretch md:items-center justify-between gap-3 p-4 rounded-2xl bg-alabaster/70 border border-sand">
-                <div class="flex flex-col sm:flex-row items-stretch sm:items-center gap-3 flex-1">
-                    <div class="relative flex-1">
-                        <i class="ph ph-magnifying-glass text-charcoal/60 text-base absolute start-3.5 top-1/2 -translate-y-1/2 pointer-events-none"></i>
-                        <input id="admin-search-input" type="text"
-                            placeholder="Search products by English or Arabic name..."
-                            data-i18n-placeholder="admin.searchPlaceholder"
-                            class="w-full ps-10 pe-4 py-2.5 rounded-xl bg-cream border border-sand text-sm text-espresso focus:outline-none focus:border-terracotta">
+            <!-- Panel 2: Orders Management -->
+            <div id="orders-panel" class="hidden space-y-6">
+                <!-- Orders KPI Strip -->
+                <div class="grid grid-cols-2 lg:grid-cols-4 gap-4">
+                    <div class="p-5 rounded-2xl bg-alabaster/80 border border-sand">
+                        <p data-i18n="admin.ordersKpiTotal" class="text-xs text-charcoal/80">Total Orders</p>
+                        <p id="orders-kpi-total" class="font-serif text-3xl font-semibold text-espresso mt-1">0</p>
                     </div>
-                    <select id="admin-category-filter" class="px-3.5 py-2.5 rounded-xl bg-cream border border-sand text-xs sm:text-sm font-medium text-espresso focus:outline-none focus:border-terracotta">
-                        <option value="all" data-i18n="admin.allCategories">All Categories</option>
-                        <option value="Sculptural/Decorative" data-i18n="catalog.filterSculptural">Sculptural / Decorative</option>
-                        <option value="Jar Candles" data-i18n="catalog.filterJars">Jar Candles</option>
-                        <option value="Gift Sets" data-i18n="catalog.filterGifts">Gift Sets</option>
-                        <option value="Seasonal" data-i18n="catalog.filterSeasonal">Seasonal Editions</option>
-                    </select>
+                    <div class="p-5 rounded-2xl bg-alabaster/80 border border-sand">
+                        <p data-i18n="admin.ordersKpiNew" class="text-xs text-charcoal/80">New Orders</p>
+                        <p id="orders-kpi-new" class="font-serif text-3xl font-semibold text-terracotta mt-1">0</p>
+                    </div>
+                    <div class="p-5 rounded-2xl bg-alabaster/80 border border-sand">
+                        <p data-i18n="admin.ordersKpiActive" class="text-xs text-charcoal/80">In Progress</p>
+                        <p id="orders-kpi-active" class="font-serif text-3xl font-semibold text-sage-dark mt-1">0</p>
+                    </div>
+                    <div class="p-5 rounded-2xl bg-alabaster/80 border border-sand">
+                        <p data-i18n="admin.ordersKpiRevenue" class="text-xs text-charcoal/80">Total Revenue</p>
+                        <p id="orders-kpi-revenue" class="font-serif text-3xl font-semibold text-espresso mt-1">0 EGP</p>
+                    </div>
                 </div>
 
-                <div class="flex items-center gap-2.5">
-                    <button id="admin-refresh-btn" type="button" class="px-3.5 py-2.5 rounded-xl bg-cream hover:bg-sand/70 border border-sand text-xs sm:text-sm font-medium text-espresso transition inline-flex items-center gap-1.5">
+                <!-- Orders Toolbar -->
+                <div class="flex flex-col md:flex-row items-stretch md:items-center justify-between gap-3 p-4 rounded-2xl bg-alabaster/70 border border-sand">
+                    <div class="flex flex-col sm:flex-row items-stretch sm:items-center gap-3 flex-1">
+                        <div class="relative flex-1">
+                            <i class="ph ph-magnifying-glass text-charcoal/60 text-base absolute start-3.5 top-1/2 -translate-y-1/2 pointer-events-none"></i>
+                            <input id="orders-search-input" type="text"
+                                placeholder="Search by order code, customer name, or phone..."
+                                data-i18n-placeholder="admin.ordersSearchPlaceholder"
+                                class="w-full ps-10 pe-4 py-2.5 rounded-xl bg-cream border border-sand text-sm text-espresso focus:outline-none focus:border-terracotta">
+                        </div>
+                        <select id="orders-status-filter" class="px-3.5 py-2.5 rounded-xl bg-cream border border-sand text-xs sm:text-sm font-medium text-espresso focus:outline-none focus:border-terracotta">
+                            <option value="all" data-i18n="admin.ordersAllStatuses">All Statuses</option>
+                            <option value="new" data-i18n="admin.statusNew">New</option>
+                            <option value="preparing" data-i18n="admin.statusPreparing">Preparing</option>
+                            <option value="shipped" data-i18n="admin.statusShipped">Shipped</option>
+                            <option value="delivered" data-i18n="admin.statusDelivered">Delivered</option>
+                            <option value="cancelled" data-i18n="admin.statusCancelled">Cancelled</option>
+                        </select>
+                    </div>
+                    <button id="orders-refresh-btn" type="button" class="px-4 py-2.5 rounded-xl bg-cream hover:bg-sand/70 border border-sand text-xs sm:text-sm font-medium text-espresso transition inline-flex items-center justify-center gap-1.5">
                         <i class="ph ph-arrows-clockwise text-base"></i>
                         <span data-i18n="admin.refreshBtn">Refresh</span>
                     </button>
-                    <button id="admin-add-btn" type="button" class="flex-1 sm:flex-none px-5 py-2.5 rounded-xl nc-btn-terracotta text-xs sm:text-sm font-medium transition shadow-soft inline-flex items-center justify-center gap-1.5">
-                        <i class="ph ph-plus-circle text-base"></i>
-                        <span data-i18n="admin.addProductBtn">Add New Candle</span>
-                    </button>
                 </div>
-            </div>
 
-            <!-- Admin Products Grid -->
-            <div id="admin-products-grid" class="grid grid-cols-1 md:grid-cols-2 xl:grid-cols-3 gap-5">
-                <!-- Populated by js/admin.js -->
+                <!-- Orders List Container -->
+                <div id="admin-orders-list" class="space-y-4">
+                    <!-- Populated by js/admin.js -->
+                </div>
             </div>
 
             <!-- Signed-In Footer Meta -->
@@ -492,8 +563,8 @@
 
     <!-- Supabase SDK + Shared Modules + Admin Controller -->
     <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
-    <script src="js/supabase-config.js?v=4"></script>
-    <script src="js/i18n-theme.js?v=6"></script>
-    <script src="js/admin.js?v=4"></script>
+    <script src="js/supabase-config.js?v=8"></script>
+    <script src="js/i18n-theme.js?v=8"></script>
+    <script src="js/admin.js?v=8"></script>
 </body>
 </html>

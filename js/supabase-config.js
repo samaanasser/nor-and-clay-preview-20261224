@@ -15,7 +15,9 @@
     const DEFAULT_CONFIG = {
         url: 'https://yzkpxlqqbrtyriqzdplj.supabase.co',
         anonKey: 'sb_publishable_e8nSTNKbPiA06SQzlhQEJg_Rw5Es_ZS',
-        bucket: 'product-images'
+        bucket: 'product-images',
+        whatsappNumber: '201558481596',
+        phoneDisplay: '01558481596'
     };
 
     const OVERRIDE_KEYS = {
@@ -79,7 +81,9 @@
         return {
             url,
             anonKey,
-            bucket: DEFAULT_CONFIG.bucket
+            bucket: DEFAULT_CONFIG.bucket,
+            whatsappNumber: DEFAULT_CONFIG.whatsappNumber,
+            phoneDisplay: DEFAULT_CONFIG.phoneDisplay
         };
     }
 
@@ -174,6 +178,43 @@
         return (data || []).map(mapRowToProduct);
     }
 
+    function generateOrderCode() {
+        const now = new Date();
+        const yy = String(now.getFullYear()).slice(-2);
+        const mm = String(now.getMonth() + 1).padStart(2, '0');
+        const dd = String(now.getDate()).padStart(2, '0');
+        const rand = String(Math.floor(1000 + Math.random() * 9000));
+        return `NC-${yy}${mm}${dd}-${rand}`;
+    }
+
+    async function createOrder(orderPayload) {
+        const client = getClient();
+        if (!client) {
+            return { ok: false, error: 'Supabase not configured' };
+        }
+        // Do not chain .select() so anonymous storefront guests only need INSERT RLS permission
+        const { error } = await client.from('orders').insert(orderPayload);
+        if (error) {
+            console.error('[NŌR & CLAY] Failed to save order:', error.message);
+            return { ok: false, error: error.message };
+        }
+        return { ok: true };
+    }
+
+    function normalizeWhatsAppPhone(phone) {
+        const digits = String(phone || '').replace(/[^\d]/g, '');
+        if (!digits) return '';
+        if (digits.startsWith('00')) return digits.slice(2);
+        if (digits.startsWith('20')) return digits;
+        if (digits.startsWith('0')) return '2' + digits;
+        return digits;
+    }
+
+    function buildWhatsAppUrl(message, targetPhone) {
+        const phone = targetPhone ? normalizeWhatsAppPhone(targetPhone) : DEFAULT_CONFIG.whatsappNumber;
+        return `https://wa.me/${phone}?text=${encodeURIComponent(message)}`;
+    }
+
     window.NCSupabase = {
         getConfig: readConfig,
         isConfigured,
@@ -182,6 +223,10 @@
         clearLocalConfig,
         getClient,
         mapRowToProduct,
-        fetchStorefrontProducts
+        fetchStorefrontProducts,
+        generateOrderCode,
+        createOrder,
+        normalizeWhatsAppPhone,
+        buildWhatsAppUrl
     };
 })();

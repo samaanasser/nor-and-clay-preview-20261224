@@ -304,7 +304,40 @@
             'admin.toastPriceUpdated': 'Updated price to {price}!',
             'admin.toastDeleted': 'Deleted "{name}" from catalog.',
             'admin.toastStatusUpdated': 'Updated visibility for "{name}".',
-            'admin.toastSignedOut': 'Signed out safely.'
+            'admin.toastSignedOut': 'Signed out safely.',
+
+            // Checkout Order & WhatsApp Confirmation
+            'cart.submittingOrder': 'Submitting Order...',
+            'cart.missingAddress': 'Please enter your name, phone number, and delivery address.',
+            'cart.orderConfirmedTitle': 'Order Received!',
+            'cart.orderCodeLabel': 'Order Reference',
+            'cart.orderConfirmedNote': 'Tap below to send your order summary directly on WhatsApp to confirm delivery or Instapay.',
+            'cart.sendWhatsappBtn': 'Send Order on WhatsApp',
+            'cart.continueShoppingBtn': 'Continue Shopping',
+
+            // Admin Orders Tab
+            'admin.tabProducts': 'Candles',
+            'admin.tabOrders': 'Orders',
+            'admin.ordersKpiTotal': 'Total Orders',
+            'admin.ordersKpiNew': 'New Orders',
+            'admin.ordersKpiActive': 'In Progress',
+            'admin.ordersKpiRevenue': 'Total Revenue',
+            'admin.ordersSearchPlaceholder': 'Search by order code, customer name, or phone...',
+            'admin.ordersAllStatuses': 'All Statuses',
+            'admin.statusNew': 'New',
+            'admin.statusPreparing': 'Preparing',
+            'admin.statusShipped': 'Shipped',
+            'admin.statusDelivered': 'Delivered',
+            'admin.statusCancelled': 'Cancelled',
+            'admin.ordersLoading': 'Loading orders from Supabase...',
+            'admin.ordersEmptyTitle': 'No orders yet',
+            'admin.ordersEmptySub': 'Customer orders placed from the storefront will appear here automatically.',
+            'admin.ordersItemsLabel': 'Ordered Items',
+            'admin.ordersWhatsappCustomer': 'WhatsApp Customer',
+            'admin.ordersDeleteConfirm': 'Permanently delete order {code}?',
+            'admin.ordersStatusSaved': 'Order {code} marked as {status}.',
+            'admin.ordersDeleted': 'Order {code} deleted.',
+            'admin.ordersTableMissing': 'Create the "orders" table in Supabase SQL Editor to start receiving orders here.'
         },
 
         ar: {
@@ -600,7 +633,40 @@
             'admin.toastPriceUpdated': 'تم تحديث السعر إلى {price}!',
             'admin.toastDeleted': 'تم حذف «{name}» من المتجر.',
             'admin.toastStatusUpdated': 'تم تحديث حالة العرض لـ «{name}».',
-            'admin.toastSignedOut': 'تم تسجيل الخروج بأمان.'
+            'admin.toastSignedOut': 'تم تسجيل الخروج بأمان.',
+
+            // Checkout Order & WhatsApp Confirmation
+            'cart.submittingOrder': 'جارٍ إرسال الطلب...',
+            'cart.missingAddress': 'يرجى إدخال الاسم ورقم الموبايل وعنوان التوصيل.',
+            'cart.orderConfirmedTitle': 'تم استلام طلبك بنجاح!',
+            'cart.orderCodeLabel': 'رقم الطلب',
+            'cart.orderConfirmedNote': 'اضغط أدناه لإرسال ملخص طلبك مباشرة عبر واتساب لتأكيد التوصيل أو التحويل عبر إنستاباي.',
+            'cart.sendWhatsappBtn': 'إرسال الطلب عبر واتساب',
+            'cart.continueShoppingBtn': 'متابعة التسوّق',
+
+            // Admin Orders Tab
+            'admin.tabProducts': 'الشموع',
+            'admin.tabOrders': 'الطلبات',
+            'admin.ordersKpiTotal': 'إجمالي الطلبات',
+            'admin.ordersKpiNew': 'طلبات جديدة',
+            'admin.ordersKpiActive': 'قيد التجهيز / الشحن',
+            'admin.ordersKpiRevenue': 'إجمالي المبيعات',
+            'admin.ordersSearchPlaceholder': 'ابحث برقم الطلب أو اسم العميل أو الموبايل...',
+            'admin.ordersAllStatuses': 'كل الحالات',
+            'admin.statusNew': 'جديد',
+            'admin.statusPreparing': 'جاري التجهيز',
+            'admin.statusShipped': 'تم الشحن',
+            'admin.statusDelivered': 'تم التسليم',
+            'admin.statusCancelled': 'ملغي',
+            'admin.ordersLoading': 'جارٍ تحميل الطلبات من Supabase...',
+            'admin.ordersEmptyTitle': 'لا توجد طلبات حتى الآن',
+            'admin.ordersEmptySub': 'الطلبات التي يقدّمها العملاء من المتجر ستظهر هنا تلقائياً.',
+            'admin.ordersItemsLabel': 'المنتجات المطلوبة',
+            'admin.ordersWhatsappCustomer': 'مراسلة العميل واتساب',
+            'admin.ordersDeleteConfirm': 'هل تريد حذف الطلب {code} نهائياً؟',
+            'admin.ordersStatusSaved': 'تم تحديث حالة الطلب {code} إلى «{status}».',
+            'admin.ordersDeleted': 'تم حذف الطلب {code}.',
+            'admin.ordersTableMissing': 'أنشئ جدول "orders" في Supabase SQL Editor لبدء استقبال الطلبات هنا.'
         }
     };
 
