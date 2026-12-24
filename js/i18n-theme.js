@@ -181,7 +181,7 @@
             'footer.col2Tip1': 'Trim wick to 5mm before every burn',
             'footer.col2Tip2': 'Allow melt pool to reach edges on first light',
             'footer.col3Title': 'Visit & Contact',
-            'footer.address': 'Studio 4, Fouad Street, Alexandria & Zamalek Showroom, Cairo, Egypt',
+            'footer.address': 'Online',
             'footer.hours': '(Sun–Thu, 10am–8pm)',
             'footer.copyright': '© 2026 NŌR & CLAY Artisanal Candles Egypt. All rights reserved. Prices inclusive of VAT in EGP.',
 
@@ -477,7 +477,7 @@
             'footer.col2Tip1': 'قصّ الفتيل إلى 5 مم قبل كل إشعال',
             'footer.col2Tip2': 'اترك سطح الشمع يذوب حتى الحواف في أول إشعال',
             'footer.col3Title': 'الزيارة والتواصل',
-            'footer.address': 'استوديو 4، شارع فؤاد، الإسكندرية وصالة عرض الزمالك، القاهرة، مصر',
+            'footer.address': 'أونلاين',
             'footer.hours': '(الأحد–الخميس، 10 ص–8 م)',
             'footer.copyright': '© 2026 NŌR & CLAY للشموع الحرفية في مصر. جميع الحقوق محفوظة. الأسعار شاملة ضريبة القيمة المضافة بالجنيه المصري.',
 
