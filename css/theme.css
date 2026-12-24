@@ -1,0 +1,583 @@
+/* ==========================================================================
+   NŌR & CLAY — Color-Graded Theme Tokens, Dark Mode & Arabic RTL Stylesheet
+   ========================================================================== */
+
+:root {
+    color-scheme: light;
+
+    /* Core Palette Tokens (Hex + RGB channels for Tailwind opacity utilities) */
+    --color-cream: #FAF7F2;
+    --color-cream-rgb: 250 247 242;
+
+    --color-alabaster: #F3EDE2;
+    --color-alabaster-rgb: 243 237 226;
+
+    --color-sand: #E6DEC8;
+    --color-sand-rgb: 230 222 200;
+
+    --color-terracotta: #C86D51;
+    --color-terracotta-rgb: 200 109 81;
+
+    --color-terracotta-dark: #B0583E;
+    --color-terracotta-dark-rgb: 176 88 62;
+
+    --color-terracotta-light: #E6A18C;
+    --color-terracotta-light-rgb: 230 161 140;
+
+    --color-sage: #7C8C76;
+    --color-sage-rgb: 124 140 118;
+
+    --color-sage-dark: #5F6E59;
+    --color-sage-dark-rgb: 95 110 89;
+
+    --color-sage-light: #B7C4B1;
+    --color-sage-light-rgb: 183 196 177;
+
+    --color-espresso: #2C2523;
+    --color-espresso-rgb: 44 37 35;
+
+    --color-charcoal: #4A423F;
+    --color-charcoal-rgb: 74 66 63;
+
+    --color-gold: #D4AF37;
+    --color-gold-rgb: 212 175 55;
+
+    /* Semantic & Component Tokens */
+    --color-scrollbar-track: #FAF7F2;
+    --color-scrollbar-thumb: #D5CBB8;
+    --color-scrollbar-thumb-hover: #C86D51;
+
+    --color-banner-bg: #2C2523;
+    --color-banner-text: #FAF7F2;
+    --color-banner-border: transparent;
+
+    --color-story-bg: #2C2523;
+    --color-story-heading: #FAF7F2;
+    --color-story-body: rgba(230, 222, 200, 0.88);
+    --color-story-muted: rgba(230, 222, 200, 0.72);
+    --color-story-card-bg: rgba(255, 255, 255, 0.05);
+    --color-story-card-border: rgba(255, 255, 255, 0.12);
+    --color-story-terracotta-bg: #C86D51;
+    --color-story-terracotta-text: #FAF7F2;
+    --color-story-sage-bg: #5F6E59;
+    --color-story-sage-text: #FAF7F2;
+
+    --color-btn-terracotta-bg: #C86D51;
+    --color-btn-terracotta-hover: #B0583E;
+    --color-btn-terracotta-text: #FFFFFF;
+
+    --color-cart-badge-bg: #C86D51;
+    --color-cart-badge-text: #FFFFFF;
+
+    --color-photo-gradient: rgba(44, 37, 35, 0.62);
+    --color-photo-caption-text: #FAF7F2;
+    --color-photo-caption-sub: rgba(230, 222, 200, 0.92);
+    --color-photo-pill-bg: rgba(250, 247, 242, 0.92);
+    --color-photo-pill-text: #2C2523;
+    --color-photo-pill-border: #E6DEC8;
+    --color-burn-pill-bg: rgba(44, 37, 35, 0.82);
+    --color-burn-pill-text: #FAF7F2;
+
+    --color-backdrop: rgba(44, 37, 35, 0.56);
+
+    --color-toast-bg: #2C2523;
+    --color-toast-text: #FAF7F2;
+    --color-toast-border: rgba(230, 222, 200, 0.22);
+
+    --color-selection-bg: #C86D51;
+    --color-selection-text: #FFFFFF;
+
+    --color-svg-shadow: rgba(44, 37, 35, 0.14);
+
+    /* Elevation Shadows */
+    --shadow-soft: 0 10px 30px -5px rgba(44, 37, 35, 0.05);
+    --shadow-floating: 0 20px 40px -10px rgba(44, 37, 35, 0.12);
+    --shadow-drawer: -12px 0 36px -8px rgba(44, 37, 35, 0.18);
+
+    /* Typography Tokens */
+    --font-serif-en: "Cormorant Garamond", Georgia, serif;
+    --font-sans-en: "Plus Jakarta Sans", system-ui, -apple-system, sans-serif;
+    --font-serif-ar: "Amiri", "IBM Plex Sans Arabic", Georgia, serif;
+    --font-sans-ar: "IBM Plex Sans Arabic", "Cairo", system-ui, -apple-system, sans-serif;
+}
+
+/* ==========================================================================
+   Color-Graded Dark Mode (Warm Candlelit Clay & Smoked Espresso)
+   Preserves Nōr & Clay's warm earthy hue family without pure #000000 black
+   ========================================================================== */
+[data-theme="dark"] {
+    color-scheme: dark;
+
+    /* Warm Deep Umber Surfaces & Candlelit Ivory Ink */
+    --color-cream: #1B1614;
+    --color-cream-rgb: 27 22 20;
+
+    --color-alabaster: #251F1C;
+    --color-alabaster-rgb: 37 31 28;
+
+    --color-sand: #3B322D;
+    --color-sand-rgb: 59 50 45;
+
+    /* Terracotta & Sage lifted for WCAG AA+ readability on dark clay */
+    --color-terracotta: #E0876B;
+    --color-terracotta-rgb: 224 135 107;
+
+    --color-terracotta-dark: #CA7155;
+    --color-terracotta-dark-rgb: 202 113 85;
+
+    --color-terracotta-light: #EDA994;
+    --color-terracotta-light-rgb: 237 169 148;
+
+    --color-sage: #95A68E;
+    --color-sage-rgb: 149 166 142;
+
+    --color-sage-dark: #A3B59C;
+    --color-sage-dark-rgb: 163 181 156;
+
+    --color-sage-light: #C2D0BC;
+    --color-sage-light-rgb: 194 208 188;
+
+    --color-espresso: #F1EAE2;
+    --color-espresso-rgb: 241 234 226;
+
+    --color-charcoal: #C7BCB0;
+    --color-charcoal-rgb: 199 188 176;
+
+    --color-gold: #DFBE52;
+    --color-gold-rgb: 223 190 82;
+
+    /* Semantic & Component Dark Tokens */
+    --color-scrollbar-track: #1B1614;
+    --color-scrollbar-thumb: #4A3F39;
+    --color-scrollbar-thumb-hover: #E0876B;
+
+    --color-banner-bg: #120E0D;
+    --color-banner-text: #EFE7DD;
+    --color-banner-border: #3B322D;
+
+    --color-story-bg: #14100E;
+    --color-story-heading: #F1EAE2;
+    --color-story-body: #C7BCB0;
+    --color-story-muted: #A89C90;
+    --color-story-card-bg: rgba(241, 234, 226, 0.045);
+    --color-story-card-border: rgba(241, 234, 226, 0.11);
+    --color-story-terracotta-bg: #9E4D36;
+    --color-story-terracotta-text: #F7F1EA;
+    --color-story-sage-bg: #4A5845;
+    --color-story-sage-text: #F1EAE2;
+
+    --color-btn-terracotta-bg: #B4563B;
+    --color-btn-terracotta-hover: #9E4D36;
+    --color-btn-terracotta-text: #FAF7F2;
+
+    --color-cart-badge-bg: #E0876B;
+    --color-cart-badge-text: #1B1614;
+
+    --color-photo-gradient: rgba(16, 12, 11, 0.78);
+    --color-photo-caption-text: #F1EAE2;
+    --color-photo-caption-sub: rgba(235, 226, 214, 0.88);
+    --color-photo-pill-bg: rgba(27, 22, 20, 0.88);
+    --color-photo-pill-text: #F1EAE2;
+    --color-photo-pill-border: rgba(241, 234, 226, 0.16);
+    --color-burn-pill-bg: rgba(18, 14, 13, 0.86);
+    --color-burn-pill-text: #F1EAE2;
+
+    --color-backdrop: rgba(10, 8, 7, 0.74);
+
+    --color-toast-bg: #2D2622;
+    --color-toast-text: #F1EAE2;
+    --color-toast-border: #4A3F39;
+
+    --color-selection-bg: #E0876B;
+    --color-selection-text: #1B1614;
+
+    --color-svg-shadow: rgba(0, 0, 0, 0.45);
+
+    /* Subtle Low-Glare Elevation (Hairline Rim + Soft Ambient Depth) */
+    --shadow-soft: 0 10px 28px -6px rgba(0, 0, 0, 0.36), 0 0 0 1px rgba(241, 234, 226, 0.04);
+    --shadow-floating: 0 20px 44px -10px rgba(0, 0, 0, 0.50), 0 0 0 1px rgba(241, 234, 226, 0.07);
+    --shadow-drawer: -12px 0 40px -8px rgba(0, 0, 0, 0.62);
+}
+
+/* ==========================================================================
+   Base Document & Theme-Aware Defaults
+   ========================================================================== */
+html {
+    background-color: var(--color-cream);
+}
+
+body {
+    background-color: var(--color-cream);
+    color: var(--color-espresso);
+    font-family: var(--font-sans-en);
+    overflow-x: hidden;
+    transition: background-color 0.25s ease, color 0.25s ease;
+}
+
+.no-theme-transition,
+.no-theme-transition * {
+    transition: none !important;
+}
+
+h1, h2, h3, h4, .font-editorial {
+    font-family: var(--font-serif-en);
+}
+
+::selection {
+    background-color: var(--color-selection-bg);
+    color: var(--color-selection-text);
+}
+
+/* Custom Scrollbar */
+::-webkit-scrollbar {
+    width: 8px;
+}
+::-webkit-scrollbar-track {
+    background: var(--color-scrollbar-track);
+}
+::-webkit-scrollbar-thumb {
+    background: var(--color-scrollbar-thumb);
+    border-radius: 4px;
+}
+::-webkit-scrollbar-thumb:hover {
+    background: var(--color-scrollbar-thumb-hover);
+}
+
+/* Hide horizontal scrollbar on category pills */
+.no-scrollbar::-webkit-scrollbar {
+    display: none;
+}
+.no-scrollbar {
+    -ms-overflow-style: none;
+    scrollbar-width: none;
+}
+
+/* ==========================================================================
+   Semantic Surface Classes (Preserved Contrast Across Light & Dark Modes)
+   ========================================================================== */
+.nc-announcement {
+    background-color: var(--color-banner-bg);
+    color: var(--color-banner-text);
+    border-bottom: 1px solid var(--color-banner-border);
+}
+
+.nc-story-section {
+    background-color: var(--color-story-bg);
+    color: var(--color-story-heading);
+    border-top: 1px solid var(--color-story-card-border);
+    border-bottom: 1px solid var(--color-story-card-border);
+}
+
+.nc-story-heading {
+    color: var(--color-story-heading);
+}
+
+.nc-story-body {
+    color: var(--color-story-body);
+}
+
+.nc-story-muted {
+    color: var(--color-story-muted);
+}
+
+.nc-story-card {
+    background-color: var(--color-story-card-bg);
+    border: 1px solid var(--color-story-card-border);
+}
+
+.nc-story-terracotta {
+    background-color: var(--color-story-terracotta-bg);
+    color: var(--color-story-terracotta-text);
+}
+
+.nc-story-sage {
+    background-color: var(--color-story-sage-bg);
+    color: var(--color-story-sage-text);
+}
+
+.nc-btn-terracotta {
+    background-color: var(--color-btn-terracotta-bg);
+    color: var(--color-btn-terracotta-text);
+}
+.nc-btn-terracotta:hover {
+    background-color: var(--color-btn-terracotta-hover);
+}
+
+.nc-cart-badge {
+    background-color: var(--color-cart-badge-bg);
+    color: var(--color-cart-badge-text);
+}
+
+.nc-social-btn {
+    background-color: var(--color-cream);
+    border: 1px solid var(--color-sand);
+    color: var(--color-espresso);
+}
+.nc-social-btn:hover {
+    background-color: var(--color-btn-terracotta-bg);
+    border-color: var(--color-btn-terracotta-bg);
+    color: var(--color-btn-terracotta-text);
+}
+
+.nc-photo-overlay {
+    background: linear-gradient(to top, var(--color-photo-gradient), transparent 60%);
+}
+
+.nc-photo-caption {
+    color: var(--color-photo-caption-text);
+}
+
+.nc-photo-caption-sub {
+    color: var(--color-photo-caption-sub);
+}
+
+.nc-photo-pill {
+    background-color: var(--color-photo-pill-bg);
+    color: var(--color-photo-pill-text);
+    border: 1px solid var(--color-photo-pill-border);
+}
+
+.nc-burn-pill {
+    background-color: var(--color-burn-pill-bg);
+    color: var(--color-burn-pill-text);
+}
+
+.nc-backdrop {
+    background-color: var(--color-backdrop);
+}
+
+.nc-drawer-shadow {
+    box-shadow: var(--shadow-drawer);
+}
+
+.nc-toast {
+    background-color: var(--color-toast-bg);
+    color: var(--color-toast-text);
+    border: 1px solid var(--color-toast-border);
+    box-shadow: var(--shadow-floating);
+}
+
+/* Dark mode subtle photographic harmony (reduces harsh daytime glare slightly) */
+[data-theme="dark"] section img {
+    filter: brightness(0.93) contrast(1.03);
+}
+
+/* Keep SVG candle illustration crisp and warmly lit in dark mode */
+.svg-vessel-shadow {
+    fill: var(--color-svg-shadow);
+}
+
+[data-theme="dark"] .glow-animate {
+    opacity: 0.72;
+}
+
+/* Form controls and wax ring offsets in dark mode */
+.wax-color-btn {
+    --tw-ring-offset-color: var(--color-alabaster);
+}
+
+select option {
+    background-color: var(--color-alabaster);
+    color: var(--color-espresso);
+}
+
+input::placeholder {
+    color: rgb(var(--color-charcoal-rgb) / 0.6);
+}
+
+/* ==========================================================================
+   Header Theme & Language Toggle Controls
+   ========================================================================== */
+.nc-control-btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    border-radius: 9999px;
+    background-color: var(--color-alabaster);
+    border: 1px solid var(--color-sand);
+    color: var(--color-espresso);
+    transition: background-color 0.2s ease, border-color 0.2s ease, color 0.2s ease, transform 0.15s ease;
+    cursor: pointer;
+}
+
+.nc-control-btn:hover {
+    background-color: rgb(var(--color-sand-rgb) / 0.75);
+    border-color: rgb(var(--color-terracotta-rgb) / 0.55);
+}
+
+.nc-control-btn:focus-visible {
+    outline: 2px solid var(--color-terracotta);
+    outline-offset: 2px;
+}
+
+.nc-theme-btn {
+    width: 2rem;
+    height: 2rem;
+}
+
+.nc-lang-btn {
+    height: 2rem;
+    padding-inline: 0.55rem;
+    font-size: 0.72rem;
+    font-weight: 600;
+    line-height: 1;
+    white-space: nowrap;
+}
+
+@media (min-width: 640px) {
+    .nc-theme-btn {
+        width: 2.25rem;
+        height: 2.25rem;
+    }
+
+    .nc-lang-btn {
+        height: 2.25rem;
+        padding-inline: 0.7rem;
+        font-size: 0.75rem;
+    }
+}
+
+/* Ensure the Arabic label on the English-mode toggle uses Arabic font cleanly */
+html[lang="en"] .nc-lang-btn {
+    font-family: var(--font-sans-ar);
+    letter-spacing: 0;
+    font-size: 0.78rem;
+}
+
+html[lang="ar"] .nc-lang-btn {
+    font-family: var(--font-sans-en);
+    letter-spacing: 0.04em;
+    font-size: 0.72rem;
+}
+
+/* ==========================================================================
+   Arabic Typography & Full RTL Layout Support
+   ========================================================================== */
+html[lang="ar"] body {
+    font-family: var(--font-sans-ar);
+    line-height: 1.75;
+}
+
+html[lang="ar"] h1,
+html[lang="ar"] h2,
+html[lang="ar"] h3,
+html[lang="ar"] h4,
+html[lang="ar"] .font-serif,
+html[lang="ar"] .font-editorial {
+    font-family: var(--font-serif-ar);
+}
+
+/* Prevent broken connected Arabic letters from any tracking-* utility */
+html[lang="ar"] body,
+html[lang="ar"] h1,
+html[lang="ar"] h2,
+html[lang="ar"] h3,
+html[lang="ar"] h4,
+html[lang="ar"] p,
+html[lang="ar"] span,
+html[lang="ar"] a,
+html[lang="ar"] button,
+html[lang="ar"] label,
+html[lang="ar"] input,
+html[lang="ar"] select,
+html[lang="ar"] li {
+    letter-spacing: 0 !important;
+}
+
+/* Restore intentional tracking only for Latin logotype & isolated LTR codes */
+html[lang="ar"] .nc-brand-wordmark {
+    font-family: var(--font-serif-en) !important;
+    letter-spacing: 0.08em !important;
+}
+
+html[lang="ar"] .nc-lang-btn {
+    letter-spacing: 0.04em !important;
+}
+
+/* Relax tight English display line-height for Arabic ascenders & dots */
+html[lang="ar"] h1 {
+    line-height: 1.42 !important;
+}
+
+html[lang="ar"] h2,
+html[lang="ar"] h3 {
+    line-height: 1.38 !important;
+}
+
+html[lang="ar"] .italic {
+    font-style: normal;
+}
+
+/* BiDi Isolation for Brand Names, Phones, Emails, URLs, and Codes */
+.bidi-ltr {
+    direction: ltr;
+    unicode-bidi: isolate;
+    display: inline-block;
+}
+
+html[dir="rtl"] input[type="email"],
+html[dir="rtl"] input[type="tel"] {
+    direction: ltr;
+    text-align: right;
+}
+
+html[dir="rtl"] input[type="email"]::placeholder,
+html[dir="rtl"] input[type="tel"]::placeholder {
+    direction: rtl;
+    text-align: right;
+}
+
+/* Mirror Directional Icons under RTL */
+[dir="rtl"] .rtl-mirror,
+[dir="rtl"] .ph-arrow-right,
+[dir="rtl"] .ph-arrow-left,
+[dir="rtl"] .ph-caret-right,
+[dir="rtl"] .ph-caret-left,
+[dir="rtl"] .ph-caret-double-right,
+[dir="rtl"] .ph-caret-double-left,
+[dir="rtl"] .ph-magic-wand {
+    display: inline-block;
+    transform: scaleX(-1);
+}
+
+/* Mirror Cart Drawer Shadow in RTL */
+[dir="rtl"] .nc-drawer-shadow {
+    box-shadow: 12px 0 36px -8px rgba(44, 37, 35, 0.18);
+}
+
+[data-theme="dark"][dir="rtl"] .nc-drawer-shadow {
+    box-shadow: 12px 0 40px -8px rgba(0, 0, 0, 0.62);
+}
+
+/* ==========================================================================
+   Existing Animations (Preserved)
+   ========================================================================== */
+@keyframes flicker {
+    0%, 100% { transform: scaleY(1) rotate(-1deg); opacity: 0.95; }
+    25% { transform: scaleY(1.06) rotate(1deg); opacity: 1; }
+    50% { transform: scaleY(0.95) rotate(-0.5deg); opacity: 0.9; }
+    75% { transform: scaleY(1.04) rotate(1.5deg); opacity: 0.98; }
+}
+
+@keyframes glowPulse {
+    0%, 100% { opacity: 0.4; transform: scale(1); }
+    50% { opacity: 0.65; transform: scale(1.08); }
+}
+
+.flame-animate {
+    transform-origin: center bottom;
+    animation: flicker 3s infinite ease-in-out;
+}
+
+.glow-animate {
+    transform-origin: center center;
+    animation: glowPulse 4s infinite ease-in-out;
+}
+
+.backdrop-fade {
+    transition: opacity 0.3s ease-in-out;
+}
+
+.slide-over {
+    transition: transform 0.35s cubic-bezier(0.16, 1, 0.3, 1);
+}
