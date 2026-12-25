@@ -34,7 +34,7 @@
     </script>
 
     <!-- Modular Theme, Dark Mode & Arabic RTL Stylesheet -->
-    <link rel="stylesheet" href="css/theme.css?v=9">
+    <link rel="stylesheet" href="css/theme.css?v=10">
 
     <!-- Tailwind CSS -->
     <script src="https://cdn.tailwindcss.com"></script>
@@ -95,6 +95,18 @@
 
     <!-- Header / Navigation -->
     <header id="navbar" class="sticky top-0 z-40 bg-cream/90 backdrop-blur-md border-b border-sand/60 transition-all duration-300">
+        <!-- Mobile Admin Quick Bar (Visible ONLY when signed in as Admin) -->
+        <div class="nc-admin-only flex sm:hidden items-center justify-between px-3 py-1.5 bg-terracotta/10 border-b border-terracotta/25 text-xs">
+            <span class="inline-flex items-center gap-1.5 text-espresso font-semibold">
+                <i class="ph-fill ph-lock-simple text-terracotta text-xs"></i>
+                <span data-i18n="nav.admin">Admin</span>
+            </span>
+            <a href="admin.html" class="inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full bg-espresso text-cream text-[11px] font-medium">
+                <span data-i18n="nav.adminOpen">Open</span>
+                <i class="ph ph-arrow-right text-xs"></i>
+            </a>
+        </div>
+
         <div class="max-w-7xl mx-auto px-2.5 sm:px-6 lg:px-8 h-16 sm:h-20 flex items-center justify-between gap-1.5 sm:gap-2">
             <!-- Mobile Menu Button -->
             <button id="mobile-menu-btn" aria-label="Open Menu" data-i18n-aria-label="nav.openMenu" class="lg:hidden p-1.5 sm:p-2 rounded-xl text-espresso hover:bg-alabaster transition shrink-0">
@@ -120,6 +132,12 @@
 
             <!-- Right Actions -->
             <div class="flex items-center gap-1 sm:gap-2.5 shrink-0">
+                <!-- Admin Link (Visible ONLY when signed in as Admin) -->
+                <a href="admin.html" class="nc-admin-only hidden sm:inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full bg-terracotta/15 hover:bg-terracotta/25 text-terracotta border border-terracotta/30 text-xs font-semibold transition whitespace-nowrap">
+                    <i class="ph ph-lock-simple text-sm"></i>
+                    <span data-i18n="nav.admin">Admin</span>
+                </a>
+
                 <!-- Search Toggle -->
                 <button id="search-toggle-btn" aria-label="Search products" data-i18n-aria-label="nav.searchAria" class="p-1.5 sm:p-2.5 rounded-full hover:bg-alabaster text-espresso transition">
                     <i class="ph ph-magnifying-glass text-base sm:text-xl"></i>
@@ -157,6 +175,10 @@
 
         <!-- Mobile Navigation Drawer -->
         <div id="mobile-menu" class="hidden lg:hidden bg-cream border-b border-sand px-4 py-3 space-y-1 shadow-soft">
+            <a href="admin.html" class="nc-admin-only mobile-nav-link flex items-center gap-2 py-2.5 px-3 rounded-xl text-sm font-semibold text-terracotta bg-terracotta/10 border border-terracotta/25 mb-1.5">
+                <i class="ph ph-lock-simple text-base"></i>
+                <span data-i18n="nav.admin">Admin</span>
+            </a>
             <a href="#catalog" data-i18n="nav.mobileShop" class="mobile-nav-link block py-2.5 px-3 rounded-xl text-base font-serif font-medium text-espresso hover:bg-alabaster hover:text-terracotta transition">Shop Collection</a>
             <a href="#custom-builder" data-i18n="nav.mobileBuild" class="mobile-nav-link block py-2.5 px-3 rounded-xl text-base font-serif font-medium text-terracotta hover:bg-alabaster transition">Build Your Custom Candle</a>
             <a href="#scent-guide" data-i18n="nav.mobileScents" class="mobile-nav-link block py-2.5 px-3 rounded-xl text-base font-serif font-medium text-espresso hover:bg-alabaster hover:text-terracotta transition">Botanical Scent Library</a>
@@ -758,11 +780,6 @@
 
         <div class="border-t border-sand/70 py-5 sm:py-6 px-4 text-center text-xs text-charcoal/70 flex flex-col sm:flex-row items-center justify-center gap-2 sm:gap-4">
             <span data-i18n="footer.copyright">© 2026 NŌR &amp; CLAY Artisanal Candles Egypt. All rights reserved. Prices inclusive of VAT in EGP.</span>
-            <span class="hidden sm:inline opacity-40" aria-hidden="true">•</span>
-            <a href="admin.html" class="inline-flex items-center gap-1 text-charcoal/75 hover:text-terracotta transition font-medium py-1">
-                <i class="ph ph-lock-simple text-xs"></i>
-                <span data-i18n="footer.adminLink">Studio Admin</span>
-            </a>
         </div>
     </footer>
 
@@ -934,8 +951,8 @@
     <div id="toast-container" class="fixed bottom-4 inset-x-4 sm:inset-x-auto sm:end-5 sm:max-w-sm z-50 flex flex-col gap-2 pointer-events-none"></div>
 
     <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
-    <script src="js/supabase-config.js?v=9"></script>
-    <script src="js/i18n-theme.js?v=9"></script>
+    <script src="js/supabase-config.js?v=10"></script>
+    <script src="js/i18n-theme.js?v=10"></script>
     <script>
         const defaultProducts = [
             {
@@ -1448,6 +1465,28 @@
             updateCartUI();
         }
 
+        async function syncAdminVisibility() {
+            const root = document.documentElement;
+            if (!window.NCSupabase || !NCSupabase.isConfigured()) {
+                root.classList.remove('nc-is-admin');
+                return;
+            }
+            const client = NCSupabase.getClient();
+            if (!client || !client.auth) {
+                root.classList.remove('nc-is-admin');
+                return;
+            }
+            try {
+                const { data: { session } } = await client.auth.getSession();
+                root.classList.toggle('nc-is-admin', Boolean(session && session.user));
+                client.auth.onAuthStateChange((_event, newSession) => {
+                    root.classList.toggle('nc-is-admin', Boolean(newSession && newSession.user));
+                });
+            } catch (_) {
+                root.classList.remove('nc-is-admin');
+            }
+        }
+
         document.addEventListener('DOMContentLoaded', () => {
             const labelInput = document.getElementById('builder-label-input');
             if (!builderState.labelTouched && labelInput) {
@@ -1460,6 +1499,7 @@
             updateBuilderPreview();
             syncCheckoutButtonLabel();
             loadLiveProducts();
+            syncAdminVisibility();
 
             // Re-render dynamic sections immediately when language changes
             window.addEventListener('nc:langchange', () => {

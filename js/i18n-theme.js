@@ -35,6 +35,8 @@
             'nav.mobileBuild': 'Build Your Custom Candle',
             'nav.mobileStory': 'Our Story (Three Friends)',
             'nav.mobileScents': 'Botanical Scent Library',
+            'nav.admin': 'Admin',
+            'nav.adminOpen': 'Open',
 
             // Theme & Language Toggles
             'theme.toDark': 'Switch to dark mode',
@@ -226,12 +228,12 @@
 
             // Currency unit
             'currency.unit': 'EGP',
-            'footer.adminLink': 'Studio Admin',
+            'footer.adminLink': 'Admin',
 
             // Admin Dashboard
-            'admin.metaTitle': 'NŌR & CLAY | Studio Admin Dashboard',
+            'admin.metaTitle': 'NŌR & CLAY | Admin',
             'admin.metaDescription': 'Manage NŌR & CLAY candle catalog items, pricing, bilingual descriptions, and product photography via Supabase.',
-            'admin.badge': 'Studio Admin',
+            'admin.badge': 'Admin',
             'admin.viewStore': 'View Storefront',
             'admin.signOut': 'Sign Out',
             'admin.setupBadge': 'Supabase Setup Required',
@@ -364,6 +366,8 @@
             'nav.mobileBuild': 'صمّم شمعتك الخاصة',
             'nav.mobileStory': 'قصتنا (ثلاثة أصدقاء)',
             'nav.mobileScents': 'مكتبة العطور النباتية',
+            'nav.admin': 'Admin',
+            'nav.adminOpen': 'فتح',
 
             // Theme & Language Toggles
             'theme.toDark': 'التبديل إلى الوضع الداكن',
@@ -555,12 +559,12 @@
 
             // Currency unit
             'currency.unit': 'ج.م',
-            'footer.adminLink': 'لوحة إدارة الاستوديو',
+            'footer.adminLink': 'Admin',
 
             // Admin Dashboard
-            'admin.metaTitle': 'NŌR & CLAY | لوحة إدارة الاستوديو',
+            'admin.metaTitle': 'NŌR & CLAY | Admin',
             'admin.metaDescription': 'إدارة منتجات شموع NŌR & CLAY والأسعار والوصف بالعربية والإنجليزية والصور مباشرة عبر Supabase.',
-            'admin.badge': 'لوحة الإدارة',
+            'admin.badge': 'Admin',
             'admin.viewStore': 'عرض المتجر',
             'admin.signOut': 'تسجيل الخروج',
             'admin.setupBadge': 'مطلوب ربط Supabase',

@@ -640,3 +640,7 @@ h1, h2, h3 {
     }
 }
 
+/* Admin-Only UI Visibility (Shown only when authenticated via Supabase Auth) */
+html:not(.nc-is-admin) .nc-admin-only {
+    display: none !important;
+}
