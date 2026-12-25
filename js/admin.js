@@ -74,6 +74,62 @@
         document.getElementById('local-config-notice').classList.toggle('hidden', !usingLocalKeys);
     }
 
+    let sessionCheckTimer = null;
+
+    async function forceSignOutRevoked(silent = false) {
+        const client = NCSupabase.getClient();
+        adminProducts = [];
+        adminOrders = [];
+        closeProductModal();
+        closeDeleteModal();
+        if (client && client.auth) {
+            try {
+                await client.auth.signOut({ scope: 'local' });
+            } catch (_) {}
+        }
+        showView('login');
+        if (!silent) {
+            showToast(
+                NCApp.getLang() === 'ar'
+                    ? 'تم إنهاء الجلسة أو إلغاء صلاحية هذا الحساب.'
+                    : 'Your session expired or access was revoked.',
+                'ph-warning-circle'
+            );
+        }
+    }
+
+    async function verifyActiveAdminSession(silent = false) {
+        const client = NCSupabase.getClient();
+        if (!client || !client.auth) return null;
+
+        const { data: { session } } = await client.auth.getSession();
+        if (!session) {
+            showView('login');
+            return null;
+        }
+
+        // Live server check against Supabase Auth: rejects deleted or banned users immediately
+        const { data, error } = await client.auth.getUser();
+        if (error || !data || !data.user) {
+            await forceSignOutRevoked(silent);
+            return null;
+        }
+        return data.user;
+    }
+
+    function startSessionWatch() {
+        if (sessionCheckTimer) {
+            clearInterval(sessionCheckTimer);
+            sessionCheckTimer = null;
+        }
+        sessionCheckTimer = setInterval(() => {
+            const dashEl = document.getElementById('dashboard-section');
+            if (dashEl && !dashEl.classList.contains('hidden') && !document.hidden) {
+                verifyActiveAdminSession(false);
+            }
+        }, 25000);
+    }
+
     async function bootstrapAuth() {
         if (!NCSupabase.isConfigured()) {
             showView('setup');
@@ -91,21 +147,31 @@
             authSubscription = null;
         }
 
-        const { data: { session } } = await client.auth.getSession();
-        if (session && session.user) {
-            enterDashboard(session.user);
+        const activeUser = await verifyActiveAdminSession(true);
+        if (activeUser) {
+            enterDashboard(activeUser);
         } else {
             showView('login');
         }
 
-        const { data: listener } = client.auth.onAuthStateChange((_event, newSession) => {
-            if (newSession && newSession.user) {
-                enterDashboard(newSession.user);
-            } else if (NCSupabase.isConfigured()) {
-                showView('login');
+        const { data: listener } = client.auth.onAuthStateChange(async (event, newSession) => {
+            if (event === 'SIGNED_OUT' || !newSession || !newSession.user) {
+                adminProducts = [];
+                adminOrders = [];
+                if (NCSupabase.isConfigured()) {
+                    showView('login');
+                }
+                return;
+            }
+            if (event === 'SIGNED_IN' || event === 'TOKEN_REFRESHED') {
+                const verifiedUser = await verifyActiveAdminSession(true);
+                if (verifiedUser) {
+                    enterDashboard(verifiedUser);
+                }
             }
         });
         authSubscription = listener ? listener.subscription : null;
+        startSessionWatch();
     }
 
     async function enterDashboard(user) {
@@ -121,6 +187,9 @@
         const client = NCSupabase.getClient();
         const grid = document.getElementById('admin-products-grid');
         if (!client || !grid) return;
+
+        const activeUser = await verifyActiveAdminSession(false);
+        if (!activeUser) return;
 
         grid.innerHTML = `
             <div class="col-span-full py-14 text-center bg-alabaster/60 rounded-3xl border border-sand text-sm text-charcoal/80">
@@ -272,6 +341,7 @@
 
         const client = NCSupabase.getClient();
         if (!client) return;
+        if (!(await verifyActiveAdminSession(false))) return;
 
         buttonEl.disabled = true;
         const { error } = await client
@@ -298,6 +368,7 @@
         const item = adminProducts.find(p => p.mapped.id === productId);
         const client = NCSupabase.getClient();
         if (!item || !client) return;
+        if (!(await verifyActiveAdminSession(false))) return;
 
         const nextActive = !item.mapped.isActive;
         const { error } = await client
@@ -346,6 +417,7 @@
     async function confirmDeleteProduct() {
         const client = NCSupabase.getClient();
         if (!client) return;
+        if (!(await verifyActiveAdminSession(false))) return;
 
         if (pendingDeleteOrder) {
             const targetOrder = pendingDeleteOrder;
@@ -464,6 +536,7 @@
         const client = NCSupabase.getClient();
         const container = document.getElementById('admin-orders-list');
         if (!client || !container) return;
+        if (!(await verifyActiveAdminSession(false))) return;
 
         container.innerHTML = `
             <div class="py-14 text-center bg-alabaster/60 rounded-3xl border border-sand text-sm text-charcoal/80">
@@ -626,6 +699,7 @@
     async function handleOrderStatusChange(orderId, newStatus) {
         const client = NCSupabase.getClient();
         if (!client) return;
+        if (!(await verifyActiveAdminSession(false))) return;
 
         const { error } = await client
             .from('orders')
@@ -736,6 +810,7 @@
 
         const client = NCSupabase.getClient();
         if (!client) return;
+        if (!(await verifyActiveAdminSession(false))) return;
 
         const statusText = document.getElementById('upload-status-text');
         const previewImg = document.getElementById('field-image-preview');
@@ -782,6 +857,7 @@
         e.preventDefault();
         const client = NCSupabase.getClient();
         if (!client) return;
+        if (!(await verifyActiveAdminSession(false))) return;
 
         const errEl = document.getElementById('product-form-error');
         const saveBtn = document.getElementById('product-save-btn');
@@ -837,6 +913,14 @@
     document.addEventListener('DOMContentLoaded', () => {
         translateSelectOptions();
         bootstrapAuth();
+
+        // Immediately verify user still exists when returning to the admin tab
+        document.addEventListener('visibilitychange', () => {
+            const dashEl = document.getElementById('dashboard-section');
+            if (!document.hidden && dashEl && !dashEl.classList.contains('hidden')) {
+                verifyActiveAdminSession(false);
+            }
+        });
 
         // Sync dynamic admin text when toggling EN <-> AR
         window.addEventListener('nc:langchange', () => {

@@ -1476,15 +1476,38 @@
                 root.classList.remove('nc-is-admin');
                 return;
             }
-            try {
-                const { data: { session } } = await client.auth.getSession();
-                root.classList.toggle('nc-is-admin', Boolean(session && session.user));
-                client.auth.onAuthStateChange((_event, newSession) => {
-                    root.classList.toggle('nc-is-admin', Boolean(newSession && newSession.user));
-                });
-            } catch (_) {
-                root.classList.remove('nc-is-admin');
-            }
+            const verify = async () => {
+                try {
+                    const { data: { session } } = await client.auth.getSession();
+                    if (!session) {
+                        root.classList.remove('nc-is-admin');
+                        return;
+                    }
+                    const { data, error } = await client.auth.getUser();
+                    if (error || !data || !data.user) {
+                        root.classList.remove('nc-is-admin');
+                        try { await client.auth.signOut({ scope: 'local' }); } catch (_) {}
+                        return;
+                    }
+                    root.classList.add('nc-is-admin');
+                } catch (_) {
+                    root.classList.remove('nc-is-admin');
+                }
+            };
+
+            await verify();
+            client.auth.onAuthStateChange((_event, newSession) => {
+                if (!newSession) {
+                    root.classList.remove('nc-is-admin');
+                } else {
+                    verify();
+                }
+            });
+            document.addEventListener('visibilitychange', () => {
+                if (!document.hidden && root.classList.contains('nc-is-admin')) {
+                    verify();
+                }
+            });
         }
 
         document.addEventListener('DOMContentLoaded', () => {
