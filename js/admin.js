@@ -99,22 +99,16 @@
     }
 
     async function verifyActiveAdminSession(silent = false) {
-        const client = NCSupabase.getClient();
-        if (!client || !client.auth) return null;
-
-        const { data: { session } } = await client.auth.getSession();
-        if (!session) {
-            showView('login');
+        const res = await NCSupabase.verifyAdminAccess();
+        if (!res.authorized || !res.user) {
+            if (res.reason === 'revoked' || res.reason === 'not_admin') {
+                await forceSignOutRevoked(silent);
+            } else {
+                showView('login');
+            }
             return null;
         }
-
-        // Live server check against Supabase Auth: rejects deleted or banned users immediately
-        const { data, error } = await client.auth.getUser();
-        if (error || !data || !data.user) {
-            await forceSignOutRevoked(silent);
-            return null;
-        }
-        return data.user;
+        return res.user;
     }
 
     function startSessionWatch() {
@@ -802,6 +796,16 @@
 
     async function handleImageFileUpload(file) {
         if (!file) return;
+        const allowedMimeTypes = ['image/jpeg', 'image/png', 'image/webp'];
+        if (!allowedMimeTypes.includes(file.type)) {
+            showToast(
+                NCApp.getLang() === 'ar'
+                    ? 'يُسمح فقط بصور JPG أو PNG أو WEBP.'
+                    : 'Only JPG, PNG, or WEBP images are allowed.',
+                'ph-warning-circle'
+            );
+            return;
+        }
         const maxBytes = 5 * 1024 * 1024;
         if (file.size > maxBytes) {
             showToast('Image must be 5 MB or smaller.', 'ph-warning-circle');
@@ -821,7 +825,8 @@
         previewImg.src = localObjectUrl;
         statusText.textContent = NCApp.t('admin.uploading');
 
-        const ext = (file.name.split('.').pop() || 'jpg').toLowerCase().replace(/[^a-z0-9]/g, '');
+        const extMap = { 'image/jpeg': 'jpg', 'image/png': 'png', 'image/webp': 'webp' };
+        const ext = extMap[file.type] || 'jpg';
         const safeBase = file.name
             .replace(/\.[^/.]+$/, '')
             .toLowerCase()
@@ -835,7 +840,7 @@
             .upload(filePath, file, {
                 cacheControl: '3600',
                 upsert: false,
-                contentType: file.type || undefined
+                contentType: file.type
             });
 
         if (uploadError) {
@@ -863,6 +868,15 @@
         const saveBtn = document.getElementById('product-save-btn');
         errEl.classList.add('hidden');
 
+        const rawImageUrl = document.getElementById('field-image-url').value.trim();
+        if (rawImageUrl && !/^https:\/\//i.test(rawImageUrl)) {
+            errEl.textContent = NCApp.getLang() === 'ar'
+                ? 'رابط الصورة يجب أن يبدأ بـ https://'
+                : 'Image URL must start with https://';
+            errEl.classList.remove('hidden');
+            return;
+        }
+
         const existingId = document.getElementById('field-id').value.trim();
         const payload = {
             name_en: document.getElementById('field-name-en').value.trim(),
@@ -878,7 +892,7 @@
             badge_ar: document.getElementById('field-badge-ar').value.trim() || 'مميّزة',
             description_en: document.getElementById('field-desc-en').value.trim(),
             description_ar: document.getElementById('field-desc-ar').value.trim(),
-            image_url: document.getElementById('field-image-url').value.trim(),
+            image_url: rawImageUrl,
             is_active: document.getElementById('field-is-active').checked
         };
 
@@ -1071,7 +1085,7 @@
 
         document.getElementById('field-image-url').addEventListener('input', (e) => {
             const val = e.target.value.trim();
-            document.getElementById('field-image-preview').src = val || FALLBACK_IMG;
+            document.getElementById('field-image-preview').src = NCSupabase.sanitizeImageUrl(val, FALLBACK_IMG);
         });
 
         // Delete Modal Events

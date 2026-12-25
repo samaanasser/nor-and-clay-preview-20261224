@@ -3,6 +3,8 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="referrer" content="strict-origin-when-cross-origin">
+    <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline' 'unsafe-eval' https://cdn.tailwindcss.com https://unpkg.com https://cdn.jsdelivr.net; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com https://unpkg.com https://cdn.jsdelivr.net; font-src 'self' https://fonts.gstatic.com https://unpkg.com https://cdn.jsdelivr.net data:; img-src 'self' https: data: blob:; connect-src 'self' https://yzkpxlqqbrtyriqzdplj.supabase.co wss://yzkpxlqqbrtyriqzdplj.supabase.co; object-src 'none'; base-uri 'self'; form-action 'self';">
     <title>NŌR & CLAY | Admin</title>
     <meta name="description" content="Manage NŌR & CLAY candle catalog items, pricing, bilingual descriptions, and product photography via Supabase.">
 
@@ -403,7 +405,7 @@
                                 <i class="ph ph-upload-simple text-xl text-terracotta block mb-1"></i>
                                 <span id="upload-status-text" data-i18n="admin.uploadLabel" class="text-xs font-semibold text-espresso block">Upload Photo to Supabase Storage</span>
                                 <span data-i18n="admin.uploadHint" class="text-[11px] text-charcoal/70 block mt-0.5">PNG, JPG, or WEBP (recommended 4:5 portrait, max 5 MB)</span>
-                                <input id="field-image-file" type="file" accept="image/*" class="hidden">
+                                <input id="field-image-file" type="file" accept="image/jpeg,image/png,image/webp" class="hidden">
                             </label>
                             <div>
                                 <label for="field-image-url" data-i18n="admin.imageUrlLabel" class="block text-[11px] font-medium text-charcoal/80 mb-1">Or Image URL</label>
@@ -567,8 +569,8 @@
 
     <!-- Supabase SDK + Shared Modules + Admin Controller -->
     <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
-    <script src="js/supabase-config.js?v=10"></script>
+    <script src="js/supabase-config.js?v=12"></script>
     <script src="js/i18n-theme.js?v=10"></script>
-    <script src="js/admin.js?v=11"></script>
+    <script src="js/admin.js?v=12"></script>
 </body>
 </html>

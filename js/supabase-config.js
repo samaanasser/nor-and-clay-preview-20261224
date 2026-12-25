@@ -97,6 +97,9 @@
     }
 
     function saveLocalConfig(url, anonKey) {
+        if (isHardcodedConfigured()) {
+            return false;
+        }
         const cleanUrl = normalizeSupabaseUrl(url);
         const cleanKey = String(anonKey || '').trim();
         if (!isValidValues(cleanUrl, cleanKey)) {
@@ -122,6 +125,19 @@
         cachedSignature = '';
     }
 
+    function sanitizeImageUrl(rawUrl, fallback) {
+        const safeFallback = fallback || 'https://placehold.co/600x750/E6DEC8/2C2523?text=Nor+%26+Clay';
+        const trimmed = String(rawUrl || '').trim();
+        if (!trimmed) return safeFallback;
+        try {
+            const parsed = new URL(trimmed);
+            if (parsed.protocol === 'https:') {
+                return parsed.href;
+            }
+        } catch (_) {}
+        return safeFallback;
+    }
+
     function getClient() {
         const cfg = readConfig();
         if (!isValidValues(cfg.url, cfg.anonKey)) return null;
@@ -138,6 +154,31 @@
         return cachedClient;
     }
 
+    async function verifyAdminAccess() {
+        const client = getClient();
+        if (!client || !client.auth) {
+            return { authorized: false, user: null, reason: 'unconfigured' };
+        }
+        try {
+            const { data: { session } } = await client.auth.getSession();
+            if (!session) {
+                return { authorized: false, user: null, reason: 'no_session' };
+            }
+            const { data, error } = await client.auth.getUser();
+            if (error || !data || !data.user) {
+                return { authorized: false, user: null, reason: 'revoked' };
+            }
+            // Enforce database-level admin allowlist when public.is_active_admin() exists
+            const { data: isAdmin, error: rpcError } = await client.rpc('is_active_admin');
+            if (!rpcError && isAdmin === false) {
+                return { authorized: false, user: null, reason: 'not_admin' };
+            }
+            return { authorized: true, user: data.user, reason: 'ok' };
+        } catch (_) {
+            return { authorized: false, user: null, reason: 'error' };
+        }
+    }
+
     function mapRowToProduct(row) {
         return {
             id: row.id,
@@ -151,7 +192,7 @@
             defaultColor: row.default_color || 'Warm Cream',
             badge: row.badge_en || 'Signature',
             badgeAr: row.badge_ar || row.badge_en || 'مميّزة',
-            image: row.image_url || 'https://placehold.co/600x750/E6DEC8/2C2523?text=Nor+%26+Clay',
+            image: sanitizeImageUrl(row.image_url),
             description: row.description_en || '',
             descriptionAr: row.description_ar || row.description_en || '',
             isActive: row.is_active !== false,
@@ -183,8 +224,15 @@
         const yy = String(now.getFullYear()).slice(-2);
         const mm = String(now.getMonth() + 1).padStart(2, '0');
         const dd = String(now.getDate()).padStart(2, '0');
-        const rand = String(Math.floor(1000 + Math.random() * 9000));
-        return `NC-${yy}${mm}${dd}-${rand}`;
+        let randNum;
+        if (window.crypto && typeof window.crypto.getRandomValues === 'function') {
+            const buf = new Uint32Array(1);
+            window.crypto.getRandomValues(buf);
+            randNum = 1000 + (buf[0] % 9000);
+        } else {
+            randNum = Math.floor(1000 + Math.random() * 9000);
+        }
+        return `NC-${yy}${mm}${dd}-${randNum}`;
     }
 
     async function createOrder(orderPayload) {
@@ -221,7 +269,9 @@
         isHardcodedConfigured,
         saveLocalConfig,
         clearLocalConfig,
+        sanitizeImageUrl,
         getClient,
+        verifyAdminAccess,
         mapRowToProduct,
         fetchStorefrontProducts,
         generateOrderCode,

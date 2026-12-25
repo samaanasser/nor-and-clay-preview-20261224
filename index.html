@@ -3,6 +3,8 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="referrer" content="strict-origin-when-cross-origin">
+    <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline' 'unsafe-eval' https://cdn.tailwindcss.com https://unpkg.com https://cdn.jsdelivr.net; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com https://unpkg.com https://cdn.jsdelivr.net; font-src 'self' https://fonts.gstatic.com https://unpkg.com https://cdn.jsdelivr.net data:; img-src 'self' https: data: blob:; connect-src 'self' https://yzkpxlqqbrtyriqzdplj.supabase.co wss://yzkpxlqqbrtyriqzdplj.supabase.co; object-src 'none'; base-uri 'self'; form-action 'self';">
     <title>NŌR & CLAY | Hand-Poured Botanical & Sculptural Candles</title>
     <meta name="description" content="Artisanal hand-poured soy and organic beeswax candles crafted by three friends in Alexandria & Cairo, Egypt. Infused with botanical oils like Nile Jasmine, Coastal Fig, and Siwa Amber.">
 
@@ -897,11 +899,11 @@
 
                 <!-- Checkout Form Toggle -->
                 <div id="checkout-drawer-form" class="hidden space-y-2.5 pt-2 border-t border-sand">
-                    <input type="text" id="checkout-name" placeholder="Full Name" data-i18n-placeholder="cart.namePlaceholder"
+                    <input type="text" id="checkout-name" maxlength="80" autocomplete="name" placeholder="Full Name" data-i18n-placeholder="cart.namePlaceholder"
                         class="w-full px-3.5 py-2.5 rounded-xl bg-cream border border-sand text-sm sm:text-xs text-espresso focus:outline-none focus:border-terracotta">
-                    <input type="tel" id="checkout-phone" placeholder="Egyptian Mobile (+20 1...)" data-i18n-placeholder="cart.phonePlaceholder"
+                    <input type="tel" id="checkout-phone" maxlength="20" autocomplete="tel" placeholder="Egyptian Mobile (+20 1...)" data-i18n-placeholder="cart.phonePlaceholder"
                         class="w-full px-3.5 py-2.5 rounded-xl bg-cream border border-sand text-sm sm:text-xs text-espresso focus:outline-none focus:border-terracotta">
-                    <input type="text" id="checkout-address" placeholder="City, Neighborhood & Street Address" data-i18n-placeholder="cart.addressPlaceholder"
+                    <input type="text" id="checkout-address" maxlength="250" autocomplete="street-address" placeholder="City, Neighborhood & Street Address" data-i18n-placeholder="cart.addressPlaceholder"
                         class="w-full px-3.5 py-2.5 rounded-xl bg-cream border border-sand text-sm sm:text-xs text-espresso focus:outline-none focus:border-terracotta">
                 </div>
 
@@ -951,7 +953,7 @@
     <div id="toast-container" class="fixed bottom-4 inset-x-4 sm:inset-x-auto sm:end-5 sm:max-w-sm z-50 flex flex-col gap-2 pointer-events-none"></div>
 
     <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
-    <script src="js/supabase-config.js?v=10"></script>
+    <script src="js/supabase-config.js?v=12"></script>
     <script src="js/i18n-theme.js?v=10"></script>
     <script>
         const defaultProducts = [
@@ -1123,6 +1125,23 @@
             }, 3200);
         }
 
+        function escapeHtml(str) {
+            return String(str == null ? '' : str)
+                .replace(/&/g, '&amp;')
+                .replace(/</g, '&lt;')
+                .replace(/>/g, '&gt;')
+                .replace(/"/g, '&quot;')
+                .replace(/'/g, '&#39;');
+        }
+
+        function safeImgUrl(url, fallback) {
+            if (window.NCSupabase && typeof NCSupabase.sanitizeImageUrl === 'function') {
+                return NCSupabase.sanitizeImageUrl(url, fallback);
+            }
+            const fb = fallback || 'https://placehold.co/600x750/E6DEC8/2C2523?text=Candle';
+            return /^https:\/\//i.test(String(url || '').trim()) ? String(url).trim() : fb;
+        }
+
         function renderProducts() {
             const grid = document.getElementById('product-grid');
             let filtered = products.filter(p => {
@@ -1141,8 +1160,8 @@
                 grid.innerHTML = `
                     <div class="col-span-full py-16 text-center bg-alabaster rounded-3xl border border-sand">
                         <i class="ph ph-flame text-4xl text-terracotta mb-2"></i>
-                        <h3 class="font-serif text-2xl text-espresso">${NCApp.t('catalog.emptyTitle')}</h3>
-                        <p class="text-xs text-charcoal/80 mt-1">${NCApp.t('catalog.emptySub')}</p>
+                        <h3 class="font-serif text-2xl text-espresso">${escapeHtml(NCApp.t('catalog.emptyTitle'))}</h3>
+                        <p class="text-xs text-charcoal/80 mt-1">${escapeHtml(NCApp.t('catalog.emptySub'))}</p>
                     </div>
                 `;
                 return;
@@ -1150,34 +1169,36 @@
 
             grid.innerHTML = filtered.map(product => {
                 const loc = NCApp.translateProduct(product);
+                const imgSrc = escapeHtml(safeImgUrl(product.image, 'https://placehold.co/600x750/E6DEC8/2C2523?text=Candle'));
+                const safeId = escapeHtml(product.id);
                 return `
                 <div class="group bg-cream rounded-2xl sm:rounded-3xl border border-sand/90 overflow-hidden shadow-soft hover:shadow-floating transition-all duration-300 flex flex-col justify-between">
                     <div>
                         <!-- Image Box -->
                         <div class="relative aspect-[4/4.5] sm:aspect-[4/5] overflow-hidden bg-alabaster">
-                            <img src="${product.image}" alt="${loc.name}" 
+                            <img src="${imgSrc}" alt="${escapeHtml(loc.name)}" 
                                  onerror="this.src='https://placehold.co/600x750/E6DEC8/2C2523?text=Candle'"
                                  class="w-full h-full object-cover object-center group-hover:scale-105 transition duration-500">
                             <span class="absolute top-2 start-2 sm:top-3.5 sm:start-3.5 nc-photo-pill backdrop-blur-xs text-[10px] sm:text-[11px] font-semibold px-2 py-0.5 sm:px-3 sm:py-1 rounded-full max-w-[calc(100%-1rem)] truncate">
-                                ${loc.badge}
+                                ${escapeHtml(loc.badge)}
                             </span>
                             <span class="absolute bottom-2 end-2 sm:bottom-3.5 sm:end-3.5 nc-burn-pill backdrop-blur-xs text-[10px] sm:text-[11px] px-2 py-0.5 sm:px-2.5 sm:py-1 rounded-full flex items-center gap-1">
-                                <i class="ph ph-clock"></i> ${loc.burnTime}
+                                <i class="ph ph-clock"></i> ${escapeHtml(loc.burnTime)}
                             </span>
                         </div>
 
                         <!-- Info -->
                         <div class="p-3 sm:p-5">
                             <div class="flex items-center justify-between gap-2 text-[10px] sm:text-[11px] uppercase tracking-wider text-sage-dark font-semibold">
-                                <span class="truncate">${loc.category}</span>
-                                <span class="hidden sm:inline shrink-0">${loc.defaultColor}</span>
+                                <span class="truncate">${escapeHtml(loc.category)}</span>
+                                <span class="hidden sm:inline shrink-0">${escapeHtml(loc.defaultColor)}</span>
                             </div>
-                            <h3 class="font-serif text-base sm:text-2xl text-espresso mt-1 leading-snug line-clamp-2 group-hover:text-terracotta transition">${loc.name}</h3>
-                            <p class="hidden sm:block text-xs text-charcoal/80 mt-1 line-clamp-2 leading-relaxed">${loc.description}</p>
+                            <h3 class="font-serif text-base sm:text-2xl text-espresso mt-1 leading-snug line-clamp-2 group-hover:text-terracotta transition">${escapeHtml(loc.name)}</h3>
+                            <p class="hidden sm:block text-xs text-charcoal/80 mt-1 line-clamp-2 leading-relaxed">${escapeHtml(loc.description)}</p>
                             
                             <div class="mt-2 sm:mt-3 pt-2 sm:pt-3 border-t border-sand/60 flex items-center gap-1 sm:gap-1.5 text-[11px] sm:text-xs text-charcoal">
                                 <i class="ph-fill ph-drop text-terracotta shrink-0"></i>
-                                <span class="truncate"><span class="hidden sm:inline">${NCApp.t('catalog.defaultLabel')} </span><strong>${loc.defaultScent}</strong></span>
+                                <span class="truncate"><span class="hidden sm:inline">${escapeHtml(NCApp.t('catalog.defaultLabel'))} </span><strong>${escapeHtml(loc.defaultScent)}</strong></span>
                             </div>
                         </div>
                     </div>
@@ -1185,15 +1206,15 @@
                     <!-- Footer Actions -->
                     <div class="px-3 pb-3 sm:px-5 sm:pb-5 pt-1 flex flex-col sm:flex-row sm:items-center justify-between gap-2">
                         <div class="flex items-baseline justify-between sm:block">
-                            <span class="text-[10px] sm:text-xs text-charcoal/70 sm:block">${NCApp.t('catalog.priceLabel')}</span>
-                            <span class="font-serif text-base sm:text-xl font-semibold text-espresso whitespace-nowrap">${NCApp.formatPrice(product.price)}</span>
+                            <span class="text-[10px] sm:text-xs text-charcoal/70 sm:block">${escapeHtml(NCApp.t('catalog.priceLabel'))}</span>
+                            <span class="font-serif text-base sm:text-xl font-semibold text-espresso whitespace-nowrap">${escapeHtml(NCApp.formatPrice(product.price))}</span>
                         </div>
                         <div class="w-full sm:w-auto flex items-center gap-1.5 sm:gap-2">
-                            <button onclick="openCustomizeModal('${product.id}')" title="${NCApp.t('catalog.customizeTitle')}"
+                            <button type="button" data-action="customize" data-id="${safeId}" title="${escapeHtml(NCApp.t('catalog.customizeTitle'))}"
                                 class="flex-1 sm:flex-none justify-center px-2.5 sm:px-3.5 py-2 sm:py-2.5 rounded-xl bg-alabaster hover:bg-sand text-espresso text-[11px] sm:text-xs font-medium transition flex items-center gap-1 border border-sand min-w-0">
-                                <i class="ph ph-sliders-horizontal text-xs sm:text-sm shrink-0"></i> <span class="truncate">${NCApp.t('catalog.customize')}</span>
+                                <i class="ph ph-sliders-horizontal text-xs sm:text-sm shrink-0"></i> <span class="truncate">${escapeHtml(NCApp.t('catalog.customize'))}</span>
                             </button>
-                            <button onclick="quickAddToCart('${product.id}')" aria-label="${NCApp.t('catalog.quickAddAria')}" title="${NCApp.t('catalog.quickAddAria')}"
+                            <button type="button" data-action="quick-add" data-id="${safeId}" aria-label="${escapeHtml(NCApp.t('catalog.quickAddAria'))}" title="${escapeHtml(NCApp.t('catalog.quickAddAria'))}"
                                 class="p-2 sm:p-2.5 rounded-xl bg-espresso hover:bg-terracotta text-cream transition shadow-xs shrink-0 flex items-center justify-center">
                                 <i class="ph ph-plus text-sm sm:text-base"></i>
                             </button>
@@ -1219,7 +1240,7 @@
         function syncModalContent() {
             if (!activeModalProduct) return;
             const loc = NCApp.translateProduct(activeModalProduct);
-            document.getElementById('modal-product-img').src = activeModalProduct.image;
+            document.getElementById('modal-product-img').src = safeImgUrl(activeModalProduct.image);
             document.getElementById('modal-product-img').alt = loc.name;
             document.getElementById('modal-product-category').textContent = loc.category;
             document.getElementById('modal-product-title').textContent = loc.name;
@@ -1326,7 +1347,7 @@
                 freeShipText.innerHTML = `<i class="ph-fill ph-check-circle text-sage-dark"></i> ${NCApp.t('cart.shippingUnlocked')}`;
             } else {
                 const remaining = freeShippingThreshold - subtotal;
-                freeShipText.innerHTML = NCApp.t('cart.shippingRemaining', { amount: NCApp.formatPrice(remaining) });
+                freeShipText.innerHTML = NCApp.t('cart.shippingRemaining', { amount: escapeHtml(NCApp.formatPrice(remaining)) });
             }
 
             subtotalEl.textContent = NCApp.formatPrice(subtotal);
@@ -1337,8 +1358,8 @@
                 container.innerHTML = `
                     <div class="text-center py-16">
                         <i class="ph ph-handbag text-4xl text-charcoal/45"></i>
-                        <p class="font-serif text-2xl text-espresso mt-2">${NCApp.t('cart.emptyTitle')}</p>
-                        <p class="text-xs text-charcoal/75 mt-1">${NCApp.t('cart.emptySub')}</p>
+                        <p class="font-serif text-2xl text-espresso mt-2">${escapeHtml(NCApp.t('cart.emptyTitle'))}</p>
+                        <p class="text-xs text-charcoal/75 mt-1">${escapeHtml(NCApp.t('cart.emptySub'))}</p>
                     </div>
                 `;
                 return;
@@ -1348,21 +1369,23 @@
                 const displayName = getLocalizedCartItemName(item);
                 const displayScent = NCApp.translateScent(item.scent);
                 const displayColor = NCApp.translateColor(item.color);
+                const imgSrc = escapeHtml(safeImgUrl(item.image, 'https://placehold.co/120x120/E6DEC8/2C2523?text=Candle'));
+                const safeItemId = escapeHtml(item.cartItemId);
                 return `
                 <div class="flex gap-3.5 p-3.5 rounded-2xl bg-alabaster/70 border border-sand items-center">
-                    <img src="${item.image}" alt="${displayName}" 
+                    <img src="${imgSrc}" alt="${escapeHtml(displayName)}" 
                          onerror="this.src='https://placehold.co/120x120/E6DEC8/2C2523?text=Candle'"
                          class="w-16 h-16 rounded-xl object-cover bg-sand shrink-0">
                     <div class="flex-1 min-w-0">
-                        <h4 class="font-serif text-lg text-espresso truncate leading-tight">${displayName}</h4>
-                        <p class="text-[11px] text-charcoal/85 truncate mt-0.5">${NCApp.t('cart.scentPrefix')} ${displayScent}</p>
-                        <p class="text-[11px] text-sage-dark truncate">${NCApp.t('cart.finishPrefix')} ${displayColor}</p>
+                        <h4 class="font-serif text-lg text-espresso truncate leading-tight">${escapeHtml(displayName)}</h4>
+                        <p class="text-[11px] text-charcoal/85 truncate mt-0.5">${escapeHtml(NCApp.t('cart.scentPrefix'))} ${escapeHtml(displayScent)}</p>
+                        <p class="text-[11px] text-sage-dark truncate">${escapeHtml(NCApp.t('cart.finishPrefix'))} ${escapeHtml(displayColor)}</p>
                         <div class="flex items-center justify-between mt-2">
-                            <span class="text-xs font-semibold text-espresso">${NCApp.formatPrice(item.price * item.qty)}</span>
+                            <span class="text-xs font-semibold text-espresso">${escapeHtml(NCApp.formatPrice(item.price * item.qty))}</span>
                             <div class="flex items-center gap-2 bg-cream rounded-lg border border-sand px-2 py-0.5">
-                                <button onclick="changeCartQty('${item.cartItemId}', -1)" aria-label="${NCApp.t('cart.decreaseQty')}" class="text-xs text-charcoal hover:text-terracotta font-bold px-1">−</button>
-                                <span class="text-xs font-medium text-espresso">${item.qty}</span>
-                                <button onclick="changeCartQty('${item.cartItemId}', 1)" aria-label="${NCApp.t('cart.increaseQty')}" class="text-xs text-charcoal hover:text-terracotta font-bold px-1">+</button>
+                                <button type="button" data-cart-action="dec" data-cart-id="${safeItemId}" aria-label="${escapeHtml(NCApp.t('cart.decreaseQty'))}" class="text-xs text-charcoal hover:text-terracotta font-bold px-1">−</button>
+                                <span class="text-xs font-medium text-espresso">${Number(item.qty) || 1}</span>
+                                <button type="button" data-cart-action="inc" data-cart-id="${safeItemId}" aria-label="${escapeHtml(NCApp.t('cart.increaseQty'))}" class="text-xs text-charcoal hover:text-terracotta font-bold px-1">+</button>
                             </div>
                         </div>
                     </div>
@@ -1477,22 +1500,15 @@
                 return;
             }
             const verify = async () => {
-                try {
-                    const { data: { session } } = await client.auth.getSession();
-                    if (!session) {
-                        root.classList.remove('nc-is-admin');
-                        return;
-                    }
-                    const { data, error } = await client.auth.getUser();
-                    if (error || !data || !data.user) {
-                        root.classList.remove('nc-is-admin');
-                        try { await client.auth.signOut({ scope: 'local' }); } catch (_) {}
-                        return;
-                    }
-                    root.classList.add('nc-is-admin');
-                } catch (_) {
+                const res = await NCSupabase.verifyAdminAccess();
+                if (!res.authorized) {
                     root.classList.remove('nc-is-admin');
+                    if (res.reason === 'revoked' || res.reason === 'not_admin') {
+                        try { await client.auth.signOut({ scope: 'local' }); } catch (_) {}
+                    }
+                    return;
                 }
+                root.classList.add('nc-is-admin');
             };
 
             await verify();
@@ -1523,6 +1539,25 @@
             syncCheckoutButtonLabel();
             loadLiveProducts();
             syncAdminVisibility();
+
+            // Delegated product card actions (prevents inline JS injection)
+            document.getElementById('product-grid').addEventListener('click', (e) => {
+                const btn = e.target.closest('button[data-action][data-id]');
+                if (!btn) return;
+                if (btn.dataset.action === 'customize') {
+                    openCustomizeModal(btn.dataset.id);
+                } else if (btn.dataset.action === 'quick-add') {
+                    quickAddToCart(btn.dataset.id);
+                }
+            });
+
+            // Delegated cart quantity actions
+            document.getElementById('cart-items-container').addEventListener('click', (e) => {
+                const btn = e.target.closest('button[data-cart-action][data-cart-id]');
+                if (!btn) return;
+                const delta = btn.dataset.cartAction === 'inc' ? 1 : -1;
+                changeCartQty(btn.dataset.cartId, delta);
+            });
 
             // Re-render dynamic sections immediately when language changes
             window.addEventListener('nc:langchange', () => {
@@ -1736,6 +1771,7 @@
             const checkoutForm = document.getElementById('checkout-drawer-form');
             const checkoutBtn = document.getElementById('checkout-btn');
             const checkoutBtnLabel = document.getElementById('checkout-btn-label');
+            let lastOrderTimestamp = 0;
 
             checkoutBtn.addEventListener('click', async () => {
                 if (cart.length === 0) {
@@ -1749,18 +1785,32 @@
                     return;
                 }
 
+                const nowMs = Date.now();
+                if (nowMs - lastOrderTimestamp < 15000) {
+                    showToast(
+                        NCApp.getLang() === 'ar'
+                            ? 'يرجى الانتظار قليلاً قبل إرسال طلب آخر.'
+                            : 'Please wait a few seconds before submitting another order.',
+                        'ph-warning-circle'
+                    );
+                    return;
+                }
+
                 const nameInput = document.getElementById('checkout-name');
                 const phoneInput = document.getElementById('checkout-phone');
                 const addressInput = document.getElementById('checkout-address');
 
-                const name = nameInput.value.trim();
-                const phone = phoneInput.value.trim();
-                const address = addressInput.value.trim();
+                const name = nameInput.value.trim().slice(0, 80);
+                const phone = phoneInput.value.trim().slice(0, 20);
+                const address = addressInput.value.trim().slice(0, 250);
+                const phoneDigits = phone.replace(/[^\d]/g, '');
 
-                if (!name || !phone || !address) {
+                if (name.length < 2 || phoneDigits.length < 8 || phoneDigits.length > 15 || address.length < 4) {
                     showToast(NCApp.t('cart.missingAddress'), 'ph-warning-circle');
                     return;
                 }
+
+                lastOrderTimestamp = nowMs;
 
                 const subtotal = cart.reduce((sum, item) => sum + (item.price * item.qty), 0);
                 const shipping = subtotal >= 1500 ? 0 : 75;
