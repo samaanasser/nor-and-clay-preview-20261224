@@ -411,13 +411,14 @@ input::placeholder {
 }
 
 .nc-theme-btn {
-    width: 2rem;
-    height: 2rem;
+    width: 2.125rem;
+    height: 2.125rem;
 }
 
 .nc-lang-btn {
-    height: 2rem;
-    padding-inline: 0.5rem;
+    height: 2.125rem;
+    min-width: 2.125rem;
+    padding-inline: 0.45rem;
     font-family: var(--font-sans-en);
     font-size: 0.7rem;
     font-weight: 600;
@@ -430,13 +431,13 @@ input::placeholder {
 
 @media (min-width: 640px) {
     .nc-theme-btn {
-        width: 2.25rem;
-        height: 2.25rem;
+        width: 2.375rem;
+        height: 2.375rem;
     }
 
     .nc-lang-btn {
-        height: 2.25rem;
-        padding-inline: 0.7rem;
+        height: 2.375rem;
+        padding-inline: 0.75rem;
         font-size: 0.75rem;
     }
 }
@@ -478,7 +479,13 @@ html[lang="ar"] li {
 /* Restore intentional tracking only for Latin logotype & isolated LTR codes */
 html[lang="ar"] .nc-brand-wordmark {
     font-family: var(--font-serif-en) !important;
-    letter-spacing: 0.08em !important;
+    letter-spacing: 0.02em !important;
+}
+
+@media (min-width: 640px) {
+    html[lang="ar"] .nc-brand-wordmark {
+        letter-spacing: 0.08em !important;
+    }
 }
 
 html[lang="ar"] .nc-lang-btn {
