@@ -203,8 +203,59 @@
     <!-- Full-viewport backdrop scrim for Mobile Navigation Drawer -->
     <div id="mobile-menu-backdrop" class="hidden lg:hidden fixed inset-0 nc-backdrop backdrop-blur-xs z-30"></div>
 
-    <!-- Hero Section -->
-    <section class="relative overflow-hidden py-7 sm:py-16 lg:py-24 bg-gradient-to-b from-alabaster/70 to-cream">
+    <!-- Product Catalog Section (Opens First) -->
+    <section id="catalog" class="pt-7 pb-12 sm:pt-12 sm:pb-20 lg:pt-14 lg:pb-24 max-w-7xl mx-auto px-3 sm:px-6 lg:px-8">
+        <!-- Section Header -->
+        <div class="flex flex-col md:flex-row md:items-end justify-between mb-6 sm:mb-10 gap-3 sm:gap-6">
+            <div>
+                <span data-i18n="catalog.eyebrow" class="text-[11px] sm:text-xs uppercase tracking-[0.2em] text-terracotta font-semibold">Curated Sanctuary</span>
+                <h2 data-i18n="catalog.title" class="font-serif text-3xl sm:text-5xl text-espresso mt-1">The Candle Collection</h2>
+            </div>
+            <p data-i18n="catalog.subtitle" class="text-charcoal/85 text-xs sm:text-sm max-w-md leading-relaxed">
+                Every candle can be customized with your preferred botanical fragrance and wax tint before adding to your bag.
+            </p>
+        </div>
+
+        <!-- Category Filter Pills & Sort Controls -->
+        <div class="flex flex-col sm:flex-row items-stretch sm:items-center justify-between gap-3.5 sm:gap-4 pb-5 sm:pb-8 border-b border-sand">
+            <!-- Filter Tabs (Clean wrap on mobile so every category is visible without clipping) -->
+            <div id="category-filters" class="flex flex-wrap items-center gap-2">
+                <button data-category="all" data-i18n="catalog.filterAll" class="filter-btn active-filter px-3.5 sm:px-5 py-2 sm:py-2.5 rounded-full text-xs sm:text-sm font-medium transition whitespace-nowrap bg-espresso text-cream shadow-sm">
+                    All Candles
+                </button>
+                <button data-category="Sculptural/Decorative" data-i18n="catalog.filterSculptural" class="filter-btn px-3.5 sm:px-5 py-2 sm:py-2.5 rounded-full text-xs sm:text-sm font-medium transition whitespace-nowrap bg-alabaster text-charcoal hover:bg-sand/70">
+                    Sculptural / Decorative
+                </button>
+                <button data-category="Jar Candles" data-i18n="catalog.filterJars" class="filter-btn px-3.5 sm:px-5 py-2 sm:py-2.5 rounded-full text-xs sm:text-sm font-medium transition whitespace-nowrap bg-alabaster text-charcoal hover:bg-sand/70">
+                    Jar Candles
+                </button>
+                <button data-category="Gift Sets" data-i18n="catalog.filterGifts" class="filter-btn px-3.5 sm:px-5 py-2 sm:py-2.5 rounded-full text-xs sm:text-sm font-medium transition whitespace-nowrap bg-alabaster text-charcoal hover:bg-sand/70">
+                    Gift Sets
+                </button>
+                <button data-category="Seasonal" data-i18n="catalog.filterSeasonal" class="filter-btn px-3.5 sm:px-5 py-2 sm:py-2.5 rounded-full text-xs sm:text-sm font-medium transition whitespace-nowrap bg-alabaster text-charcoal hover:bg-sand/70">
+                    Seasonal Editions
+                </button>
+            </div>
+
+            <!-- Sort Dropdown -->
+            <div class="flex items-center justify-between sm:justify-end gap-3 bg-alabaster/60 sm:bg-transparent px-3 py-2 sm:p-0 rounded-2xl border border-sand/70 sm:border-0 shrink-0">
+                <label for="sort-select" data-i18n="catalog.sortBy" class="text-xs font-medium text-charcoal/85 whitespace-nowrap">Sort by:</label>
+                <select id="sort-select" class="bg-cream sm:bg-alabaster border border-sand rounded-xl px-3 py-1.5 sm:py-2 text-xs font-medium text-espresso text-start focus:outline-none focus:border-terracotta">
+                    <option value="featured" data-i18n="catalog.sortFeatured">Featured</option>
+                    <option value="price-asc" data-i18n="catalog.sortPriceAsc">Price: Low to High</option>
+                    <option value="price-desc" data-i18n="catalog.sortPriceDesc">Price: High to Low</option>
+                </select>
+            </div>
+        </div>
+
+        <!-- Product Grid Container (2-column boutique grid on mobile) -->
+        <div id="product-grid" class="mt-6 sm:mt-10 grid grid-cols-2 lg:grid-cols-4 gap-3 sm:gap-6 lg:gap-7">
+            <!-- Dynamically populated by JavaScript -->
+        </div>
+    </section>
+
+    <!-- Editorial Spotlight / Hero Section -->
+    <section class="relative overflow-hidden py-10 sm:py-16 lg:py-24 bg-gradient-to-b from-alabaster/70 to-cream border-t border-sand/70">
         <!-- Decorative Soft Background Blobs -->
         <div class="absolute -top-24 -start-24 w-72 sm:w-96 h-72 sm:h-96 rounded-full bg-terracotta/10 blur-3xl pointer-events-none"></div>
         <div class="absolute top-1/2 -end-24 w-72 sm:w-96 h-72 sm:h-96 rounded-full bg-sage/15 blur-3xl pointer-events-none"></div>
@@ -326,57 +377,6 @@
                 </div>
 
             </div>
-        </div>
-    </section>
-
-    <!-- Product Catalog Section -->
-    <section id="catalog" class="py-12 sm:py-20 lg:py-24 max-w-7xl mx-auto px-3 sm:px-6 lg:px-8">
-        <!-- Section Header -->
-        <div class="flex flex-col md:flex-row md:items-end justify-between mb-6 sm:mb-10 gap-3 sm:gap-6">
-            <div>
-                <span data-i18n="catalog.eyebrow" class="text-[11px] sm:text-xs uppercase tracking-[0.2em] text-terracotta font-semibold">Curated Sanctuary</span>
-                <h2 data-i18n="catalog.title" class="font-serif text-3xl sm:text-5xl text-espresso mt-1">The Candle Collection</h2>
-            </div>
-            <p data-i18n="catalog.subtitle" class="text-charcoal/85 text-xs sm:text-sm max-w-md leading-relaxed">
-                Every candle can be customized with your preferred botanical fragrance and wax tint before adding to your bag.
-            </p>
-        </div>
-
-        <!-- Category Filter Pills & Sort Controls -->
-        <div class="flex flex-col sm:flex-row items-stretch sm:items-center justify-between gap-3.5 sm:gap-4 pb-5 sm:pb-8 border-b border-sand">
-            <!-- Filter Tabs (Clean wrap on mobile so every category is visible without clipping) -->
-            <div id="category-filters" class="flex flex-wrap items-center gap-2">
-                <button data-category="all" data-i18n="catalog.filterAll" class="filter-btn active-filter px-3.5 sm:px-5 py-2 sm:py-2.5 rounded-full text-xs sm:text-sm font-medium transition whitespace-nowrap bg-espresso text-cream shadow-sm">
-                    All Candles
-                </button>
-                <button data-category="Sculptural/Decorative" data-i18n="catalog.filterSculptural" class="filter-btn px-3.5 sm:px-5 py-2 sm:py-2.5 rounded-full text-xs sm:text-sm font-medium transition whitespace-nowrap bg-alabaster text-charcoal hover:bg-sand/70">
-                    Sculptural / Decorative
-                </button>
-                <button data-category="Jar Candles" data-i18n="catalog.filterJars" class="filter-btn px-3.5 sm:px-5 py-2 sm:py-2.5 rounded-full text-xs sm:text-sm font-medium transition whitespace-nowrap bg-alabaster text-charcoal hover:bg-sand/70">
-                    Jar Candles
-                </button>
-                <button data-category="Gift Sets" data-i18n="catalog.filterGifts" class="filter-btn px-3.5 sm:px-5 py-2 sm:py-2.5 rounded-full text-xs sm:text-sm font-medium transition whitespace-nowrap bg-alabaster text-charcoal hover:bg-sand/70">
-                    Gift Sets
-                </button>
-                <button data-category="Seasonal" data-i18n="catalog.filterSeasonal" class="filter-btn px-3.5 sm:px-5 py-2 sm:py-2.5 rounded-full text-xs sm:text-sm font-medium transition whitespace-nowrap bg-alabaster text-charcoal hover:bg-sand/70">
-                    Seasonal Editions
-                </button>
-            </div>
-
-            <!-- Sort Dropdown -->
-            <div class="flex items-center justify-between sm:justify-end gap-3 bg-alabaster/60 sm:bg-transparent px-3 py-2 sm:p-0 rounded-2xl border border-sand/70 sm:border-0 shrink-0">
-                <label for="sort-select" data-i18n="catalog.sortBy" class="text-xs font-medium text-charcoal/85 whitespace-nowrap">Sort by:</label>
-                <select id="sort-select" class="bg-cream sm:bg-alabaster border border-sand rounded-xl px-3 py-1.5 sm:py-2 text-xs font-medium text-espresso text-start focus:outline-none focus:border-terracotta">
-                    <option value="featured" data-i18n="catalog.sortFeatured">Featured</option>
-                    <option value="price-asc" data-i18n="catalog.sortPriceAsc">Price: Low to High</option>
-                    <option value="price-desc" data-i18n="catalog.sortPriceDesc">Price: High to Low</option>
-                </select>
-            </div>
-        </div>
-
-        <!-- Product Grid Container (2-column boutique grid on mobile) -->
-        <div id="product-grid" class="mt-6 sm:mt-10 grid grid-cols-2 lg:grid-cols-4 gap-3 sm:gap-6 lg:gap-7">
-            <!-- Dynamically populated by JavaScript -->
         </div>
     </section>
 
